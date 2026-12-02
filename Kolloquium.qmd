@@ -54,7 +54,7 @@ Einmal monatlich tauschen sich Statistik-Interessierte über **ausgewählte Them
 | MI  | 2.9   | Longitudinal Latent Variable Models ([GitLabPage](https://mta3.pages.ti.bfh.ch/lcmm/)) | André            |   |
 | MI  | 7.10  | ---                                                                                    | ---              |   |
 | MI  | 4.11  | Gaussian finite mixture models (Latent Profile Analysis)                               | André            |   |
-| MI  | 2.12  | Principal Component Analysis                                                           | André            |   |
+| MI  | 2.12  | Principal Component Analysis [PCA](https://connect.posit.cloud/mcdr65/content/01a236f5-cc55-c232-505c-54b3e2e3de63)                                                          | André            |   |
 
 
 
