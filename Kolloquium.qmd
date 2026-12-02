@@ -24,6 +24,22 @@ Einmal monatlich tauschen sich Statistik-Interessierte über **ausgewählte Them
 
 
 
+## Themen 2027
+
+| Tag | Datum | Thema                                  | Lead   |   |
+|-----|-------|----------------------------------------|--------|---|
+| MI  | 6.1   | Multiples Testen                       | André  |
+| MI  | 3.2   | Computational reproducibility workflow | Patric |
+| MI  | 3.3   |                                        |
+| MI  | 7.4   |                                        |
+| MI  | 5.5   |                                        |
+| MI  | 2.6   |                                        |
+| MI  | 1.9   |                                        |
+| MI  | 6.10  |                                        |
+| MI  | 3.11  |                                        |
+| MI  | 1.12  |                                        |
+
+
 ## Themen 2026
 
 
@@ -40,22 +56,6 @@ Einmal monatlich tauschen sich Statistik-Interessierte über **ausgewählte Them
 | MI  | 4.11  | Gaussian finite mixture models (Latent Profile Analysis)                               | André            |   |
 | MI  | 2.12  | Principal Component Analysis                                                           | André            |   |
 
-
-
-## Themen 2027
-
-| Tag | Datum | Thema | Lead  |   |
-|-----|-------|-------|-------|---|
-| MI  | 6.1   |       |  |
-| MI  | 3.2   |       |
-| MI  | 3.3   |       |
-| MI  | 7.4   |       |
-| MI  | 5.5   |       |
-| MI  | 2.6   |       |
-| MI  | 1.9   |       |
-| MI  | 6.10  |       |
-| MI  | 3.11  |       |
-| MI  | 1.12  |       |
 
 
 
