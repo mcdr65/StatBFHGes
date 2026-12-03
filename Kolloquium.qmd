@@ -26,35 +26,35 @@ Einmal monatlich tauschen sich Statistik-Interessierte über **ausgewählte Them
 
 ## Themen 2027
 
-| Tag | Datum | Thema                                  | Lead   |   |
-|-----|-------|----------------------------------------|--------|---|
-| MI  | 6.1   | Multiples Testen                       | André  |
-| MI  | 3.2   | Computational reproducibility workflow | Patric |
-| MI  | 3.3   |                                        |
-| MI  | 7.4   |                                        |
-| MI  | 5.5   |                                        |
-| MI  | 2.6   |                                        |
-| MI  | 1.9   |                                        |
-| MI  | 6.10  |                                        |
-| MI  | 3.11  |                                        |
-| MI  | 1.12  |                                        |
+| Tag | Datum | Thema                        | Lead   |   |
+|-----|-------|------------------------------|--------|---|
+| MI  | 6.1   | noch offen                   | André  |
+| MI  | 3.2   | Automated analysis workflows | Patric |
+| MI  | 3.3   |                              |
+| MI  | 7.4   |                              |
+| MI  | 5.5   |                              |
+| MI  | 2.6   |                              |
+| MI  | 1.9   |                              |
+| MI  | 6.10  |                              |
+| MI  | 3.11  |                              |
+| MI  | 1.12  |                              |
 
 
 ## Themen 2026
 
 
-| Tag | Datum | Thema                                                                                  | Lead             |   |
-|-----|-------|----------------------------------------------------------------------------------------|------------------|---|
-| MI  | 7.1   | Metaanalyse                                                                            | André            |   |
-| MI  | 4.2   | ---                                                                                    | ---              |   |
-| MI  | 4.3   | Non-Null $H_0$                                                                         | André            |   |
-| MI  | 1.4   | Fisher/Neyman/Bayes                                                                    | André            |   |
-| MI  | 6.5   | Git/GitLab/Magit Workflow                                                              | André            |   |
-| MI  | 3.6   | Git/GitLab, Exercises ([ÜbungsProjekt](https://gitlab.ti.bfh.ch/mta3/gitcollabintro))  | André und Patric |   |
-| MI  | 2.9   | Longitudinal Latent Variable Models ([GitLabPage](https://mta3.pages.ti.bfh.ch/lcmm/)) | André            |   |
-| MI  | 7.10  | ---                                                                                    | ---              |   |
-| MI  | 4.11  | Gaussian finite mixture models (Latent Profile Analysis)                               | André            |   |
-| MI  | 2.12  | Principal Component Analysis [PCA](https://connect.posit.cloud/mcdr65/content/01a236f5-cc55-c232-505c-54b3e2e3de63)                                                          | André            |   |
+| Tag | Datum | Thema                                                                                                        | Lead             |   |
+|-----|-------|--------------------------------------------------------------------------------------------------------------|------------------|---|
+| MI  | 7.1   | Metaanalyse                                                                                                  | André            |   |
+| MI  | 4.2   | ---                                                                                                          | ---              |   |
+| MI  | 4.3   | Non-Null $H_0$                                                                                               | André            |   |
+| MI  | 1.4   | Fisher/Neyman/Bayes                                                                                          | André            |   |
+| MI  | 6.5   | Git/GitLab/Magit Workflow                                                                                    | André            |   |
+| MI  | 3.6   | Git/GitLab, Exercises ([ÜbungsProjekt](https://gitlab.ti.bfh.ch/mta3/gitcollabintro))                        | André und Patric |   |
+| MI  | 2.9   | Longitudinal Latent Variable Models ([GitLabPage](https://mta3.pages.ti.bfh.ch/lcmm/))                       | André            |   |
+| MI  | 7.10  | ---                                                                                                          | ---              |   |
+| MI  | 4.11  | Gaussian finite mixture models (Latent Profile Analysis)                                                     | André            |   |
+| MI  | 2.12  | Principal Component Analysis ([PCA](https://01a236f5-cc55-c232-505c-54b3e2e3de63.share.connect.posit.cloud)) | André            |   |
 
 
 
