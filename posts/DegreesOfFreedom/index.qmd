@@ -11,7 +11,7 @@ lang: de-CH
 
 ## Drei Perspektiven
 
-Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimension eines Unterraums) und Wahrscheinlichkeitsrechnung (unabhängige Zufallskomponenten). Bei orthogonalen Projektionen im gaußschen linearen Modell stimmen diese Perspektiven überein. In allgemeineren Modellen können Freiheitsgrade effektive oder approximative Grössen sein.
+Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimension eines Unterraums) und Wahrscheinlichkeitsrechnung (unabhängige Zufallskomponenten). Bei orthogonalen Projektionen im gaussschen linearen Modell stimmen diese Perspektiven überein. In allgemeineren Modellen können Freiheitsgrade effektive oder approximative Grössen sein.
 
 ## Nebenbedingungen und Dimensionen
 
@@ -59,7 +59,7 @@ Die Abbildung zeigt den zweidimensionalen Schnitt, der die Mittelwertachse und d
 
 ## Multiple lineare Regression
 
-Wir betrachten das gaußsche lineare Modell mit fester Designmatrix
+Wir betrachten das gausssche lineare Modell mit fester Designmatrix
 
 $$\boldsymbol Y=X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad \boldsymbol\varepsilon\sim N_n(0,\sigma^2 I_n).$$
 
@@ -104,7 +104,7 @@ Aus der Rotationsinvarianz folgt $\boldsymbol Z^*=Q^\top\boldsymbol Z\sim N_n(0,
 
 $$\|P\boldsymbol Z\|^2=\boldsymbol Z^\top P\boldsymbol Z=\sum_{j=1}^k (Z_j^*)^2\sim\chi_k^2.$$
 
-Die Freiheitsgrade geben an, wie viele unabhängige gaußsche Koordinaten die Projektion beibehält. Die orthogonalen Projektionen eines sphärisch gaußverteilten Vektors auf zueinander orthogonale Unterräume sind unabhängig. Ihre Kreuzkovarianz ist null und sie sind gemeinsam normalverteilt.
+Die Freiheitsgrade geben an, wie viele unabhängige gausssche Koordinaten die Projektion beibehält. Die orthogonalen Projektionen eines sphärisch gaussverteilten Vektors auf zueinander orthogonale Unterräume sind unabhängig. Ihre Kreuzkovarianz ist null und sie sind gemeinsam normalverteilt.
 
 ```{r}
 #| label: fig-chi
@@ -130,7 +130,7 @@ Wegen $E(\chi^2_\nu)=\nu$ gilt $E(RSS)=(n-p)\sigma^2$. Ein erwartungstreuer Sch�
 
 $$s^2=\frac{RSS}{n-p}.$$
 
-Der Maximum-Likelihood-Schätzer im gaußschen Modell lautet $RSS/n$. Für $p>0$ unterschätzt er $\sigma^2$ im Erwartungswert.
+Der Maximum-Likelihood-Schätzer im gaussschen Modell lautet $RSS/n$. Für $p>0$ unterschätzt er $\sigma^2$ im Erwartungswert.
 
 ```{r}
 #| label: fig-rss
@@ -224,7 +224,7 @@ Der Residuenraum hat 97 Freiheitsgrade. Unter der jeweiligen Nullhypothese folge
 
 ## Erweiterung auf lineare gemischte Modelle
 
-Wir betrachten ein gaußsches lineares gemischtes Modell mit zentrierten, unabhängigen Zufallseffekten $\boldsymbol b$ und Fehlern $\boldsymbol\varepsilon$ mit Kovarianzmatrizen $G$ bzw. $R$.
+Wir betrachten ein gausssches lineares gemischtes Modell mit zentrierten, unabhängigen Zufallseffekten $\boldsymbol b$ und Fehlern $\boldsymbol\varepsilon$ mit Kovarianzmatrizen $G$ bzw. $R$.
 
 $$\boldsymbol Y=X\boldsymbol\beta+Z\boldsymbol b+\boldsymbol\varepsilon,\qquad V=ZGZ^\top+R.$$
 
@@ -278,4 +278,4 @@ Für $\boldsymbol Z\sim N_n(0,I_n)$ und einen orthogonalen Projektor $P$ gilt
 
 $$\boxed{\dim\mathcal C(P)=\operatorname{rank}(P)=\operatorname{tr}(P)=\nu,\qquad \boldsymbol Z^\top P\boldsymbol Z\sim\chi^2_\nu.}$$
 
-Die geometrischen Zerlegungen gelten unabhängig von der Verteilung. Die hier hergeleiteten exakten Referenzverteilungen beruhen auf den gaußschen Modellannahmen.
+Die geometrischen Zerlegungen gelten unabhängig von der Verteilung. Die hier hergeleiteten exakten Referenzverteilungen beruhen auf den gaussschen Modellannahmen.

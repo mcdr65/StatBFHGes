@@ -264,7 +264,7 @@ window.Quarto = {
 
 <section id="drei-perspektiven" class="level2">
 <h2 class="anchored" data-anchor-id="drei-perspektiven">Drei Perspektiven</h2>
-<p>Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimension eines Unterraums) und Wahrscheinlichkeitsrechnung (unabhängige Zufallskomponenten). Bei orthogonalen Projektionen im gaußschen linearen Modell stimmen diese Perspektiven überein. In allgemeineren Modellen können Freiheitsgrade effektive oder approximative Grössen sein.</p>
+<p>Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimension eines Unterraums) und Wahrscheinlichkeitsrechnung (unabhängige Zufallskomponenten). Bei orthogonalen Projektionen im gaussschen linearen Modell stimmen diese Perspektiven überein. In allgemeineren Modellen können Freiheitsgrade effektive oder approximative Grössen sein.</p>
 </section>
 <section id="nebenbedingungen-und-dimensionen" class="level2">
 <h2 class="anchored" data-anchor-id="nebenbedingungen-und-dimensionen">Nebenbedingungen und Dimensionen</h2>
@@ -298,7 +298,7 @@ Abbildung&nbsp;1: Mittelwert- und Residuenkomponente in Orthonormalkoordinaten f
 </section>
 <section id="multiple-lineare-regression" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="multiple-lineare-regression">Multiple lineare Regression</h2>
-<p>Wir betrachten das gaußsche lineare Modell mit fester Designmatrix</p>
+<p>Wir betrachten das gausssche lineare Modell mit fester Designmatrix</p>
 <p><span class="math display">\[\boldsymbol Y=X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad \boldsymbol\varepsilon\sim N_n(0,\sigma^2 I_n).\]</span></p>
 <p>Die Designmatrix <span class="math inline">\(X\)</span> habe <span class="math inline">\(p\)</span> linear unabhängige Spalten einschliesslich der Konstantenspalte, mit <span class="math inline">\(p&lt;n\)</span> und <span class="math inline">\(\sigma^2&gt;0\)</span>. Für den Kleinste-Quadrate-Schätzer und die Projektionsmatrizen gilt</p>
 <p><span class="math display">\[\hat{\boldsymbol\beta}=(X^\top X)^{-1}X^\top\boldsymbol Y,\]</span> <span class="math display">\[P=X(X^\top X)^{-1}X^\top,\qquad M=I-P.\]</span></p>
@@ -328,7 +328,7 @@ Abbildung&nbsp;1: Mittelwert- und Residuenkomponente in Orthonormalkoordinaten f
 <p><span class="math display">\[P=Q\begin{pmatrix}I_k&amp;0\\0&amp;0\end{pmatrix}Q^\top.\]</span></p>
 <p>Aus der Rotationsinvarianz folgt <span class="math inline">\(\boldsymbol Z^*=Q^\top\boldsymbol Z\sim N_n(0,I_n)\)</span> und damit</p>
 <p><span class="math display">\[\|P\boldsymbol Z\|^2=\boldsymbol Z^\top P\boldsymbol Z=\sum_{j=1}^k (Z_j^*)^2\sim\chi_k^2.\]</span></p>
-<p>Die Freiheitsgrade geben an, wie viele unabhängige gaußsche Koordinaten die Projektion beibehält. Die orthogonalen Projektionen eines sphärisch gaußverteilten Vektors auf zueinander orthogonale Unterräume sind unabhängig. Ihre Kreuzkovarianz ist null und sie sind gemeinsam normalverteilt.</p>
+<p>Die Freiheitsgrade geben an, wie viele unabhängige gausssche Koordinaten die Projektion beibehält. Die orthogonalen Projektionen eines sphärisch gaussverteilten Vektors auf zueinander orthogonale Unterräume sind unabhängig. Ihre Kreuzkovarianz ist null und sie sind gemeinsam normalverteilt.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-chi" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -352,7 +352,7 @@ Abbildung&nbsp;2: Simulierte quadrierte Projektionslängen und Dichte der Chi-Qu
 <p><span class="math display">\[\boxed{\frac{RSS}{\sigma^2}=\frac{\boldsymbol e^\top\boldsymbol e}{\sigma^2}\sim\chi^2_{n-p}}.\]</span></p>
 <p>Wegen <span class="math inline">\(E(\chi^2_\nu)=\nu\)</span> gilt <span class="math inline">\(E(RSS)=(n-p)\sigma^2\)</span>. Ein erwartungstreuer Schätzer für <span class="math inline">\(\sigma^2\)</span> ist somit</p>
 <p><span class="math display">\[s^2=\frac{RSS}{n-p}.\]</span></p>
-<p>Der Maximum-Likelihood-Schätzer im gaußschen Modell lautet <span class="math inline">\(RSS/n\)</span>. Für <span class="math inline">\(p&gt;0\)</span> unterschätzt er <span class="math inline">\(\sigma^2\)</span> im Erwartungswert.</p>
+<p>Der Maximum-Likelihood-Schätzer im gaussschen Modell lautet <span class="math inline">\(RSS/n\)</span>. Für <span class="math inline">\(p&gt;0\)</span> unterschätzt er <span class="math inline">\(\sigma^2\)</span> im Erwartungswert.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output cell-output-stdout">
 <pre><code>erwartungstreu             ML 
@@ -529,7 +529,7 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 </section>
 <section id="erweiterung-auf-lineare-gemischte-modelle" class="level2">
 <h2 class="anchored" data-anchor-id="erweiterung-auf-lineare-gemischte-modelle">Erweiterung auf lineare gemischte Modelle</h2>
-<p>Wir betrachten ein gaußsches lineares gemischtes Modell mit zentrierten, unabhängigen Zufallseffekten <span class="math inline">\(\boldsymbol b\)</span> und Fehlern <span class="math inline">\(\boldsymbol\varepsilon\)</span> mit Kovarianzmatrizen <span class="math inline">\(G\)</span> bzw. <span class="math inline">\(R\)</span>.</p>
+<p>Wir betrachten ein gausssches lineares gemischtes Modell mit zentrierten, unabhängigen Zufallseffekten <span class="math inline">\(\boldsymbol b\)</span> und Fehlern <span class="math inline">\(\boldsymbol\varepsilon\)</span> mit Kovarianzmatrizen <span class="math inline">\(G\)</span> bzw. <span class="math inline">\(R\)</span>.</p>
 <p><span class="math display">\[\boldsymbol Y=X\boldsymbol\beta+Z\boldsymbol b+\boldsymbol\varepsilon,\qquad V=ZGZ^\top+R.\]</span></p>
 <p>Ist die marginale Kovarianzmatrix <span class="math inline">\(V\)</span> bekannt und positiv definit, überführt die Transformation mit <span class="math inline">\(V^{-1/2}\)</span> den marginalen Zufallsterm in einen standardnormalverteilten Vektor. Der transformierte Spaltenraum ist <span class="math inline">\(\mathcal C(V^{-1/2}X)\)</span>. Bei vollständig bekanntem <span class="math inline">\(V\)</span> sind standardisierte Wald-Statistiken für einzelne Kontraste unter der Nullhypothese standardnormalverteilt. Hat <span class="math inline">\(V\)</span> die Form <span class="math inline">\(\sigma^2 V_0\)</span> mit bekanntem positiv definitem <span class="math inline">\(V_0\)</span>, liefert die Transformation mit <span class="math inline">\(V_0^{-1/2}\)</span> und die Schätzung von <span class="math inline">\(\sigma^2\)</span> aus dem transformierten Residuenraum wieder eine exakte t-Verteilung mit <span class="math inline">\(n-p\)</span> Freiheitsgraden, sofern <span class="math inline">\(X\)</span> vollen Spaltenrang <span class="math inline">\(p&lt;n\)</span> hat.</p>
 <p>In der Praxis werden häufig mehrere Kovarianzparameter <span class="math inline">\(\theta\)</span> geschätzt. Für einen Kontrast <span class="math inline">\(c^\top\beta\)</span> der fixen Effekte beträgt die Varianz seines Schätzers bei gegebenem <span class="math inline">\(\theta\)</span></p>
@@ -602,7 +602,7 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 </table>
 <p>Für <span class="math inline">\(\boldsymbol Z\sim N_n(0,I_n)\)</span> und einen orthogonalen Projektor <span class="math inline">\(P\)</span> gilt</p>
 <p><span class="math display">\[\boxed{\dim\mathcal C(P)=\operatorname{rank}(P)=\operatorname{tr}(P)=\nu,\qquad \boldsymbol Z^\top P\boldsymbol Z\sim\chi^2_\nu.}\]</span></p>
-<p>Die geometrischen Zerlegungen gelten unabhängig von der Verteilung. Die hier hergeleiteten exakten Referenzverteilungen beruhen auf den gaußschen Modellannahmen.</p>
+<p>Die geometrischen Zerlegungen gelten unabhängig von der Verteilung. Die hier hergeleiteten exakten Referenzverteilungen beruhen auf den gaussschen Modellannahmen.</p>
 
 
 </section>
