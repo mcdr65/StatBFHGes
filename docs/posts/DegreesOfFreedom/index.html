@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de-CH" xml:lang="de-CH"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.36">
@@ -7,10 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="André Meichtry">
-<meta name="dcterms.date" content="2026-12-08">
-<meta name="description" content="From projection geometry to probability distributions">
+<meta name="description" content="Von der Projektionsgeometrie zu Wahrscheinlichkeitsverteilungen">
 
-<title>Degrees of Freedom – Statistik-Beratung G</title>
+<title>Freiheitsgrade – Statistik-Beratung G</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -60,17 +59,17 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
   }
 }</script>
 
@@ -117,8 +116,8 @@ window.Quarto = {
     <span class="navbar-title">Statistik-Beratung G</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Suchen"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navigation umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -193,15 +192,15 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Degrees of Freedom</h1>
+      <h1 class="title">Freiheitsgrade</h1>
                   <div>
         <div class="description">
-          From projection geometry to probability distributions
+          Von der Projektionsgeometrie zu Wahrscheinlichkeitsverteilungen
         </div>
       </div>
                           <div class="quarto-categories">
-                <div class="quarto-category">linear algebra</div>
-                <div class="quarto-category">probability distributions</div>
+                <div class="quarto-category">lineare Algebra</div>
+                <div class="quarto-category">Wahrscheinlichkeitsverteilungen</div>
               </div>
                   </div>
   </div>
@@ -210,16 +209,16 @@ window.Quarto = {
   <div class="quarto-title-meta">
 
       <div>
-      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-heading">Autor:in</div>
       <div class="quarto-title-meta-contents">
                <p>André Meichtry </p>
             </div>
     </div>
       
       <div>
-      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-heading">Veröffentlichungsdatum</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 8, 2026</p>
+        <p class="date">8. Dezember 2026</p>
       </div>
     </div>
     
@@ -232,27 +231,27 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+    <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul>
-  <li><a href="#three-perspectives" id="toc-three-perspectives" class="nav-link active" data-scroll-target="#three-perspectives">Three perspectives</a></li>
-  <li><a href="#constraints-and-dimensions" id="toc-constraints-and-dimensions" class="nav-link" data-scroll-target="#constraints-and-dimensions">Constraints and dimensions</a></li>
-  <li><a href="#estimating-a-mean-orthogonal-projection" id="toc-estimating-a-mean-orthogonal-projection" class="nav-link" data-scroll-target="#estimating-a-mean-orthogonal-projection">Estimating a mean: orthogonal projection</a></li>
-  <li><a href="#multiple-linear-regression" id="toc-multiple-linear-regression" class="nav-link" data-scroll-target="#multiple-linear-regression">Multiple linear regression</a>
+  <li><a href="#drei-perspektiven" id="toc-drei-perspektiven" class="nav-link active" data-scroll-target="#drei-perspektiven">Drei Perspektiven</a></li>
+  <li><a href="#nebenbedingungen-und-dimensionen" id="toc-nebenbedingungen-und-dimensionen" class="nav-link" data-scroll-target="#nebenbedingungen-und-dimensionen">Nebenbedingungen und Dimensionen</a></li>
+  <li><a href="#orthogonale-projektion-bei-der-schätzung-des-mittelwerts" id="toc-orthogonale-projektion-bei-der-schätzung-des-mittelwerts" class="nav-link" data-scroll-target="#orthogonale-projektion-bei-der-schätzung-des-mittelwerts">Orthogonale Projektion bei der Schätzung des Mittelwerts</a></li>
+  <li><a href="#multiple-lineare-regression" id="toc-multiple-lineare-regression" class="nav-link" data-scroll-target="#multiple-lineare-regression">Multiple lineare Regression</a>
   <ul class="collapse">
-  <li><a href="#eigenvalues-rank-and-trace" id="toc-eigenvalues-rank-and-trace" class="nav-link" data-scroll-target="#eigenvalues-rank-and-trace">Eigenvalues, rank and trace</a></li>
+  <li><a href="#eigenwerte-rang-und-spur" id="toc-eigenwerte-rang-und-spur" class="nav-link" data-scroll-target="#eigenwerte-rang-und-spur">Eigenwerte, Rang und Spur</a></li>
   </ul></li>
-  <li><a href="#the-bridge-to-the-chi-squared-distribution" id="toc-the-bridge-to-the-chi-squared-distribution" class="nav-link" data-scroll-target="#the-bridge-to-the-chi-squared-distribution">The bridge to the chi-squared distribution</a></li>
-  <li><a href="#residual-sum-of-squares-and-variance-estimation" id="toc-residual-sum-of-squares-and-variance-estimation" class="nav-link" data-scroll-target="#residual-sum-of-squares-and-variance-estimation">Residual sum of squares and variance estimation</a></li>
-  <li><a href="#students-t-distribution" id="toc-students-t-distribution" class="nav-link" data-scroll-target="#students-t-distribution">Student’s t-distribution</a></li>
-  <li><a href="#the-f-distribution-and-nested-models" id="toc-the-f-distribution-and-nested-models" class="nav-link" data-scroll-target="#the-f-distribution-and-nested-models">The F-distribution and nested models</a></li>
-  <li><a href="#worked-regression-example" id="toc-worked-regression-example" class="nav-link" data-scroll-target="#worked-regression-example">Worked regression example</a></li>
-  <li><a href="#extension-to-linear-mixed-models" id="toc-extension-to-linear-mixed-models" class="nav-link" data-scroll-target="#extension-to-linear-mixed-models">Extension to linear mixed models</a>
+  <li><a href="#zusammenhang-mit-der-chi-quadrat-verteilung" id="toc-zusammenhang-mit-der-chi-quadrat-verteilung" class="nav-link" data-scroll-target="#zusammenhang-mit-der-chi-quadrat-verteilung">Zusammenhang mit der Chi-Quadrat-Verteilung</a></li>
+  <li><a href="#residuenquadratsumme-und-varianzschätzung" id="toc-residuenquadratsumme-und-varianzschätzung" class="nav-link" data-scroll-target="#residuenquadratsumme-und-varianzschätzung">Residuenquadratsumme und Varianzschätzung</a></li>
+  <li><a href="#studentsche-t-verteilung" id="toc-studentsche-t-verteilung" class="nav-link" data-scroll-target="#studentsche-t-verteilung">Studentsche t-Verteilung</a></li>
+  <li><a href="#f-verteilung-und-geschachtelte-modelle" id="toc-f-verteilung-und-geschachtelte-modelle" class="nav-link" data-scroll-target="#f-verteilung-und-geschachtelte-modelle">F-Verteilung und geschachtelte Modelle</a></li>
+  <li><a href="#durchgerechnetes-regressionsbeispiel" id="toc-durchgerechnetes-regressionsbeispiel" class="nav-link" data-scroll-target="#durchgerechnetes-regressionsbeispiel">Durchgerechnetes Regressionsbeispiel</a></li>
+  <li><a href="#erweiterung-auf-lineare-gemischte-modelle" id="toc-erweiterung-auf-lineare-gemischte-modelle" class="nav-link" data-scroll-target="#erweiterung-auf-lineare-gemischte-modelle">Erweiterung auf lineare gemischte Modelle</a>
   <ul class="collapse">
-  <li><a href="#recovering-the-classical-result" id="toc-recovering-the-classical-result" class="nav-link" data-scroll-target="#recovering-the-classical-result">Recovering the classical result</a></li>
+  <li><a href="#klassische-freiheitsgrade-als-spezialfall" id="toc-klassische-freiheitsgrade-als-spezialfall" class="nav-link" data-scroll-target="#klassische-freiheitsgrade-als-spezialfall">Klassische Freiheitsgrade als Spezialfall</a></li>
   </ul></li>
-  <li><a href="#effective-degrees-of-freedom-in-penalized-regression" id="toc-effective-degrees-of-freedom-in-penalized-regression" class="nav-link" data-scroll-target="#effective-degrees-of-freedom-in-penalized-regression">Effective degrees of freedom in penalized regression</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#effektive-freiheitsgrade-in-der-penalisierten-regression" id="toc-effektive-freiheitsgrade-in-der-penalisierten-regression" class="nav-link" data-scroll-target="#effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression</a></li>
+  <li><a href="#zusammenfassung" id="toc-zusammenfassung" class="nav-link" data-scroll-target="#zusammenfassung">Zusammenfassung</a></li>
   </ul>
 </nav>
     </div>
@@ -263,30 +262,30 @@ window.Quarto = {
 
 
 
-<section id="three-perspectives" class="level2">
-<h2 class="anchored" data-anchor-id="three-perspectives">Three perspectives</h2>
-<p>Degrees of freedom connect algebra (independent coordinates), geometry (dimension of a subspace), and probability (independent random components). In Gaussian linear models these perspectives coincide exactly. In more general models, degrees of freedom can instead be effective or approximate quantities.</p>
+<section id="drei-perspektiven" class="level2">
+<h2 class="anchored" data-anchor-id="drei-perspektiven">Drei Perspektiven</h2>
+<p>Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimension eines Unterraums) und Wahrscheinlichkeitsrechnung (unabhängige Zufallskomponenten). Bei orthogonalen Projektionen im gaußschen linearen Modell stimmen diese Perspektiven überein. In allgemeineren Modellen können Freiheitsgrade effektive oder approximative Grössen sein.</p>
 </section>
-<section id="constraints-and-dimensions" class="level2">
-<h2 class="anchored" data-anchor-id="constraints-and-dimensions">Constraints and dimensions</h2>
-<p>Consider <span class="math inline">\(\boldsymbol y=(y_1,y_2,y_3)^\top\in\mathbb R^3\)</span>. Without constraints, three coordinates can vary freely. Imposing</p>
+<section id="nebenbedingungen-und-dimensionen" class="level2">
+<h2 class="anchored" data-anchor-id="nebenbedingungen-und-dimensionen">Nebenbedingungen und Dimensionen</h2>
+<p>Sei <span class="math inline">\(\boldsymbol y=(y_1,y_2,y_3)^\top\in\mathbb R^3\)</span>. Ohne Nebenbedingungen sind alle drei Koordinaten frei wählbar. Mit der Nebenbedingung</p>
 <p><span class="math display">\[y_1+y_2+y_3=0\]</span></p>
-<p>leaves two independent coordinates: <span class="math inline">\(y_3=-y_1-y_2\)</span>. This defines a plane through the origin, perpendicular to <span class="math inline">\(\boldsymbol 1=(1,1,1)^\top\)</span>. Its dimension is two.</p>
-<p>More generally, <span class="math inline">\(A\boldsymbol y=0\)</span> defines a subspace of dimension <span class="math inline">\(n-\operatorname{rank}(A)\)</span> by the rank-nullity theorem.</p>
+<p>bleiben zwei Koordinaten frei wählbar, denn <span class="math inline">\(y_3=-y_1-y_2\)</span>. Die Gleichung beschreibt eine Ebene durch den Ursprung, die senkrecht auf <span class="math inline">\(\boldsymbol 1=(1,1,1)^\top\)</span> steht. Ihre Dimension ist zwei.</p>
+<p>Allgemein definiert <span class="math inline">\(A\boldsymbol y=0\)</span> für <span class="math inline">\(\boldsymbol y\in\mathbb R^n\)</span> nach dem Rangsatz einen Unterraum der Dimension <span class="math inline">\(n-\operatorname{rank}(A)\)</span>.</p>
 </section>
-<section id="estimating-a-mean-orthogonal-projection" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="estimating-a-mean-orthogonal-projection">Estimating a mean: orthogonal projection</h2>
-<p>For <span class="math inline">\(n\)</span> observations,</p>
+<section id="orthogonale-projektion-bei-der-schätzung-des-mittelwerts" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="orthogonale-projektion-bei-der-schätzung-des-mittelwerts">Orthogonale Projektion bei der Schätzung des Mittelwerts</h2>
+<p>Für <span class="math inline">\(n\)</span> Beobachtungen gilt</p>
 <p><span class="math display">\[\boldsymbol y=\bar y\boldsymbol 1+\boldsymbol e,\]</span></p>
-<p>where <span class="math inline">\(\boldsymbol e=\boldsymbol y-\bar y\boldsymbol 1\)</span>. Since <span class="math inline">\(\boldsymbol 1^\top\boldsymbol e=0\)</span>, the residual is orthogonal to the fitted vector. The projection matrix is <span class="math inline">\(P_0=\boldsymbol 1\boldsymbol 1^\top/n\)</span>.</p>
+<p>mit <span class="math inline">\(\boldsymbol e=\boldsymbol y-\bar y\boldsymbol 1\)</span>. Aus <span class="math inline">\(\boldsymbol 1^\top\boldsymbol e=0\)</span> folgt, dass der Residuenvektor orthogonal zum Vektor der angepassten Werte steht. Die Projektionsmatrix ist <span class="math inline">\(P_0=\boldsymbol 1\boldsymbol 1^\top/n\)</span>.</p>
 <p><span class="math display">\[\mathbb R^n=\underbrace{\operatorname{span}(\boldsymbol 1)}_{1}\oplus\underbrace{\operatorname{span}(\boldsymbol 1)^\perp}_{n-1}.\]</span></p>
-<p>The symbol <span class="math inline">\(\oplus\)</span> denotes a direct sum; here the subspaces are also orthogonal.</p>
+<p>Das Symbol <span class="math inline">\(\oplus\)</span> bezeichnet die direkte Summe. Hier sind die beiden Unterräume zudem orthogonal.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-mean" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Mean and residual components in orthonormal coordinates for three observations. The residual plane is perpendicular to the mean axis.
+Abbildung&nbsp;1: Mittelwert- und Residuenkomponente in Orthonormalkoordinaten für drei Beobachtungen. Die Residuenebene steht senkrecht auf der Mittelwertachse.
 </figcaption>
 <div aria-describedby="fig-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="index_files/figure-html/fig-mean-1.png" class="img-fluid figure-img column-page" width="672">
@@ -295,47 +294,47 @@ Figure&nbsp;1: Mean and residual components in orthonormal coordinates for three
 </div>
 </div>
 </div>
-<p>The figure shows a two-dimensional cross-section, not the entire residual plane. Estimating the mean consumes one dimension, leaving <span class="math inline">\(n-1\)</span> residual degrees of freedom.</p>
+<p>Die Abbildung zeigt den zweidimensionalen Schnitt, der die Mittelwertachse und den beobachteten Residuenvektor enthält. Der Mittelwert beansprucht eine Dimension. Damit verbleiben <span class="math inline">\(n-1\)</span> Residuenfreiheitsgrade.</p>
 </section>
-<section id="multiple-linear-regression" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="multiple-linear-regression">Multiple linear regression</h2>
-<p>Assume the fixed-design Gaussian model</p>
+<section id="multiple-lineare-regression" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="multiple-lineare-regression">Multiple lineare Regression</h2>
+<p>Wir betrachten das gaußsche lineare Modell mit fester Designmatrix</p>
 <p><span class="math display">\[\boldsymbol Y=X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad \boldsymbol\varepsilon\sim N_n(0,\sigma^2 I_n).\]</span></p>
-<p>Let <span class="math inline">\(X\)</span> have <span class="math inline">\(p\)</span> linearly independent columns, including the intercept. The least-squares estimator and projection matrices are</p>
+<p>Die Designmatrix <span class="math inline">\(X\)</span> habe <span class="math inline">\(p\)</span> linear unabhängige Spalten einschliesslich der Konstantenspalte, mit <span class="math inline">\(p&lt;n\)</span> und <span class="math inline">\(\sigma^2&gt;0\)</span>. Für den Kleinste-Quadrate-Schätzer und die Projektionsmatrizen gilt</p>
 <p><span class="math display">\[\hat{\boldsymbol\beta}=(X^\top X)^{-1}X^\top\boldsymbol Y,\]</span> <span class="math display">\[P=X(X^\top X)^{-1}X^\top,\qquad M=I-P.\]</span></p>
-<p>The fitted vector is <span class="math inline">\(P\boldsymbol Y\)</span> and the residual is <span class="math inline">\(M\boldsymbol Y\)</span>. Both matrices are symmetric and idempotent, and <span class="math inline">\(PM=0\)</span>.</p>
+<p>Der Vektor der angepassten Werte ist <span class="math inline">\(P\boldsymbol Y\)</span>, der Residuenvektor ist <span class="math inline">\(M\boldsymbol Y\)</span>. Beide Projektionsmatrizen sind symmetrisch und idempotent, und es gilt <span class="math inline">\(PM=0\)</span>.</p>
 <p><span class="math display">\[\mathbb R^n=\underbrace{\mathcal C(X)}_{p}\oplus\underbrace{\mathcal C(X)^\perp}_{n-p}.\]</span></p>
-<p>Thus residual degrees of freedom are <span class="math inline">\(n-p\)</span>, or more generally <span class="math inline">\(n-\operatorname{rank}(X)\)</span> for a rank-deficient design. The number of independent fitted directions, not merely the number of named coefficients, matters.</p>
-<section id="eigenvalues-rank-and-trace" class="level3 page-columns page-full">
-<h3 class="anchored" data-anchor-id="eigenvalues-rank-and-trace">Eigenvalues, rank and trace</h3>
-<p>If <span class="math inline">\(Pv=\lambda v\)</span>, then <span class="math inline">\(P^2v=\lambda^2v=Pv\)</span>. Hence <span class="math inline">\(\lambda^2=\lambda\)</span> and <span class="math inline">\(\lambda\in\{0,1\}\)</span>. The eigenvectors with eigenvalue one span the fitted space.</p>
+<p>Der Residuenraum hat damit <span class="math inline">\(n-p\)</span> Freiheitsgrade. Allgemein gilt auch bei rangdefizienter Designmatrix <span class="math inline">\(n-\operatorname{rank}(X)\)</span>, wobei <span class="math inline">\(P\)</span> dann als orthogonale Projektion auf den Spaltenraum von <span class="math inline">\(X\)</span> definiert ist. Massgeblich ist die Zahl der linear unabhängigen Richtungen im Spaltenraum.</p>
+<section id="eigenwerte-rang-und-spur" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="eigenwerte-rang-und-spur">Eigenwerte, Rang und Spur</h3>
+<p>Ist <span class="math inline">\(v\)</span> ein Eigenvektor mit <span class="math inline">\(Pv=\lambda v\)</span>, so gilt <span class="math inline">\(P^2v=\lambda^2v=Pv\)</span>. Daraus folgt <span class="math inline">\(\lambda^2=\lambda\)</span> und somit <span class="math inline">\(\lambda\in\{0,1\}\)</span>. Die Eigenvektoren zum Eigenwert eins spannen den Spaltenraum von <span class="math inline">\(P\)</span> auf.</p>
 <p><span class="math display">\[\boxed{\dim\mathcal C(P)=\operatorname{rank}(P)=\operatorname{tr}(P)}\]</span></p>
 <div class="cell column-page">
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 1 1 1 0 0 0 0 0 0 0</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  fitted residual 
+<pre><code>  Modell Residuen 
        3        7 </code></pre>
 </div>
 </div>
 </section>
 </section>
-<section id="the-bridge-to-the-chi-squared-distribution" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="the-bridge-to-the-chi-squared-distribution">The bridge to the chi-squared distribution</h2>
-<p>Let <span class="math inline">\(\boldsymbol Z\sim N_n(0,I_n)\)</span>. Its squared length is</p>
+<section id="zusammenhang-mit-der-chi-quadrat-verteilung" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="zusammenhang-mit-der-chi-quadrat-verteilung">Zusammenhang mit der Chi-Quadrat-Verteilung</h2>
+<p>Sei <span class="math inline">\(\boldsymbol Z\sim N_n(0,I_n)\)</span>. Für seine quadrierte Länge gilt</p>
 <p><span class="math display">\[\|\boldsymbol Z\|^2=\sum_{j=1}^n Z_j^2\sim\chi_n^2.\]</span></p>
-<p>For an orthogonal projector <span class="math inline">\(P\)</span> of rank <span class="math inline">\(k\)</span>, choose an orthogonal matrix <span class="math inline">\(Q\)</span> whose columns are eigenvectors of <span class="math inline">\(P\)</span>. Then</p>
+<p>Sei <span class="math inline">\(P\)</span> ein orthogonaler Projektor vom Rang <span class="math inline">\(k\)</span>. Wir wählen eine orthogonale Matrix <span class="math inline">\(Q\)</span>, deren Spalten Eigenvektoren von <span class="math inline">\(P\)</span> sind. Die Eigenvektoren zum Eigenwert eins stehen zuerst. Dann gilt</p>
 <p><span class="math display">\[P=Q\begin{pmatrix}I_k&amp;0\\0&amp;0\end{pmatrix}Q^\top.\]</span></p>
-<p>Rotational invariance gives <span class="math inline">\(\boldsymbol Z^*=Q^\top\boldsymbol Z\sim N_n(0,I_n)\)</span>. Thus</p>
+<p>Aus der Rotationsinvarianz folgt <span class="math inline">\(\boldsymbol Z^*=Q^\top\boldsymbol Z\sim N_n(0,I_n)\)</span> und damit</p>
 <p><span class="math display">\[\|P\boldsymbol Z\|^2=\boldsymbol Z^\top P\boldsymbol Z=\sum_{j=1}^k (Z_j^*)^2\sim\chi_k^2.\]</span></p>
-<p>The degrees of freedom count independent Gaussian coordinates retained by the projection. Orthogonal projections onto complementary subspaces are independent for spherical Gaussian vectors: their cross-covariance is zero and they are jointly Gaussian.</p>
+<p>Die Freiheitsgrade geben an, wie viele unabhängige gaußsche Koordinaten die Projektion beibehält. Die orthogonalen Projektionen eines sphärisch gaußverteilten Vektors auf zueinander orthogonale Unterräume sind unabhängig. Ihre Kreuzkovarianz ist null und sie sind gemeinsam normalverteilt.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-chi" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Simulated squared projection lengths and the chi-squared density.
+Abbildung&nbsp;2: Simulierte quadrierte Projektionslängen und Dichte der Chi-Quadrat-Verteilung.
 </figcaption>
 <div aria-describedby="fig-chi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="index_files/figure-html/fig-chi-1.png" class="img-fluid figure-img column-page" width="672">
@@ -345,25 +344,25 @@ Figure&nbsp;2: Simulated squared projection lengths and the chi-squared density.
 </div>
 </div>
 </section>
-<section id="residual-sum-of-squares-and-variance-estimation" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="residual-sum-of-squares-and-variance-estimation">Residual sum of squares and variance estimation</h2>
-<p>Because <span class="math inline">\(MX\boldsymbol\beta=0\)</span>,</p>
+<section id="residuenquadratsumme-und-varianzschätzung" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="residuenquadratsumme-und-varianzschätzung">Residuenquadratsumme und Varianzschätzung</h2>
+<p>Aus <span class="math inline">\(MX\boldsymbol\beta=0\)</span> folgt</p>
 <p><span class="math display">\[\boldsymbol e=M\boldsymbol Y=M\boldsymbol\varepsilon.\]</span></p>
-<p>Consequently,</p>
+<p>Für die Residuenquadratsumme <span class="math inline">\(RSS\)</span> gilt daher</p>
 <p><span class="math display">\[\boxed{\frac{RSS}{\sigma^2}=\frac{\boldsymbol e^\top\boldsymbol e}{\sigma^2}\sim\chi^2_{n-p}}.\]</span></p>
-<p>Since <span class="math inline">\(E(\chi^2_\nu)=\nu\)</span>, we have <span class="math inline">\(E(RSS)=(n-p)\sigma^2\)</span>. The unbiased variance estimator is therefore</p>
+<p>Wegen <span class="math inline">\(E(\chi^2_\nu)=\nu\)</span> gilt <span class="math inline">\(E(RSS)=(n-p)\sigma^2\)</span>. Ein erwartungstreuer Schätzer für <span class="math inline">\(\sigma^2\)</span> ist somit</p>
 <p><span class="math display">\[s^2=\frac{RSS}{n-p}.\]</span></p>
-<p>In contrast, the Gaussian maximum likelihood estimator is <span class="math inline">\(RSS/n\)</span> and is biased downward in finite samples when <span class="math inline">\(p&gt;0\)</span>.</p>
+<p>Der Maximum-Likelihood-Schätzer im gaußschen Modell lautet <span class="math inline">\(RSS/n\)</span>. Für <span class="math inline">\(p&gt;0\)</span> unterschätzt er <span class="math inline">\(\sigma^2\)</span> im Erwartungswert.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output cell-output-stdout">
-<pre><code>unbiased       ML 
-  1.0074   0.7052 </code></pre>
+<pre><code>erwartungstreu             ML 
+        1.0074         0.7052 </code></pre>
 </div>
 <div class="cell-output-display page-columns page-full">
 <div id="fig-rss" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Residual squared lengths in the seven-dimensional residual space.
+Abbildung&nbsp;3: Simulierte quadrierte Längen im siebendimensionalen Residuenraum bei Einheitsvarianz.
 </figcaption>
 <div aria-describedby="fig-rss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="index_files/figure-html/fig-rss-1.png" class="img-fluid figure-img column-page" width="672">
@@ -373,19 +372,19 @@ Figure&nbsp;3: Residual squared lengths in the seven-dimensional residual space.
 </div>
 </div>
 </section>
-<section id="students-t-distribution" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="students-t-distribution">Student’s t-distribution</h2>
-<p>For known <span class="math inline">\(\sigma\)</span>,</p>
+<section id="studentsche-t-verteilung" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="studentsche-t-verteilung">Studentsche t-Verteilung</h2>
+<p>Die mit <span class="math inline">\(\sigma\)</span> standardisierte Abweichung des Koeffizientenschätzers ist standardnormalverteilt.</p>
 <p><span class="math display">\[Z_j=\frac{\hat\beta_j-\beta_j}{\sigma\sqrt{[(X^\top X)^{-1}]_{jj}}}\sim N(0,1).\]</span></p>
-<p>The coefficient estimate depends on the fitted projection; <span class="math inline">\(s^2\)</span> depends on the orthogonal residual projection. Hence <span class="math inline">\(Z_j\)</span> and <span class="math inline">\(U=RSS/\sigma^2\sim\chi^2_{n-p}\)</span> are independent. Substituting <span class="math inline">\(s\)</span> for <span class="math inline">\(\sigma\)</span> gives</p>
+<p>Der Koeffizientenschätzer hängt von der Projektion auf den Spaltenraum von <span class="math inline">\(X\)</span> ab, während <span class="math inline">\(s^2\)</span> von der orthogonalen Projektion auf den Residuenraum abhängt. Daher sind <span class="math inline">\(Z_j\)</span> und <span class="math inline">\(U=RSS/\sigma^2\sim\chi^2_{n-p}\)</span> unabhängig. Ersetzen wir <span class="math inline">\(\sigma\)</span> durch <span class="math inline">\(s\)</span>, erhalten wir</p>
 <p><span class="math display">\[\boxed{T_j=\frac{\hat\beta_j-\beta_j}{s\sqrt{[(X^\top X)^{-1}]_{jj}}}=\frac{Z_j}{\sqrt{U/(n-p)}}\sim t_{n-p}}.\]</span></p>
-<p>The degrees of freedom describe the residual space used to estimate the variance, not the dimension of the coefficient being tested.</p>
+<p>Die Freiheitsgrade entsprechen der Dimension des Residuenraums, aus dem die Varianz geschätzt wird.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-t" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Small degrees of freedom imply heavier tails.
+Abbildung&nbsp;4: Bei wenigen Freiheitsgraden hat die t-Verteilung schwerere Verteilungsränder.
 </figcaption>
 <div aria-describedby="fig-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="index_files/figure-html/fig-t-1.png" class="img-fluid figure-img column-page" width="672">
@@ -395,21 +394,21 @@ Figure&nbsp;4: Small degrees of freedom imply heavier tails.
 </div>
 </div>
 </section>
-<section id="the-f-distribution-and-nested-models" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="the-f-distribution-and-nested-models">The F-distribution and nested models</h2>
-<p>Let <span class="math inline">\(\mathcal C(X_0)\subset\mathcal C(X_1)\)</span> with dimensions <span class="math inline">\(p_0\)</span> and <span class="math inline">\(p_1\)</span>. The difference <span class="math inline">\(P_1-P_0\)</span> is an orthogonal projector onto the additional fitted directions. The decomposition is</p>
+<section id="f-verteilung-und-geschachtelte-modelle" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="f-verteilung-und-geschachtelte-modelle">F-Verteilung und geschachtelte Modelle</h2>
+<p>Seien <span class="math inline">\(\mathcal C(X_0)\subsetneq\mathcal C(X_1)\)</span> die Spaltenräume zweier geschachtelter Modelle mit Dimensionen <span class="math inline">\(p_0&lt;p_1&lt;n\)</span>. Die Differenz ihrer orthogonalen Projektoren <span class="math inline">\(P_1-P_0\)</span> projiziert orthogonal auf die zusätzlichen Modellrichtungen. Damit ergibt sich die Zerlegung</p>
 <p><span class="math display">\[\mathbb R^n=\underbrace{\mathcal C(X_0)}_{p_0}\oplus\underbrace{[\mathcal C(X_1)\cap\mathcal C(X_0)^\perp]}_{p_1-p_0}\oplus\underbrace{\mathcal C(X_1)^\perp}_{n-p_1}.\]</span></p>
-<p>Under the null hypothesis that the smaller model contains the true mean, the two independent squared lengths are</p>
+<p>Unter der Nullhypothese <span class="math inline">\(E(\boldsymbol Y)\in\mathcal C(X_0)\)</span> sind die beiden skalierten quadrierten Projektionslängen unabhängig und es gilt</p>
 <p><span class="math display">\[\frac{RSS_0-RSS_1}{\sigma^2}\sim\chi^2_{p_1-p_0},\qquad \frac{RSS_1}{\sigma^2}\sim\chi^2_{n-p_1}.\]</span></p>
-<p>Their normalized ratio is</p>
+<p>Teilen wir jede der beiden Grössen durch ihre Freiheitsgrade und bilden den Quotienten, erhalten wir</p>
 <p><span class="math display">\[\boxed{F=\frac{(RSS_0-RSS_1)/(p_1-p_0)}{RSS_1/(n-p_1)}\sim F_{p_1-p_0,n-p_1}}.\]</span></p>
-<p>The two degrees-of-freedom parameters are dimensions of two mutually orthogonal subspaces. For one restriction, the corresponding F statistic equals the squared t statistic.</p>
+<p>Die Freiheitsgrade im Zähler und im Nenner entsprechen den Dimensionen zweier zueinander orthogonaler Unterräume. Bei einer einzelnen linearen Restriktion entspricht die F-Statistik dem Quadrat der t-Statistik für dieselbe Nullhypothese.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-f" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Simulated F statistic under the null hypothesis.
+Abbildung&nbsp;5: Simulierte F-Statistik unter der Nullhypothese.
 </figcaption>
 <div aria-describedby="fig-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="index_files/figure-html/fig-f-1.png" class="img-fluid figure-img column-page" width="672">
@@ -419,8 +418,8 @@ Figure&nbsp;5: Simulated F statistic under the null hypothesis.
 </div>
 </div>
 </section>
-<section id="worked-regression-example" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="worked-regression-example">Worked regression example</h2>
+<section id="durchgerechnetes-regressionsbeispiel" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="durchgerechnetes-regressionsbeispiel">Durchgerechnetes Regressionsbeispiel</h2>
 <div class="cell page-columns page-full">
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -479,34 +478,34 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Subspace</th>
+<th>Unterraum</th>
 <th style="text-align: right;">Dimension</th>
-<th>Sum of squares</th>
+<th>Quadratsumme</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Mean</td>
+<td>Mittelwert</td>
 <td style="text-align: right;">1</td>
 <td><span class="math inline">\(n\bar y^2\)</span></td>
 </tr>
 <tr class="even">
-<td>Regression beyond mean</td>
+<td>Regression über den Mittelwert hinaus</td>
 <td style="text-align: right;">2</td>
 <td>SSR</td>
 </tr>
 <tr class="odd">
-<td>Residual</td>
+<td>Residuen</td>
 <td style="text-align: right;">97</td>
 <td>RSS</td>
 </tr>
 <tr class="even">
-<td>Total centered</td>
+<td>Gesamt, zentriert</td>
 <td style="text-align: right;">99</td>
 <td>TSS</td>
 </tr>
 <tr class="odd">
-<td>Total uncentered</td>
+<td>Gesamt, unzentriert</td>
 <td style="text-align: right;">100</td>
 <td><span class="math inline">\(\boldsymbol y^\top\boldsymbol y\)</span></td>
 </tr>
@@ -514,92 +513,96 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 </table>
 <div class="cell column-page">
 <div class="cell-output cell-output-stdout">
-<pre><code>      mean regression   residual 
+<pre><code>Mittelwert Regression   Residuen 
     512.86      86.55      87.78 </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>         total sum_components 
-         687.2          687.2 </code></pre>
+<pre><code>               Gesamt Summe_der_Komponenten 
+                687.2                 687.2 </code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>t_squared partial_F 
-    68.32     68.32 </code></pre>
+<pre><code>   t_Quadrat partielles_F 
+       68.32        68.32 </code></pre>
 </div>
 </div>
-<p>The residual statistic has 97 degrees of freedom; individual coefficient tests use <span class="math inline">\(t_{97}\)</span> and the overall test uses <span class="math inline">\(F_{2,97}\)</span> under their respective null hypotheses.</p>
+<p>Der Residuenraum hat 97 Freiheitsgrade. Unter der jeweiligen Nullhypothese folgen die Teststatistiken für einzelne Koeffizienten einer <span class="math inline">\(t_{97}\)</span>-Verteilung und die Teststatistik für den Gesamtmodelltest einer <span class="math inline">\(F_{2,97}\)</span>-Verteilung.</p>
 </section>
-<section id="extension-to-linear-mixed-models" class="level2">
-<h2 class="anchored" data-anchor-id="extension-to-linear-mixed-models">Extension to linear mixed models</h2>
-<p>Consider</p>
+<section id="erweiterung-auf-lineare-gemischte-modelle" class="level2">
+<h2 class="anchored" data-anchor-id="erweiterung-auf-lineare-gemischte-modelle">Erweiterung auf lineare gemischte Modelle</h2>
+<p>Wir betrachten ein gaußsches lineares gemischtes Modell mit zentrierten, unabhängigen Zufallseffekten <span class="math inline">\(\boldsymbol b\)</span> und Fehlern <span class="math inline">\(\boldsymbol\varepsilon\)</span> mit Kovarianzmatrizen <span class="math inline">\(G\)</span> bzw. <span class="math inline">\(R\)</span>.</p>
 <p><span class="math display">\[\boldsymbol Y=X\boldsymbol\beta+Z\boldsymbol b+\boldsymbol\varepsilon,\qquad V=ZGZ^\top+R.\]</span></p>
-<p>If <span class="math inline">\(V\)</span> is known and positive definite, whitening with <span class="math inline">\(V^{-1/2}\)</span> produces spherical Gaussian errors. The transformed fitted space is <span class="math inline">\(\mathcal C(V^{-1/2}X)\)</span>. If the full covariance is known, fixed-effect Wald statistics are normal; if only a common scale is unknown, an exact t result can be recovered under the usual Gaussian assumptions.</p>
-<p>In practice, multiple covariance parameters <span class="math inline">\(\theta\)</span> are estimated. For a fixed-effect contrast <span class="math inline">\(c^\top\beta\)</span>, write</p>
+<p>Ist die marginale Kovarianzmatrix <span class="math inline">\(V\)</span> bekannt und positiv definit, überführt die Transformation mit <span class="math inline">\(V^{-1/2}\)</span> den marginalen Zufallsterm in einen standardnormalverteilten Vektor. Der transformierte Spaltenraum ist <span class="math inline">\(\mathcal C(V^{-1/2}X)\)</span>. Bei vollständig bekanntem <span class="math inline">\(V\)</span> sind standardisierte Wald-Statistiken für einzelne Kontraste unter der Nullhypothese standardnormalverteilt. Hat <span class="math inline">\(V\)</span> die Form <span class="math inline">\(\sigma^2 V_0\)</span> mit bekanntem positiv definitem <span class="math inline">\(V_0\)</span>, liefert die Transformation mit <span class="math inline">\(V_0^{-1/2}\)</span> und die Schätzung von <span class="math inline">\(\sigma^2\)</span> aus dem transformierten Residuenraum wieder eine exakte t-Verteilung mit <span class="math inline">\(n-p\)</span> Freiheitsgraden, sofern <span class="math inline">\(X\)</span> vollen Spaltenrang <span class="math inline">\(p&lt;n\)</span> hat.</p>
+<p>In der Praxis werden häufig mehrere Kovarianzparameter <span class="math inline">\(\theta\)</span> geschätzt. Für einen Kontrast <span class="math inline">\(c^\top\beta\)</span> der fixen Effekte beträgt die Varianz seines Schätzers bei gegebenem <span class="math inline">\(\theta\)</span></p>
 <p><span class="math display">\[v(\theta)=c^\top(X^\top V(\theta)^{-1}X)^{-1}c.\]</span></p>
-<p>The estimated variance <span class="math inline">\(\hat v=v(\hat\theta)\)</span> generally does not have an exact scaled chi-squared distribution. Satterthwaite approximates it by <span class="math inline">\(a\chi^2_\nu\)</span>. Matching mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\tau^2\)</span> gives</p>
+<p>Der Varianzschätzer <span class="math inline">\(\hat v=v(\hat\theta)\)</span> folgt im Allgemeinen keiner exakten skalierten Chi-Quadrat-Verteilung. Die Satterthwaite-Methode approximiert seine Stichprobenverteilung durch <span class="math inline">\(a\chi^2_\nu\)</span>. Der Abgleich von Erwartungswert <span class="math inline">\(\mu\)</span> und Varianz <span class="math inline">\(\tau^2\)</span> ergibt</p>
 <p><span class="math display">\[a\nu=\mu,\qquad 2a^2\nu=\tau^2,\]</span> <span class="math display">\[\nu=\frac{2\mu^2}{\tau^2}.\]</span></p>
-<p>The delta method approximates the sampling variance of <span class="math inline">\(\hat v\)</span>:</p>
+<p>Die Delta-Methode approximiert die Stichprobenvarianz von <span class="math inline">\(\hat v\)</span>.</p>
 <p><span class="math display">\[\widehat{\operatorname{Var}}(\hat v)\approx \nabla v(\hat\theta)^\top\widehat{\operatorname{Cov}}(\hat\theta)\nabla v(\hat\theta).\]</span></p>
-<p>Using <span class="math inline">\(\hat v\)</span> for <span class="math inline">\(\mu\)</span> yields</p>
+<p>Setzen wir für <span class="math inline">\(\mu\)</span> den Schätzwert <span class="math inline">\(\hat v\)</span> ein, ergibt sich</p>
 <p><span class="math display">\[\boxed{\hat\nu\approx\frac{2\hat v^2}{\widehat{\operatorname{Var}}(\hat v)}}.\]</span></p>
-<p>These effective degrees of freedom can be non-integer and contrast-specific. The approximation does not establish exact independence of numerator and denominator. Kenward–Roger additionally adjusts the fixed-effect covariance estimate and approximates the reference distribution.</p>
-<section id="recovering-the-classical-result" class="level3">
-<h3 class="anchored" data-anchor-id="recovering-the-classical-result">Recovering the classical result</h3>
-<p>For ordinary regression, <span class="math inline">\(\hat v=ks^2\)</span>, with <span class="math inline">\(k=[(X^\top X)^{-1}]_{jj}\)</span>, so</p>
+<p>Diese approximativen Nennerfreiheitsgrade können nicht ganzzahlig sein und vom gewählten Kontrast abhängen. Die Unabhängigkeit von Zähler und Nenner folgt aus dem Momentenabgleich allein nicht. Die Kenward–Roger-Methode korrigiert zusätzlich die geschätzte Kovarianzmatrix der Fixeffektschätzer und approximiert die Referenzverteilung.</p>
+<section id="klassische-freiheitsgrade-als-spezialfall" class="level3">
+<h3 class="anchored" data-anchor-id="klassische-freiheitsgrade-als-spezialfall">Klassische Freiheitsgrade als Spezialfall</h3>
+<p>In der gewöhnlichen linearen Regression gilt für einen einzelnen Koeffizienten <span class="math inline">\(\hat v=ks^2\)</span> mit <span class="math inline">\(k=[(X^\top X)^{-1}]_{jj}\)</span>. Damit erhalten wir</p>
 <p><span class="math display">\[E(\hat v)=k\sigma^2,\qquad \operatorname{Var}(\hat v)=\frac{2k^2\sigma^4}{n-p}.\]</span></p>
-<p>Moment matching recovers <span class="math inline">\(\nu=n-p\)</span> exactly. This illustrates how Satterthwaite generalizes the classical degrees of freedom.</p>
+<p>Der Momentenabgleich mit diesen exakten Momenten ergibt <span class="math inline">\(\nu=n-p\)</span>. In diesem Spezialfall hat <span class="math inline">\(\hat v\)</span> bereits exakt eine skalierte Chi-Quadrat-Verteilung.</p>
 </section>
 </section>
-<section id="effective-degrees-of-freedom-in-penalized-regression" class="level2">
-<h2 class="anchored" data-anchor-id="effective-degrees-of-freedom-in-penalized-regression">Effective degrees of freedom in penalized regression</h2>
-<p>For ridge regression the smoother matrix is <span class="math inline">\(S_\lambda=X(X^\top X+\lambda I)^{-1}X^\top\)</span> (here all coefficients are penalized). Unlike a projector, it is not generally idempotent. Its eigenvalues can lie between zero and one. The effective model degrees of freedom are commonly defined as <span class="math inline">\(\operatorname{tr}(S_\lambda)\)</span>, a measure of model complexity rather than an integer subspace dimension. This is not generally the degrees of freedom of an exact chi-squared distribution. For example, the noise contribution to expected residual squared length is <span class="math inline">\(\sigma^2\operatorname{tr}[(I-S_\lambda)^\top(I-S_\lambda)]\)</span>, with an additional squared bias term when the mean is not preserved.</p>
+<section id="effektive-freiheitsgrade-in-der-penalisierten-regression" class="level2">
+<h2 class="anchored" data-anchor-id="effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression</h2>
+<p>Bei der Ridge-Regression mit festem <span class="math inline">\(\lambda&gt;0\)</span> lautet die Glättungsmatrix <span class="math inline">\(S_\lambda=X(X^\top X+\lambda I)^{-1}X^\top\)</span>, wenn alle Koeffizienten penalisiert werden. Die Matrix kann Eigenwerte strikt zwischen null und eins haben und ist im Allgemeinen nicht idempotent. Als effektive Modellfreiheitsgrade verwendet man häufig <span class="math inline">\(\operatorname{tr}(S_\lambda)\)</span>, ein Mass für die Modellkomplexität. Die Spur ist im Allgemeinen kein Freiheitsgradparameter einer exakten Chi-Quadrat-Verteilung. Bei Fehlerkovarianz <span class="math inline">\(\sigma^2 I\)</span> beträgt der Beitrag der Zufallsfehler zum Erwartungswert der Residuenquadratsumme <span class="math inline">\(\sigma^2\operatorname{tr}[(I-S_\lambda)^\top(I-S_\lambda)]\)</span>. Hinzu kommt der quadrierte Verzerrungsterm <span class="math inline">\(\|(I-S_\lambda)E(\boldsymbol Y)\|^2\)</span>.</p>
 </section>
-<section id="summary" class="level2">
-<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<section id="zusammenfassung" class="level2">
+<h2 class="anchored" data-anchor-id="zusammenfassung">Zusammenfassung</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Perspective</th>
-<th>Degrees of freedom</th>
+<th>Perspektive</th>
+<th>Freiheitsgrade</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Algebra</td>
-<td>Independent coordinates</td>
+<td>Zahl der frei wählbaren Koordinaten</td>
 </tr>
 <tr class="even">
-<td>Geometry</td>
-<td>Dimension of a subspace</td>
+<td>Geometrie</td>
+<td>Dimension eines Unterraums</td>
 </tr>
 <tr class="odd">
-<td>Projection matrix</td>
-<td>Rank and trace</td>
+<td>Orthogonale Projektionsmatrix</td>
+<td>Rang und Spur</td>
 </tr>
 <tr class="even">
-<td>Chi-squared</td>
-<td>Number of independent squared standard normals</td>
+<td>Chi-Quadrat-Verteilung</td>
+<td>Zahl der unabhängigen quadrierten standardnormalverteilten Variablen</td>
 </tr>
 <tr class="odd">
-<td>Student t</td>
-<td>Degrees of freedom of the denominator variance estimate</td>
+<td>Studentsche t-Verteilung</td>
+<td>Freiheitsgrade der skalierten Chi-Quadrat-Komponente im Nenner</td>
 </tr>
 <tr class="even">
-<td>F</td>
-<td>Dimensions of two independent projected components</td>
+<td>F-Verteilung</td>
+<td>Dimensionen der Unterräume der beiden unabhängigen Projektionskomponenten</td>
 </tr>
 <tr class="odd">
-<td>Mixed models</td>
-<td>Approximate effective degrees of freedom</td>
+<td>Lineare gemischte Modelle</td>
+<td>Approximative Nennerfreiheitsgrade bei geschätzter Kovarianzstruktur</td>
 </tr>
 <tr class="even">
-<td>Penalized regression</td>
-<td>Effective model complexity</td>
+<td>Penalisierte Regression</td>
+<td>Mass für die effektive Modellkomplexität</td>
 </tr>
 </tbody>
 </table>
-<p>For a spherical Gaussian vector and an orthogonal projector,</p>
+<p>Für <span class="math inline">\(\boldsymbol Z\sim N_n(0,I_n)\)</span> und einen orthogonalen Projektor <span class="math inline">\(P\)</span> gilt</p>
 <p><span class="math display">\[\boxed{\dim\mathcal C(P)=\operatorname{rank}(P)=\operatorname{tr}(P)=\nu,\qquad \boldsymbol Z^\top P\boldsymbol Z\sim\chi^2_\nu.}\]</span></p>
-<p>Geometry itself does not require Gaussian assumptions. The exact distributional conclusions do. This distinction is the central message of the document.</p>
+<p>Die geometrischen Zerlegungen gelten unabhängig von der Verteilung. Die hier hergeleiteten exakten Referenzverteilungen beruhen auf den gaußschen Modellannahmen.</p>
 
 
 </section>
@@ -630,12 +633,12 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Kopiert");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Kopiert");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
