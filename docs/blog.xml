@@ -363,10 +363,8 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 </section>
 
  ]]></description>
-  <category>Linear Algebra</category>
-  <category>Linear Regression</category>
-  <category>Statistical Inference</category>
-  <category>Probability Distributions</category>
+  <category>linear algebra</category>
+  <category>probability distributions</category>
   <guid>https://github.com/mcdr65/posts/DegreesOfFreedom/</guid>
   <pubDate>Mon, 07 Dec 2026 23:00:00 GMT</pubDate>
 </item>

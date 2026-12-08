@@ -2,7 +2,7 @@
 title: "Degrees of Freedom"
 date: "2026-12-08"
 description: "From projection geometry to probability distributions"
-categories: [Linear Algebra, Linear Regression, Statistical Inference, Probability Distributions]
+categories: [linear algebra, probability distributions]
 ---
 
 
