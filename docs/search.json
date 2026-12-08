@@ -224,6 +224,237 @@
     "text": "Quantum Mechanics Through the Lens of Statistics\nA modern perspective views the superposition principle as the fundamental empirical observation underlying quantum mechanics. Experiments indicate that if two states \\(\\psi_1\\) and \\(\\psi_2\\) are physically possible, then any linear combination\n\\[\na\\psi_1 + b\\psi_2\n\\]\nis also a possible state. This implies that quantum states form a vector space, more precisely a Hilbert space. Once states are represented as vectors, the mathematical framework of linear algebra emerges naturally.\nTo be compatible with superposition, physical observables such as energy, momentum, or spin are represented by linear operators acting on the state space. Likewise, the time evolution of a quantum system must preserve superpositions and is therefore described by a linear dynamical law. The Schrödinger equation\n\\[\ni\\hbar \\frac{\\partial \\psi}{\\partial t}\n=\nH\\psi\n\\]\ncan be understood as the mathematical expression of continuous linear time evolution, where \\(H\\) denotes the Hamiltonian, the operator associated with energy.\nFrom a statistical perspective, there are several striking analogies. In multivariate statistics, a covariance matrix \\(\\Sigma\\) summarizes the dependence structure among variables. In quantum mechanics, a Hermitian operator such as the Hamiltonian \\(H\\) plays a similarly central role by determining the structure of a physical system and its possible energy states.\nEigenvalue decompositions are fundamental in both fields. In principal component analysis (PCA),\n\\[\n\\Sigma v = \\lambda v,\n\\]\nwhere \\(\\lambda\\) denotes the variance explained by the principal component \\(v\\). In quantum mechanics,\n\\[\nH\\psi = E\\psi,\n\\]\nwhere \\(E\\) denotes an energy level and \\(\\psi\\) the corresponding energy eigenstate. In both cases, eigenvectors identify privileged directions or states, and eigenvalues quantify important properties of those directions.\nThere is also a conceptual analogy between latent variable models and quantum theory. In factor analysis, observed correlations are explained through unobserved latent factors:\n\\[\n\\Sigma = \\Lambda \\Phi \\Lambda^\\top + \\Psi.\n\\]\nSimilarly, quantum mechanics postulates an underlying state \\(\\psi\\) that is not directly observable. What can be observed are the probabilities of measurement outcomes, which are derived from the state through the Born rule:\n\\[\nP(i)\n=\n\\left|\n\\langle i \\mid \\psi \\rangle\n\\right|^2.\n\\]\nThus, both statistics and quantum mechanics infer hidden structure from observable data.\nAnother parallel arises from spectral decomposition. In statistics, a covariance matrix can be decomposed as\n\\[\n\\Sigma = Q D Q^\\top,\n\\]\nwhere the columns of \\(Q\\) are eigenvectors and the diagonal elements of \\(D\\) are eigenvalues. In quantum mechanics, a Hermitian operator admits an analogous decomposition:\n\\[\nH = U D U^\\dagger,\n\\]\nwhere \\(U\\) is a unitary matrix and \\(D\\) contains the energy eigenvalues. The mathematical structure is nearly identical; only the interpretation differs.\nFrom this viewpoint, much of the mathematical machinery of quantum mechanics—Hilbert spaces, Hermitian operators, eigenvalues, eigenvectors, traces, and spectral decompositions—can be seen as consequences of the experimentally observed validity of superposition. The deepest mystery is perhaps not why quantum mechanics relies so heavily on linear algebra, but why nature itself appears to obey the superposition principle with such extraordinary precision.\n\n\nQuantum Mechanics as Generalized Probability Theory\nThe previous discussion emphasized why quantum mechanics naturally leads to linear algebra. However, quantum theory can also be viewed as a generalization of probability theory. This perspective becomes particularly clear through the concept of the density matrix, which plays a role analogous to a probability distribution in classical statistics.\nIn classical probability theory, a random variable \\(X\\) takes values \\(x_i\\) with probabilities \\(p_i\\). The expectation of \\(X\\) is given by\n\\[\nE(X)\n=\n\\sum_i x_i p_i.\n\\]\nThe probability distribution contains all information necessary to predict future observations and compute expectations.\nQuantum mechanics has a remarkably similar structure. The state of a system is described by a density matrix \\(\\rho\\), while a measurable quantity is represented by a Hermitian operator \\(A\\). In this analogy, the density matrix plays a role similar to a probability distribution, whereas observables generalize the notion of random variables.\nThe expectation of an observable is given by\n\\[\nE(A)\n=\n\\operatorname{tr}(\\rho A).\n\\]\nThis formula is the quantum analogue of the classical expectation.\nTo understand why, consider the spectral decomposition of the observable:\n\\[\nA\n=\n\\sum_i a_i P_i,\n\\]\nwhere \\(a_i\\) are the eigenvalues of \\(A\\) and \\(P_i\\) are the corresponding projection operators. The eigenvalues represent the possible outcomes of a measurement. Their probabilities are determined by the Born rule:\n\\[\nP(a_i)\n=\n\\operatorname{tr}(\\rho P_i).\n\\]\nThe expectation of the observable therefore becomes\n\\[\nE(A)\n=\n\\sum_i a_i P(a_i).\n\\]\nSubstituting the Born rule yields\n\\[\nE(A)\n=\n\\sum_i a_i \\operatorname{tr}(\\rho P_i).\n\\]\nUsing the linearity of the trace,\n\\[\nE(A)\n=\n\\operatorname{tr}\n\\left(\n\\rho\n\\sum_i a_i P_i\n\\right)\n=\n\\operatorname{tr}(\\rho A).\n\\]\nThus, the familiar formula for expectation in statistics reappears in quantum mechanics in matrix form.\nThe analogy can be summarized as follows:\n\n\n\n\n\n\n\nStatistics\nQuantum Mechanics\n\n\n\n\nProbability distribution \\(P\\)\nDensity matrix \\(\\rho\\)\n\n\nRandom variable \\(X\\)\nObservable \\(A\\)\n\n\nPossible values \\(x_i\\)\nEigenvalues \\(a_i\\)\n\n\nProbabilities \\(P(X=x_i)\\)\nBorn probabilities \\(\\operatorname{tr}(\\rho P_i)\\)\n\n\nExpectation \\(E(X)\\)\nExpectation \\(\\operatorname{tr}(\\rho A)\\)\n\n\n\nFrom this perspective, quantum mechanics may be viewed as a form of non-commutative probability theory. In classical probability, random variables are ordinary functions and therefore commute:\n\\[\nXY = YX.\n\\]\nIn quantum mechanics, observables are operators and generally do not commute:\n\\[\nAB \\neq BA.\n\\]\nThis seemingly small mathematical change has profound consequences. Non-commutativity leads to uncertainty relations, interference phenomena, and many of the characteristic features that distinguish quantum mechanics from classical probability theory.\nFrom a mathematical perspective, one may therefore view quantum mechanics as a generalization of probability theory in which probability distributions are replaced by density matrices, random variables by Hermitian operators, and integration by the trace operator. The familiar concepts of probabilities, expectations, variances, and mixtures survive, but they are expressed in the language of linear operators rather than functions."
   },
   {
+    "objectID": "posts/DegreesOfFreedom/index.html",
+    "href": "posts/DegreesOfFreedom/index.html",
+    "title": "Degrees of Freedom",
+    "section": "",
+    "text": "Degrees of freedom connect algebra (independent coordinates), geometry (dimension of a subspace), and probability (independent random components). In Gaussian linear models these perspectives coincide exactly. In more general models, degrees of freedom can instead be effective or approximate quantities."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#three-perspectives",
+    "href": "posts/DegreesOfFreedom/index.html#three-perspectives",
+    "title": "Degrees of Freedom",
+    "section": "",
+    "text": "Degrees of freedom connect algebra (independent coordinates), geometry (dimension of a subspace), and probability (independent random components). In Gaussian linear models these perspectives coincide exactly. In more general models, degrees of freedom can instead be effective or approximate quantities."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#constraints-and-dimensions",
+    "href": "posts/DegreesOfFreedom/index.html#constraints-and-dimensions",
+    "title": "Degrees of Freedom",
+    "section": "Constraints and dimensions",
+    "text": "Constraints and dimensions\nConsider \\(\\boldsymbol y=(y_1,y_2,y_3)^\\top\\in\\mathbb R^3\\). Without constraints, three coordinates can vary freely. Imposing\n\\[y_1+y_2+y_3=0\\]\nleaves two independent coordinates: \\(y_3=-y_1-y_2\\). This defines a plane through the origin, perpendicular to \\(\\boldsymbol 1=(1,1,1)^\\top\\). Its dimension is two.\nMore generally, \\(A\\boldsymbol y=0\\) defines a subspace of dimension \\(n-\\operatorname{rank}(A)\\) by the rank-nullity theorem."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#estimating-a-mean-orthogonal-projection",
+    "href": "posts/DegreesOfFreedom/index.html#estimating-a-mean-orthogonal-projection",
+    "title": "Degrees of Freedom",
+    "section": "Estimating a mean: orthogonal projection",
+    "text": "Estimating a mean: orthogonal projection\nFor \\(n\\) observations,\n\\[\\boldsymbol y=\\bar y\\boldsymbol 1+\\boldsymbol e,\\]\nwhere \\(\\boldsymbol e=\\boldsymbol y-\\bar y\\boldsymbol 1\\). Since \\(\\boldsymbol 1^\\top\\boldsymbol e=0\\), the residual is orthogonal to the fitted vector. The projection matrix is \\(P_0=\\boldsymbol 1\\boldsymbol 1^\\top/n\\).\n\\[\\mathbb R^n=\\underbrace{\\operatorname{span}(\\boldsymbol 1)}_{1}\\oplus\\underbrace{\\operatorname{span}(\\boldsymbol 1)^\\perp}_{n-1}.\\]\nThe symbol \\(\\oplus\\) denotes a direct sum; here the subspaces are also orthogonal.\n\n\n\n\n\nFigure 1: Mean and residual components in orthonormal coordinates for three observations. The residual plane is perpendicular to the mean axis.\n\n\n\n\n\n\n\n\nThe figure shows a two-dimensional cross-section, not the entire residual plane. Estimating the mean consumes one dimension, leaving \\(n-1\\) residual degrees of freedom."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#multiple-linear-regression",
+    "href": "posts/DegreesOfFreedom/index.html#multiple-linear-regression",
+    "title": "Degrees of Freedom",
+    "section": "Multiple linear regression",
+    "text": "Multiple linear regression\nAssume the fixed-design Gaussian model\n\\[\\boldsymbol Y=X\\boldsymbol\\beta+\\boldsymbol\\varepsilon,\\qquad \\boldsymbol\\varepsilon\\sim N_n(0,\\sigma^2 I_n).\\]\nLet \\(X\\) have \\(p\\) linearly independent columns, including the intercept. The least-squares estimator and projection matrices are\n\\[\\hat{\\boldsymbol\\beta}=(X^\\top X)^{-1}X^\\top\\boldsymbol Y,\\] \\[P=X(X^\\top X)^{-1}X^\\top,\\qquad M=I-P.\\]\nThe fitted vector is \\(P\\boldsymbol Y\\) and the residual is \\(M\\boldsymbol Y\\). Both matrices are symmetric and idempotent, and \\(PM=0\\).\n\\[\\mathbb R^n=\\underbrace{\\mathcal C(X)}_{p}\\oplus\\underbrace{\\mathcal C(X)^\\perp}_{n-p}.\\]\nThus residual degrees of freedom are \\(n-p\\), or more generally \\(n-\\operatorname{rank}(X)\\) for a rank-deficient design. The number of independent fitted directions, not merely the number of named coefficients, matters.\n\nEigenvalues, rank and trace\nIf \\(Pv=\\lambda v\\), then \\(P^2v=\\lambda^2v=Pv\\). Hence \\(\\lambda^2=\\lambda\\) and \\(\\lambda\\in\\{0,1\\}\\). The eigenvectors with eigenvalue one span the fitted space.\n\\[\\boxed{\\dim\\mathcal C(P)=\\operatorname{rank}(P)=\\operatorname{tr}(P)}\\]\n\n\n [1] 1 1 1 0 0 0 0 0 0 0\n\n\n  fitted residual \n       3        7"
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#the-bridge-to-the-chi-squared-distribution",
+    "href": "posts/DegreesOfFreedom/index.html#the-bridge-to-the-chi-squared-distribution",
+    "title": "Degrees of Freedom",
+    "section": "The bridge to the chi-squared distribution",
+    "text": "The bridge to the chi-squared distribution\nLet \\(\\boldsymbol Z\\sim N_n(0,I_n)\\). Its squared length is\n\\[\\|\\boldsymbol Z\\|^2=\\sum_{j=1}^n Z_j^2\\sim\\chi_n^2.\\]\nFor an orthogonal projector \\(P\\) of rank \\(k\\), choose an orthogonal matrix \\(Q\\) whose columns are eigenvectors of \\(P\\). Then\n\\[P=Q\\begin{pmatrix}I_k&0\\\\0&0\\end{pmatrix}Q^\\top.\\]\nRotational invariance gives \\(\\boldsymbol Z^*=Q^\\top\\boldsymbol Z\\sim N_n(0,I_n)\\). Thus\n\\[\\|P\\boldsymbol Z\\|^2=\\boldsymbol Z^\\top P\\boldsymbol Z=\\sum_{j=1}^k (Z_j^*)^2\\sim\\chi_k^2.\\]\nThe degrees of freedom count independent Gaussian coordinates retained by the projection. Orthogonal projections onto complementary subspaces are independent for spherical Gaussian vectors: their cross-covariance is zero and they are jointly Gaussian.\n\n\n\n\n\nFigure 2: Simulated squared projection lengths and the chi-squared density."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#residual-sum-of-squares-and-variance-estimation",
+    "href": "posts/DegreesOfFreedom/index.html#residual-sum-of-squares-and-variance-estimation",
+    "title": "Degrees of Freedom",
+    "section": "Residual sum of squares and variance estimation",
+    "text": "Residual sum of squares and variance estimation\nBecause \\(MX\\boldsymbol\\beta=0\\),\n\\[\\boldsymbol e=M\\boldsymbol Y=M\\boldsymbol\\varepsilon.\\]\nConsequently,\n\\[\\boxed{\\frac{RSS}{\\sigma^2}=\\frac{\\boldsymbol e^\\top\\boldsymbol e}{\\sigma^2}\\sim\\chi^2_{n-p}}.\\]\nSince \\(E(\\chi^2_\\nu)=\\nu\\), we have \\(E(RSS)=(n-p)\\sigma^2\\). The unbiased variance estimator is therefore\n\\[s^2=\\frac{RSS}{n-p}.\\]\nIn contrast, the Gaussian maximum likelihood estimator is \\(RSS/n\\) and is biased downward in finite samples when \\(p&gt;0\\).\n\n\nunbiased       ML \n  1.0074   0.7052 \n\n\n\n\n\nFigure 3: Residual squared lengths in the seven-dimensional residual space."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#students-t-distribution",
+    "href": "posts/DegreesOfFreedom/index.html#students-t-distribution",
+    "title": "Degrees of Freedom",
+    "section": "Student’s t-distribution",
+    "text": "Student’s t-distribution\nFor known \\(\\sigma\\),\n\\[Z_j=\\frac{\\hat\\beta_j-\\beta_j}{\\sigma\\sqrt{[(X^\\top X)^{-1}]_{jj}}}\\sim N(0,1).\\]\nThe coefficient estimate depends on the fitted projection; \\(s^2\\) depends on the orthogonal residual projection. Hence \\(Z_j\\) and \\(U=RSS/\\sigma^2\\sim\\chi^2_{n-p}\\) are independent. Substituting \\(s\\) for \\(\\sigma\\) gives\n\\[\\boxed{T_j=\\frac{\\hat\\beta_j-\\beta_j}{s\\sqrt{[(X^\\top X)^{-1}]_{jj}}}=\\frac{Z_j}{\\sqrt{U/(n-p)}}\\sim t_{n-p}}.\\]\nThe degrees of freedom describe the residual space used to estimate the variance, not the dimension of the coefficient being tested.\n\n\n\n\n\nFigure 4: Small degrees of freedom imply heavier tails."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#the-f-distribution-and-nested-models",
+    "href": "posts/DegreesOfFreedom/index.html#the-f-distribution-and-nested-models",
+    "title": "Degrees of Freedom",
+    "section": "The F-distribution and nested models",
+    "text": "The F-distribution and nested models\nLet \\(\\mathcal C(X_0)\\subset\\mathcal C(X_1)\\) with dimensions \\(p_0\\) and \\(p_1\\). The difference \\(P_1-P_0\\) is an orthogonal projector onto the additional fitted directions. The decomposition is\n\\[\\mathbb R^n=\\underbrace{\\mathcal C(X_0)}_{p_0}\\oplus\\underbrace{[\\mathcal C(X_1)\\cap\\mathcal C(X_0)^\\perp]}_{p_1-p_0}\\oplus\\underbrace{\\mathcal C(X_1)^\\perp}_{n-p_1}.\\]\nUnder the null hypothesis that the smaller model contains the true mean, the two independent squared lengths are\n\\[\\frac{RSS_0-RSS_1}{\\sigma^2}\\sim\\chi^2_{p_1-p_0},\\qquad \\frac{RSS_1}{\\sigma^2}\\sim\\chi^2_{n-p_1}.\\]\nTheir normalized ratio is\n\\[\\boxed{F=\\frac{(RSS_0-RSS_1)/(p_1-p_0)}{RSS_1/(n-p_1)}\\sim F_{p_1-p_0,n-p_1}}.\\]\nThe two degrees-of-freedom parameters are dimensions of two mutually orthogonal subspaces. For one restriction, the corresponding F statistic equals the squared t statistic.\n\n\n\n\n\nFigure 5: Simulated F statistic under the null hypothesis."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#worked-regression-example",
+    "href": "posts/DegreesOfFreedom/index.html#worked-regression-example",
+    "title": "Degrees of Freedom",
+    "section": "Worked regression example",
+    "text": "Worked regression example\n\n\n\nCall:\nlm(formula = y ~ x1 + x2, data = d)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-1.873 -0.661 -0.124  0.621  2.080 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept)   2.1351     0.0961   22.21  &lt; 2e-16\nx1            0.8668     0.1049    8.27  7.3e-13\nx2           -0.4762     0.0990   -4.81  5.5e-06\n\nResidual standard error: 0.951 on 97 degrees of freedom\nMultiple R-squared:  0.496, Adjusted R-squared:  0.486 \nF-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15\n\n\n\n\n\n\nRes.Df\nRSS\nDf\nSum of Sq\nF\nPr(&gt;F)\n\n\n\n\n99\n174.33\nNA\nNA\nNA\nNA\n\n\n97\n87.78\n2\n86.55\n47.82\n0\n\n\n\n\n\n\n\n\n\nSubspace\nDimension\nSum of squares\n\n\n\n\nMean\n1\n\\(n\\bar y^2\\)\n\n\nRegression beyond mean\n2\nSSR\n\n\nResidual\n97\nRSS\n\n\nTotal centered\n99\nTSS\n\n\nTotal uncentered\n100\n\\(\\boldsymbol y^\\top\\boldsymbol y\\)\n\n\n\n\n\n      mean regression   residual \n    512.86      86.55      87.78 \n\n\n         total sum_components \n         687.2          687.2 \n\n\nt_squared partial_F \n    68.32     68.32 \n\n\nThe residual statistic has 97 degrees of freedom; individual coefficient tests use \\(t_{97}\\) and the overall test uses \\(F_{2,97}\\) under their respective null hypotheses."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#extension-to-linear-mixed-models",
+    "href": "posts/DegreesOfFreedom/index.html#extension-to-linear-mixed-models",
+    "title": "Degrees of Freedom",
+    "section": "Extension to linear mixed models",
+    "text": "Extension to linear mixed models\nConsider\n\\[\\boldsymbol Y=X\\boldsymbol\\beta+Z\\boldsymbol b+\\boldsymbol\\varepsilon,\\qquad V=ZGZ^\\top+R.\\]\nIf \\(V\\) is known and positive definite, whitening with \\(V^{-1/2}\\) produces spherical Gaussian errors. The transformed fitted space is \\(\\mathcal C(V^{-1/2}X)\\). If the full covariance is known, fixed-effect Wald statistics are normal; if only a common scale is unknown, an exact t result can be recovered under the usual Gaussian assumptions.\nIn practice, multiple covariance parameters \\(\\theta\\) are estimated. For a fixed-effect contrast \\(c^\\top\\beta\\), write\n\\[v(\\theta)=c^\\top(X^\\top V(\\theta)^{-1}X)^{-1}c.\\]\nThe estimated variance \\(\\hat v=v(\\hat\\theta)\\) generally does not have an exact scaled chi-squared distribution. Satterthwaite approximates it by \\(a\\chi^2_\\nu\\). Matching mean \\(\\mu\\) and variance \\(\\tau^2\\) gives\n\\[a\\nu=\\mu,\\qquad 2a^2\\nu=\\tau^2,\\] \\[\\nu=\\frac{2\\mu^2}{\\tau^2}.\\]\nThe delta method approximates the sampling variance of \\(\\hat v\\):\n\\[\\widehat{\\operatorname{Var}}(\\hat v)\\approx \\nabla v(\\hat\\theta)^\\top\\widehat{\\operatorname{Cov}}(\\hat\\theta)\\nabla v(\\hat\\theta).\\]\nUsing \\(\\hat v\\) for \\(\\mu\\) yields\n\\[\\boxed{\\hat\\nu\\approx\\frac{2\\hat v^2}{\\widehat{\\operatorname{Var}}(\\hat v)}}.\\]\nThese effective degrees of freedom can be non-integer and contrast-specific. The approximation does not establish exact independence of numerator and denominator. Kenward–Roger additionally adjusts the fixed-effect covariance estimate and approximates the reference distribution.\n\nRecovering the classical result\nFor ordinary regression, \\(\\hat v=ks^2\\), with \\(k=[(X^\\top X)^{-1}]_{jj}\\), so\n\\[E(\\hat v)=k\\sigma^2,\\qquad \\operatorname{Var}(\\hat v)=\\frac{2k^2\\sigma^4}{n-p}.\\]\nMoment matching recovers \\(\\nu=n-p\\) exactly. This illustrates how Satterthwaite generalizes the classical degrees of freedom."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#effective-degrees-of-freedom-in-penalized-regression",
+    "href": "posts/DegreesOfFreedom/index.html#effective-degrees-of-freedom-in-penalized-regression",
+    "title": "Degrees of Freedom",
+    "section": "Effective degrees of freedom in penalized regression",
+    "text": "Effective degrees of freedom in penalized regression\nFor ridge regression the smoother matrix is \\(S_\\lambda=X(X^\\top X+\\lambda I)^{-1}X^\\top\\) (here all coefficients are penalized). Unlike a projector, it is not generally idempotent. Its eigenvalues can lie between zero and one. The effective model degrees of freedom are commonly defined as \\(\\operatorname{tr}(S_\\lambda)\\), a measure of model complexity rather than an integer subspace dimension. This is not generally the degrees of freedom of an exact chi-squared distribution. For example, the noise contribution to expected residual squared length is \\(\\sigma^2\\operatorname{tr}[(I-S_\\lambda)^\\top(I-S_\\lambda)]\\), with an additional squared bias term when the mean is not preserved."
+  },
+  {
+    "objectID": "posts/DegreesOfFreedom/index.html#summary",
+    "href": "posts/DegreesOfFreedom/index.html#summary",
+    "title": "Degrees of Freedom",
+    "section": "Summary",
+    "text": "Summary\n\n\n\nPerspective\nDegrees of freedom\n\n\n\n\nAlgebra\nIndependent coordinates\n\n\nGeometry\nDimension of a subspace\n\n\nProjection matrix\nRank and trace\n\n\nChi-squared\nNumber of independent squared standard normals\n\n\nStudent t\nDegrees of freedom of the denominator variance estimate\n\n\nF\nDimensions of two independent projected components\n\n\nMixed models\nApproximate effective degrees of freedom\n\n\nPenalized regression\nEffective model complexity\n\n\n\nFor a spherical Gaussian vector and an orthogonal projector,\n\\[\\boxed{\\dim\\mathcal C(P)=\\operatorname{rank}(P)=\\operatorname{tr}(P)=\\nu,\\qquad \\boldsymbol Z^\\top P\\boldsymbol Z\\sim\\chi^2_\\nu.}\\]\nGeometry itself does not require Gaussian assumptions. The exact distributional conclusions do. This distinction is the central message of the document."
+  },
+  {
+    "objectID": "posts/exponentialGrowth/index.html",
+    "href": "posts/exponentialGrowth/index.html",
+    "title": "Exponential Growth",
+    "section": "",
+    "text": "The greatest shortcoming of the human race is the inability to understand the exponential function. (Al Bartlett)"
+  },
+  {
+    "objectID": "posts/exponentialGrowth/index.html#inzidenz-und-kumulierte-inzidenz",
+    "href": "posts/exponentialGrowth/index.html#inzidenz-und-kumulierte-inzidenz",
+    "title": "Exponential Growth",
+    "section": "Inzidenz und kumulierte Inzidenz",
+    "text": "Inzidenz und kumulierte Inzidenz\n\n\n\n\nInzidenz\n\n\n\n\n\n\n\nkumulierte Indzidenz\n\n\n\n\n\n\n\nlog kumulierte Indzidenz"
+  },
+  {
+    "objectID": "posts/exponentialGrowth/index.html#erste-welle-covid-19",
+    "href": "posts/exponentialGrowth/index.html#erste-welle-covid-19",
+    "title": "Exponential Growth",
+    "section": "Erste Welle Covid-19",
+    "text": "Erste Welle Covid-19\n\n\n\n\nInzidenz\n\n\n\n\n\n\n\nlog Inzidenz\n\n\n\n\n\nErste Welle. Example of doubling times: 1 day (solid), 2 days (dashed), 3 days (red), seven days (dotted), with reported cases Covid19 in Switzerland. Horizontal line: swiss population. On a logarithmic scale, a straight line indicates exponential growth. Quelle."
+  },
+  {
+    "objectID": "posts/exponentialGrowth/index.html#auswirkung-vorfaktor",
+    "href": "posts/exponentialGrowth/index.html#auswirkung-vorfaktor",
+    "title": "Exponential Growth",
+    "section": "Auswirkung Vorfaktor",
+    "text": "Auswirkung Vorfaktor\nAnnahme: Verdoppelung alle drei Tage, 10 Prozent der Infizierten müssen ins Spital. Die Anzahl Cases von heute sind die Anzahl Spitalpatienten in 9 Tagen, wenn mann nichts macht.\n\\(0.1\\times 2^{0.33t}=0.1\\times (2^{0.33})^t=0.1\\times\n1.3^t=1.3^{\\log_{1.3}0.1}1.3^t=1.3^{t+\\log_{1.3}0.1}=1.3^{t-8.776}\\)\nAnalog kann man zeigen: Wenn die Mortalitätsrate bei einem Prozent der bestätigten Fälle liegt, dann ist die Anzahl der bestätigten Fälle die zu erwartende Anzahl der Todesfälle ca. 18 Tage später, wenn man nichts macht.\n\\(0.01\\times 2^{0.33t}=0.01\\times (2^{0.33})^t=0.01\\times\n1.3^t=1.3^{\\log_{1.3}0.01}1.3^t=1.3^{t+\\log_{1.3}0.01}=1.3^{t-17.553}\\)\n\n\n[1] -8.776\n\n\n[1] -17.55\n\n\n\n\nAuswirkung Vorfaktor"
+  },
+  {
+    "objectID": "posts/exponentialGrowth/index.html#footnotes",
+    "href": "posts/exponentialGrowth/index.html#footnotes",
+    "title": "Exponential Growth",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nProof: \\[x(t)=x_0e^{kt}=x_0e^{t/\\tau}=x_0 2^{\\frac{t}{\\tau}\\log_2e}=x_02^{\\frac{t}{\\tau} \\frac{1}{\\log 2 }}=x_02^{t/T}\\]↩︎"
+  },
+  {
+    "objectID": "skript.html",
+    "href": "skript.html",
+    "title": "Statistik",
+    "section": "",
+    "text": "Statistik\n\nEinführung in die Wahrscheinlichkeitstheorie, Statistische Grundlagen, Lineare Modelle, Beispiele mit R: Statistik-Skript\nWahrscheinlichkeitstheorie, Zufallsvariablen und ihre Verteilung: Skript Wahrscheinlichkeitstheorie"
+  },
+  {
+    "objectID": "angebot.html",
+    "href": "angebot.html",
+    "title": "Angebot",
+    "section": "",
+    "text": "Planung: Design, Fallzahl, Simulationen\nDatenaufbereitung\nAnalysen\nInterpretation\nDissemination/Publikationen\nInterne Fortbildungen\n\n\n\n\n\nBei Beratungen zu Bachelor- oder Master-Thesis ist es wertvoll, dass nebst den Studenten auch die jeweiligen Betreuer am Beratungsgespräch teilnehmen.\n\nDesign, Fallzahl\nHilfestellung bei komplexeren Modellen / Analysen\nInterpretation\nDissemination/Publikationen"
+  },
+  {
+    "objectID": "angebot.html#forschung",
+    "href": "angebot.html#forschung",
+    "title": "Angebot",
+    "section": "",
+    "text": "Planung: Design, Fallzahl, Simulationen\nDatenaufbereitung\nAnalysen\nInterpretation\nDissemination/Publikationen\nInterne Fortbildungen"
+  },
+  {
+    "objectID": "angebot.html#lehre",
+    "href": "angebot.html#lehre",
+    "title": "Angebot",
+    "section": "",
+    "text": "Bei Beratungen zu Bachelor- oder Master-Thesis ist es wertvoll, dass nebst den Studenten auch die jeweiligen Betreuer am Beratungsgespräch teilnehmen.\n\nDesign, Fallzahl\nHilfestellung bei komplexeren Modellen / Analysen\nInterpretation\nDissemination/Publikationen"
+  },
+  {
+    "objectID": "Kolloquium.html",
+    "href": "Kolloquium.html",
+    "title": "Statistik-Kolloquium am G",
+    "section": "",
+    "text": "Einmal monatlich tauschen sich Statistik-Interessierte über ausgewählte Themen zu quantitativen Methoden, Statistik und Wissenschaftsphilosophie aus. Themen können von den Teilnehmern eingebracht und auch vorgestellt werden. \nHinweis: Im Rahmen des Kolloquiums können keine vollständigen Einführungskurse z.B. in R usw. stattfinden. Dazu sei verwiesen auf entsprechende Angebote der Hochschulen.\n\n\n\n\nZeitpunkt: Erster Mittwoch Monat: 13:00 bis 14:00\nOrt: Murtenstrasse 10, Raum 123\n\n\nThemen 2027Themen 2026Themen 2025Themen 2024Themen 2023\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n6.1\nnoch offen\nAndré\n\n\n\nMI\n3.2\nAutomated analysis workflows\nPatric\n\n\n\nMI\n3.3\n\n\n\n\n\nMI\n7.4\n\n\n\n\n\nMI\n5.5\n\n\n\n\n\nMI\n2.6\n\n\n\n\n\nMI\n1.9\n\n\n\n\n\nMI\n6.10\n\n\n\n\n\nMI\n3.11\n\n\n\n\n\nMI\n1.12\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n7.1\nMetaanalyse\nAndré\n\n\n\nMI\n4.2\n—\n—\n\n\n\nMI\n4.3\nNon-Null \\(H_0\\)\nAndré\n\n\n\nMI\n1.4\nFisher/Neyman/Bayes\nAndré\n\n\n\nMI\n6.5\nGit/GitLab/Magit Workflow\nAndré\n\n\n\nMI\n3.6\nGit/GitLab, Exercises (ÜbungsProjekt)\nAndré und Patric\n\n\n\nMI\n2.9\nLongitudinal Latent Variable Models (GitLabPage)\nAndré\n\n\n\nMI\n7.10\n—\n—\n\n\n\nMI\n4.11\nGaussian finite mixture models (Latent Profile Analysis)\nAndré\n\n\n\nMI\n2.12\nPrincipal Component Analysis (PCA)\nAndré\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n5.2\nDiagnostik und Bayes\nAndré\n\n\n\nMI\n5.3\nPrinzipien Power und Fallzahl\nAndré\n\n\n\nMI\n2.4\nKlassifikation, Neural Network, Link zu KI\nAndré\n\n\n\nMI\n7.5\nLatent Variable Model: EFA\nAndré\n\n\n\nMI\n4.6\nLatent Variable Model: CFA\nAndré\n\n\n\nMI\n3.9\nLatent Class Linear Mixed Model\nAndré\n\n\n\nMI\n1.10\n—\nAndré\nverschoben\n\n\nMI\n5.11\nDas Anti-Falsifikations-Paradigma\nAndré\nPhilosophischer Exkurs\n\n\nMI\n3.12\nGüte von Klassifikatoren\nAndré\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\nA. DI\n9.1\n–\n–\n\n\nB. MI\n7.2\nLikelihood\nAndré\n\n\nA. DI\n5.3\nSevere Testing\nAndré\n\n\nB. MI\n3.4\nfällt aus\nAndré\n\n\nA. DI\n7.5\nRegression to the mean\nAndré\n\n\nB. MI\n5.6\nÄquivalenztests\nAndré\n\n\nMI\n4.9\nBayesian \\(t\\)-test\nAndré\n\n\nMI\n2.10\nGeneralised Linear Model\nAndré\n\n\nMI\n6.11\nLinear Mixed Model\nAndré\n\n\nMI\n4.12\nProjekt Linear Mixed Model\nAglaja\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nBereich\nLead\n\n\n\n\nB. Mi\n5.4\nFisher-Neyman\nPhilosophischer Exkurs\nAndré\n\n\nA. Di\n2.5\nBayes\nPhilosophischer Exkurs\nAndré\n\n\nB. MI\n7.6\nFallzahl (Power, Precision)\nPlanung\nAndré\n\n\nA. DI\n5.9\nDas Allgemeine Lineare Modell (LM)\nModell\nAndré\n\n\nB. MI\n4.10\nKategorielle Eingangsgrössen (LM)\nModell\nAndré\n\n\nA. DI\n7.11\nLM “ANCOVA”\nModell\nAndré\n\n\nB. MI\n6.12\nggplot\nAnwendung\nPatric\n\n\n\n\n\n\n\n\n\nStatistik Kolloquium G"
+  },
+  {
+    "objectID": "Kolloquium.html#zeitpunkt-und-information",
+    "href": "Kolloquium.html#zeitpunkt-und-information",
+    "title": "Statistik-Kolloquium am G",
+    "section": "",
+    "text": "Zeitpunkt: Erster Mittwoch Monat: 13:00 bis 14:00\nOrt: Murtenstrasse 10, Raum 123\n\n\nThemen 2027Themen 2026Themen 2025Themen 2024Themen 2023\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n6.1\nnoch offen\nAndré\n\n\n\nMI\n3.2\nAutomated analysis workflows\nPatric\n\n\n\nMI\n3.3\n\n\n\n\n\nMI\n7.4\n\n\n\n\n\nMI\n5.5\n\n\n\n\n\nMI\n2.6\n\n\n\n\n\nMI\n1.9\n\n\n\n\n\nMI\n6.10\n\n\n\n\n\nMI\n3.11\n\n\n\n\n\nMI\n1.12\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n7.1\nMetaanalyse\nAndré\n\n\n\nMI\n4.2\n—\n—\n\n\n\nMI\n4.3\nNon-Null \\(H_0\\)\nAndré\n\n\n\nMI\n1.4\nFisher/Neyman/Bayes\nAndré\n\n\n\nMI\n6.5\nGit/GitLab/Magit Workflow\nAndré\n\n\n\nMI\n3.6\nGit/GitLab, Exercises (ÜbungsProjekt)\nAndré und Patric\n\n\n\nMI\n2.9\nLongitudinal Latent Variable Models (GitLabPage)\nAndré\n\n\n\nMI\n7.10\n—\n—\n\n\n\nMI\n4.11\nGaussian finite mixture models (Latent Profile Analysis)\nAndré\n\n\n\nMI\n2.12\nPrincipal Component Analysis (PCA)\nAndré\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n5.2\nDiagnostik und Bayes\nAndré\n\n\n\nMI\n5.3\nPrinzipien Power und Fallzahl\nAndré\n\n\n\nMI\n2.4\nKlassifikation, Neural Network, Link zu KI\nAndré\n\n\n\nMI\n7.5\nLatent Variable Model: EFA\nAndré\n\n\n\nMI\n4.6\nLatent Variable Model: CFA\nAndré\n\n\n\nMI\n3.9\nLatent Class Linear Mixed Model\nAndré\n\n\n\nMI\n1.10\n—\nAndré\nverschoben\n\n\nMI\n5.11\nDas Anti-Falsifikations-Paradigma\nAndré\nPhilosophischer Exkurs\n\n\nMI\n3.12\nGüte von Klassifikatoren\nAndré\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\nA. DI\n9.1\n–\n–\n\n\nB. MI\n7.2\nLikelihood\nAndré\n\n\nA. DI\n5.3\nSevere Testing\nAndré\n\n\nB. MI\n3.4\nfällt aus\nAndré\n\n\nA. DI\n7.5\nRegression to the mean\nAndré\n\n\nB. MI\n5.6\nÄquivalenztests\nAndré\n\n\nMI\n4.9\nBayesian \\(t\\)-test\nAndré\n\n\nMI\n2.10\nGeneralised Linear Model\nAndré\n\n\nMI\n6.11\nLinear Mixed Model\nAndré\n\n\nMI\n4.12\nProjekt Linear Mixed Model\nAglaja\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nBereich\nLead\n\n\n\n\nB. Mi\n5.4\nFisher-Neyman\nPhilosophischer Exkurs\nAndré\n\n\nA. Di\n2.5\nBayes\nPhilosophischer Exkurs\nAndré\n\n\nB. MI\n7.6\nFallzahl (Power, Precision)\nPlanung\nAndré\n\n\nA. DI\n5.9\nDas Allgemeine Lineare Modell (LM)\nModell\nAndré\n\n\nB. MI\n4.10\nKategorielle Eingangsgrössen (LM)\nModell\nAndré\n\n\nA. DI\n7.11\nLM “ANCOVA”\nModell\nAndré\n\n\nB. MI\n6.12\nggplot\nAnwendung\nPatric"
+  },
+  {
+    "objectID": "Kolloquium.html#ablage",
+    "href": "Kolloquium.html#ablage",
+    "title": "Statistik-Kolloquium am G",
+    "section": "",
+    "text": "Statistik Kolloquium G"
+  },
+  {
+    "objectID": "organisation.html",
+    "href": "organisation.html",
+    "title": "Organisation",
+    "section": "",
+    "text": "\\[\n\\def\\RR{{\\textsf{R}}}\n\\def\\lx{{\\LaTeX}}\n\\]\n\n\n\n\nMontag-Donnerstag\nFinkenhubelweg 11, Raum/Office F108\n\n\n\n\nKurzes Mail an andre.meichtry@bfh.ch mit Angabe:\n\nEinheit (Fachbereich, Institut, Kompetenz-Zentrum, APP)\nForschung oder Lehre\nProjekt / Thema\nStadium (Planung, Analyse, Interpretation, Publikation)\n\n\n\n\n\n\nBei Beratungen zu Bachelor- oder Master-Thesis ist es wertvoll, dass nebst den Studenten auch die jeweiligen Betreuer am Beratungsgespräch teilnehmen.\n\n\n\n\nArbeiten im Bereich der Planung, Aufbereitung, Analysen, Interpretation und Dissemination/Publikation können innerhalb eines Projektes – je nach Vereinbarung – übernommen werden.\n\n\n\n\nBereits während dem Beratungsgesprächs sollten allfällige Co-Autorenschaften geklärt werden.\n\n\n\nDer Umgang mit Daten ist vertraulich. Verwendung der Daten für Lehre oder Forschung geschieht nur nach ausdrücklichem schriftlichen Einverständnis des Auftraggebers.\n\n\n\n\nNach einem Beratungsgespräch wird bei geplanter Zusammenarbeit in einem Projekt ein Zeitplan und ein Kostenvoranschlag erstellt. Der minimale Aufwand zur Bearbeitung eines Projekts beträgt ungefähr 30-50 Arbeitsstunden."
+  },
+  {
+    "objectID": "organisation.html#präsenz",
+    "href": "organisation.html#präsenz",
+    "title": "Organisation",
+    "section": "",
+    "text": "Montag-Donnerstag\nFinkenhubelweg 11, Raum/Office F108"
+  },
+  {
+    "objectID": "organisation.html#anfrage",
+    "href": "organisation.html#anfrage",
+    "title": "Organisation",
+    "section": "",
+    "text": "Kurzes Mail an andre.meichtry@bfh.ch mit Angabe:\n\nEinheit (Fachbereich, Institut, Kompetenz-Zentrum, APP)\nForschung oder Lehre\nProjekt / Thema\nStadium (Planung, Analyse, Interpretation, Publikation)"
+  },
+  {
+    "objectID": "organisation.html#rahmen",
+    "href": "organisation.html#rahmen",
+    "title": "Organisation",
+    "section": "",
+    "text": "Bei Beratungen zu Bachelor- oder Master-Thesis ist es wertvoll, dass nebst den Studenten auch die jeweiligen Betreuer am Beratungsgespräch teilnehmen.\n\n\n\n\nArbeiten im Bereich der Planung, Aufbereitung, Analysen, Interpretation und Dissemination/Publikation können innerhalb eines Projektes – je nach Vereinbarung – übernommen werden.\n\n\n\n\nBereits während dem Beratungsgesprächs sollten allfällige Co-Autorenschaften geklärt werden.\n\n\n\nDer Umgang mit Daten ist vertraulich. Verwendung der Daten für Lehre oder Forschung geschieht nur nach ausdrücklichem schriftlichen Einverständnis des Auftraggebers."
+  },
+  {
+    "objectID": "organisation.html#externe-aufträge",
+    "href": "organisation.html#externe-aufträge",
+    "title": "Organisation",
+    "section": "",
+    "text": "Nach einem Beratungsgespräch wird bei geplanter Zusammenarbeit in einem Projekt ein Zeitplan und ein Kostenvoranschlag erstellt. Der minimale Aufwand zur Bearbeitung eines Projekts beträgt ungefähr 30-50 Arbeitsstunden."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "👋 Hi, I’m André Meichtry\n\n🌱 I’m currently working as a statistics consultant at the School of Health Professions, Bern University of Applied Sciences.\n\n👀 I’m interested in philosophy, physics, quantitative research methodology and biostatistics.\nAI assistance in my blog\nSince 2026, I have used AI tools to help formulate and refine the wording of my blog posts. The underlying ideas are my own, and I take responsibility for the published content.\n🏢\nBerner Fachhochschule / Bern University of Applied Sciences\nDepartement Gesundheit / Department of Health Professions\nAndré Meichtry\nMurtenstrasse 10\n(Büro: Finkenhubelweg 11, Raum/Office F108)\n3008 Bern\nSwitzerland\n+41 31 848 60 18\n\nandre.meichtry@bfh.ch\nbfh.ch/gesundheit"
+  },
+  {
+    "objectID": "software.html",
+    "href": "software.html",
+    "title": "Software",
+    "section": "",
+    "text": "Software\n\n\\[\n\\def\\RR{{\\textsf{R}}}\n\\def\\lx{{\\LaTeX}}\n\\]\n\n\nStatistik: R (plattformunabhängig), JAGS (MCMC)\nBetriebsystem: Windows, Linux (Ubuntu)\nEditoren: RStudio, EMACS (ESS)\nLiterate Programming: \\(\\lx\\) und R-Markdown mit knitr, quarto\nVersionsverwaltung: Git, GitHub, BFH GitLab"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Beiträge zu Statistik und Wissenschaftstheorie",
+    "section": "",
+    "text": "KI-Unterstützung: Seit 2026 nutze ich KI-Werkzeuge, um meine eigenen Gedanken in Blogbeiträgen sprachlich auszuarbeiten und zu überarbeiten. Die zugrunde liegenden Ideen stammen von mir. Die Verantwortung für die veröffentlichten Inhalte liegt bei mir.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nDegrees of Freedom\n\n\n\nLinear Algebra\n\nLinear Regression\n\nStatistical Inference\n\nProbability Distributions\n\n\n\nFrom projection geometry to probability distributions\n\n\n\n\n\nDec 8, 2026\n\n\n\n\n\n\n\nThe Delta Method: Linearization and the Propagation of Uncertainty\n\n\n\nanalysis\n\n\n\nVariance Estimation\n\n\n\n\n\nNov 19, 2026\n\n\n\n\n\n\n\nZeilenraum und Spaltenraum in der linearen Regression\n\n\n\nlinear algebra\n\n\n\nProjektionsgeometrie\n\n\n\n\n\nOct 8, 2026\n\n\n\n\n\n\n\nErwartungswert, Varianz und zentrale Zerlegungen\n\n\n\nwahrscheinlichkeitstheorie\n\n\n\nKonzepte der Wahrscheinlichkeitstheorie\n\n\n\n\n\nOct 5, 2026\n\n\n\n\n\n\n\nLocal Independence in Latent Variable Models\n\n\n\nlatent variables\n\n\n\nWhy local independence matters in LCA, LPA, factor analysis, and item response theory, with longitudinal extensions in an appendix.\n\n\n\n\n\nSep 3, 2026\n\n\n\n\n\n\n\nDas Anti-Falsifikations-Paradigma\n\n\n\nmeinung\n\nphilosophie\n\n\n\nWir brauchen wieder mehr Popper\n\n\n\n\n\nJul 3, 2026\n\n\n\n\n\n\n\nThe trace of a matrix\n\n\n\nlinear algebra\n\n\n\nTrace as a Bridge Between Item Space and Factor Space\n\n\n\n\n\nJun 9, 2026\n\n\n\n\n\n\n\nThe Magic of Linear Algebra\n\n\n\nlinear algebra\n\n\n\nAnalogies in Quantum Mechanics and Statistics\n\n\n\n\n\nMay 20, 2026\n\n\n\n\n\n\n\n“All Is Integration”\n\n\n\nphilosophie\n\n\n\nIntegrieren über unbekannte Welten\n\n\n\n\n\nMay 20, 2026\n\n\n\n\n\n\n\nDesign Matrix for interaction effects\n\n\n\ncode\n\nanalysis\n\n\n\nMatrix Algebra\n\n\n\n\n\nFeb 6, 2025\n\n\n\n\n\n\n\nNoncollapsibility of the odds ratio\n\n\n\ncode\n\nanalysis\n\n\n\nIPW-analysis\n\n\n\n\n\nDec 2, 2023\n\n\n\n\n\n\n\nCompositions\n\n\n\ncode\n\nanalysis\n\n\n\nSimplex as sample space: Tetrahedron for 4-part compositions\n\n\n\n\n\nNov 3, 2022\n\n\n\n\n\n\n\nAber der Kaiser hat ja gar nichts an!\n\n\n\nmeinung\n\n\n\nGegen Identitätspolitik\n\n\n\n\n\nOct 25, 2022\n\n\n\n\n\n\n\nBeyond linearity\n\n\n\ncode\n\nanalysis\n\n\n\nFrom linear model to GAM\n\n\n\n\n\nOct 6, 2022\n\n\n\n\n\n\n\nExponential Growth\n\n\n\nnews\n\ncode\n\nanalysis\n\n\n\nexp and log\n\n\n\n\n\nSep 29, 2022\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nnews\n\n\n\n\n\n\n\n\n\nSep 26, 2022\n\n\n\n\n\nNo matching items"
+  },
+  {
     "objectID": "posts/noncollaps/index.html",
     "href": "posts/noncollaps/index.html",
     "title": "Noncollapsibility of the odds ratio",
@@ -341,146 +572,6 @@
     "title": "Noncollapsibility of the odds ratio",
     "section": "Comparison",
     "text": "Comparison\n\n\n\n\n    \n\n    \n\n    \n    \n    \n      \n        \n        \n              \n                 \n                marginal\n                conditional\n                IPW\n                IPWs\n              \n        \n        \n        \n                \n                  (Intercept)\n                  -2.333\n                  -2.736\n                  -2.069\n                  -2.069\n                \n                \n                  \n                  (0.147)\n                  (0.165)\n                  (0.100)\n                  (0.132)\n                \n                \n                  X\n                  1.587\n                  1.211\n                  1.081\n                  1.081\n                \n                \n                  \n                  (0.180)\n                  (0.191)\n                  (0.123)\n                  (0.171)\n                \n                \n                  C\n                  \n                  1.614\n                  \n                  \n                \n                \n                  \n                  \n                  (0.183)\n                  \n                  \n                \n                \n                  Num.Obs.\n                  1000\n                  1000\n                  1000\n                  1000\n                \n                \n                  AIC\n                  880.1\n                  802.5\n                  1847.3\n                  1004.4\n                \n                \n                  BIC\n                  889.9\n                  817.3\n                  1857.1\n                  1014.2\n                \n                \n                  Log.Lik.\n                  -438.049\n                  -398.272\n                  -921.632\n                  -500.206\n                \n                \n                  F\n                  77.828\n                  71.500\n                  77.460\n                  39.837\n                \n                \n                  RMSE\n                  0.37\n                  0.35\n                  0.37\n                  0.37"
-  },
-  {
-    "objectID": "blog.html",
-    "href": "blog.html",
-    "title": "Beiträge zu Statistik und Wissenschaftstheorie",
-    "section": "",
-    "text": "KI-Unterstützung: Seit 2026 nutze ich KI-Werkzeuge, um meine eigenen Gedanken in Blogbeiträgen sprachlich auszuarbeiten und zu überarbeiten. Die zugrunde liegenden Ideen stammen von mir. Die Verantwortung für die veröffentlichten Inhalte liegt bei mir.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nThe Delta Method: Linearization and the Propagation of Uncertainty\n\n\n\nanalysis\n\n\n\nVariance Estimation\n\n\n\n\n\nNov 19, 2026\n\n\n\n\n\n\n\nZeilenraum und Spaltenraum in der linearen Regression\n\n\n\nlinear algebra\n\n\n\nProjektionsgeometrie\n\n\n\n\n\nOct 8, 2026\n\n\n\n\n\n\n\nErwartungswert, Varianz und zentrale Zerlegungen\n\n\n\nwahrscheinlichkeitstheorie\n\n\n\nKonzepte der Wahrscheinlichkeitstheorie\n\n\n\n\n\nOct 5, 2026\n\n\n\n\n\n\n\nLocal Independence in Latent Variable Models\n\n\n\nlatent variables\n\n\n\nWhy local independence matters in LCA, LPA, factor analysis, and item response theory, with longitudinal extensions in an appendix.\n\n\n\n\n\nSep 3, 2026\n\n\n\n\n\n\n\nDas Anti-Falsifikations-Paradigma\n\n\n\nmeinung\n\nphilosophie\n\n\n\nWir brauchen wieder mehr Popper\n\n\n\n\n\nJul 3, 2026\n\n\n\n\n\n\n\nThe trace of a matrix\n\n\n\nlinear algebra\n\n\n\nTrace as a Bridge Between Item Space and Factor Space\n\n\n\n\n\nJun 9, 2026\n\n\n\n\n\n\n\nThe Magic of Linear Algebra\n\n\n\nlinear algebra\n\n\n\nAnalogies in Quantum Mechanics and Statistics\n\n\n\n\n\nMay 20, 2026\n\n\n\n\n\n\n\n“All Is Integration”\n\n\n\nphilosophie\n\n\n\nIntegrieren über unbekannte Welten\n\n\n\n\n\nMay 20, 2026\n\n\n\n\n\n\n\nDesign Matrix for interaction effects\n\n\n\ncode\n\nanalysis\n\n\n\nMatrix Algebra\n\n\n\n\n\nFeb 6, 2025\n\n\n\n\n\n\n\nNoncollapsibility of the odds ratio\n\n\n\ncode\n\nanalysis\n\n\n\nIPW-analysis\n\n\n\n\n\nDec 2, 2023\n\n\n\n\n\n\n\nCompositions\n\n\n\ncode\n\nanalysis\n\n\n\nSimplex as sample space: Tetrahedron for 4-part compositions\n\n\n\n\n\nNov 3, 2022\n\n\n\n\n\n\n\nAber der Kaiser hat ja gar nichts an!\n\n\n\nmeinung\n\n\n\nGegen Identitätspolitik\n\n\n\n\n\nOct 25, 2022\n\n\n\n\n\n\n\nBeyond linearity\n\n\n\ncode\n\nanalysis\n\n\n\nFrom linear model to GAM\n\n\n\n\n\nOct 6, 2022\n\n\n\n\n\n\n\nExponential Growth\n\n\n\nnews\n\ncode\n\nanalysis\n\n\n\nexp and log\n\n\n\n\n\nSep 29, 2022\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nnews\n\n\n\n\n\n\n\n\n\nSep 26, 2022\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "software.html",
-    "href": "software.html",
-    "title": "Software",
-    "section": "",
-    "text": "Software\n\n\\[\n\\def\\RR{{\\textsf{R}}}\n\\def\\lx{{\\LaTeX}}\n\\]\n\n\nStatistik: R (plattformunabhängig), JAGS (MCMC)\nBetriebsystem: Windows, Linux (Ubuntu)\nEditoren: RStudio, EMACS (ESS)\nLiterate Programming: \\(\\lx\\) und R-Markdown mit knitr, quarto\nVersionsverwaltung: Git, GitHub, BFH GitLab"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "👋 Hi, I’m André Meichtry\n\n🌱 I’m currently working as a statistics consultant at the School of Health Professions, Bern University of Applied Sciences.\n\n👀 I’m interested in philosophy, physics, quantitative research methodology and biostatistics.\nAI assistance in my blog\nSince 2026, I have used AI tools to help formulate and refine the wording of my blog posts. The underlying ideas are my own, and I take responsibility for the published content.\n🏢\nBerner Fachhochschule / Bern University of Applied Sciences\nDepartement Gesundheit / Department of Health Professions\nAndré Meichtry\nMurtenstrasse 10\n(Büro: Finkenhubelweg 11, Raum/Office F108)\n3008 Bern\nSwitzerland\n+41 31 848 60 18\n\nandre.meichtry@bfh.ch\nbfh.ch/gesundheit"
-  },
-  {
-    "objectID": "organisation.html",
-    "href": "organisation.html",
-    "title": "Organisation",
-    "section": "",
-    "text": "\\[\n\\def\\RR{{\\textsf{R}}}\n\\def\\lx{{\\LaTeX}}\n\\]\n\n\n\n\nMontag-Donnerstag\nFinkenhubelweg 11, Raum/Office F108\n\n\n\n\nKurzes Mail an andre.meichtry@bfh.ch mit Angabe:\n\nEinheit (Fachbereich, Institut, Kompetenz-Zentrum, APP)\nForschung oder Lehre\nProjekt / Thema\nStadium (Planung, Analyse, Interpretation, Publikation)\n\n\n\n\n\n\nBei Beratungen zu Bachelor- oder Master-Thesis ist es wertvoll, dass nebst den Studenten auch die jeweiligen Betreuer am Beratungsgespräch teilnehmen.\n\n\n\n\nArbeiten im Bereich der Planung, Aufbereitung, Analysen, Interpretation und Dissemination/Publikation können innerhalb eines Projektes – je nach Vereinbarung – übernommen werden.\n\n\n\n\nBereits während dem Beratungsgesprächs sollten allfällige Co-Autorenschaften geklärt werden.\n\n\n\nDer Umgang mit Daten ist vertraulich. Verwendung der Daten für Lehre oder Forschung geschieht nur nach ausdrücklichem schriftlichen Einverständnis des Auftraggebers.\n\n\n\n\nNach einem Beratungsgespräch wird bei geplanter Zusammenarbeit in einem Projekt ein Zeitplan und ein Kostenvoranschlag erstellt. Der minimale Aufwand zur Bearbeitung eines Projekts beträgt ungefähr 30-50 Arbeitsstunden."
-  },
-  {
-    "objectID": "organisation.html#präsenz",
-    "href": "organisation.html#präsenz",
-    "title": "Organisation",
-    "section": "",
-    "text": "Montag-Donnerstag\nFinkenhubelweg 11, Raum/Office F108"
-  },
-  {
-    "objectID": "organisation.html#anfrage",
-    "href": "organisation.html#anfrage",
-    "title": "Organisation",
-    "section": "",
-    "text": "Kurzes Mail an andre.meichtry@bfh.ch mit Angabe:\n\nEinheit (Fachbereich, Institut, Kompetenz-Zentrum, APP)\nForschung oder Lehre\nProjekt / Thema\nStadium (Planung, Analyse, Interpretation, Publikation)"
-  },
-  {
-    "objectID": "organisation.html#rahmen",
-    "href": "organisation.html#rahmen",
-    "title": "Organisation",
-    "section": "",
-    "text": "Bei Beratungen zu Bachelor- oder Master-Thesis ist es wertvoll, dass nebst den Studenten auch die jeweiligen Betreuer am Beratungsgespräch teilnehmen.\n\n\n\n\nArbeiten im Bereich der Planung, Aufbereitung, Analysen, Interpretation und Dissemination/Publikation können innerhalb eines Projektes – je nach Vereinbarung – übernommen werden.\n\n\n\n\nBereits während dem Beratungsgesprächs sollten allfällige Co-Autorenschaften geklärt werden.\n\n\n\nDer Umgang mit Daten ist vertraulich. Verwendung der Daten für Lehre oder Forschung geschieht nur nach ausdrücklichem schriftlichen Einverständnis des Auftraggebers."
-  },
-  {
-    "objectID": "organisation.html#externe-aufträge",
-    "href": "organisation.html#externe-aufträge",
-    "title": "Organisation",
-    "section": "",
-    "text": "Nach einem Beratungsgespräch wird bei geplanter Zusammenarbeit in einem Projekt ein Zeitplan und ein Kostenvoranschlag erstellt. Der minimale Aufwand zur Bearbeitung eines Projekts beträgt ungefähr 30-50 Arbeitsstunden."
-  },
-  {
-    "objectID": "Kolloquium.html",
-    "href": "Kolloquium.html",
-    "title": "Statistik-Kolloquium am G",
-    "section": "",
-    "text": "Einmal monatlich tauschen sich Statistik-Interessierte über ausgewählte Themen zu quantitativen Methoden, Statistik und Wissenschaftsphilosophie aus. Themen können von den Teilnehmern eingebracht und auch vorgestellt werden. \nHinweis: Im Rahmen des Kolloquiums können keine vollständigen Einführungskurse z.B. in R usw. stattfinden. Dazu sei verwiesen auf entsprechende Angebote der Hochschulen.\n\n\n\n\nZeitpunkt: Erster Mittwoch Monat: 13:00 bis 14:00\nOrt: Murtenstrasse 10, Raum 123\n\n\nThemen 2027Themen 2026Themen 2025Themen 2024Themen 2023\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n6.1\nnoch offen\nAndré\n\n\n\nMI\n3.2\nAutomated analysis workflows\nPatric\n\n\n\nMI\n3.3\n\n\n\n\n\nMI\n7.4\n\n\n\n\n\nMI\n5.5\n\n\n\n\n\nMI\n2.6\n\n\n\n\n\nMI\n1.9\n\n\n\n\n\nMI\n6.10\n\n\n\n\n\nMI\n3.11\n\n\n\n\n\nMI\n1.12\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n7.1\nMetaanalyse\nAndré\n\n\n\nMI\n4.2\n—\n—\n\n\n\nMI\n4.3\nNon-Null \\(H_0\\)\nAndré\n\n\n\nMI\n1.4\nFisher/Neyman/Bayes\nAndré\n\n\n\nMI\n6.5\nGit/GitLab/Magit Workflow\nAndré\n\n\n\nMI\n3.6\nGit/GitLab, Exercises (ÜbungsProjekt)\nAndré und Patric\n\n\n\nMI\n2.9\nLongitudinal Latent Variable Models (GitLabPage)\nAndré\n\n\n\nMI\n7.10\n—\n—\n\n\n\nMI\n4.11\nGaussian finite mixture models (Latent Profile Analysis)\nAndré\n\n\n\nMI\n2.12\nPrincipal Component Analysis (PCA)\nAndré\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n5.2\nDiagnostik und Bayes\nAndré\n\n\n\nMI\n5.3\nPrinzipien Power und Fallzahl\nAndré\n\n\n\nMI\n2.4\nKlassifikation, Neural Network, Link zu KI\nAndré\n\n\n\nMI\n7.5\nLatent Variable Model: EFA\nAndré\n\n\n\nMI\n4.6\nLatent Variable Model: CFA\nAndré\n\n\n\nMI\n3.9\nLatent Class Linear Mixed Model\nAndré\n\n\n\nMI\n1.10\n—\nAndré\nverschoben\n\n\nMI\n5.11\nDas Anti-Falsifikations-Paradigma\nAndré\nPhilosophischer Exkurs\n\n\nMI\n3.12\nGüte von Klassifikatoren\nAndré\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\nA. DI\n9.1\n–\n–\n\n\nB. MI\n7.2\nLikelihood\nAndré\n\n\nA. DI\n5.3\nSevere Testing\nAndré\n\n\nB. MI\n3.4\nfällt aus\nAndré\n\n\nA. DI\n7.5\nRegression to the mean\nAndré\n\n\nB. MI\n5.6\nÄquivalenztests\nAndré\n\n\nMI\n4.9\nBayesian \\(t\\)-test\nAndré\n\n\nMI\n2.10\nGeneralised Linear Model\nAndré\n\n\nMI\n6.11\nLinear Mixed Model\nAndré\n\n\nMI\n4.12\nProjekt Linear Mixed Model\nAglaja\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nBereich\nLead\n\n\n\n\nB. Mi\n5.4\nFisher-Neyman\nPhilosophischer Exkurs\nAndré\n\n\nA. Di\n2.5\nBayes\nPhilosophischer Exkurs\nAndré\n\n\nB. MI\n7.6\nFallzahl (Power, Precision)\nPlanung\nAndré\n\n\nA. DI\n5.9\nDas Allgemeine Lineare Modell (LM)\nModell\nAndré\n\n\nB. MI\n4.10\nKategorielle Eingangsgrössen (LM)\nModell\nAndré\n\n\nA. DI\n7.11\nLM “ANCOVA”\nModell\nAndré\n\n\nB. MI\n6.12\nggplot\nAnwendung\nPatric\n\n\n\n\n\n\n\n\n\nStatistik Kolloquium G"
-  },
-  {
-    "objectID": "Kolloquium.html#zeitpunkt-und-information",
-    "href": "Kolloquium.html#zeitpunkt-und-information",
-    "title": "Statistik-Kolloquium am G",
-    "section": "",
-    "text": "Zeitpunkt: Erster Mittwoch Monat: 13:00 bis 14:00\nOrt: Murtenstrasse 10, Raum 123\n\n\nThemen 2027Themen 2026Themen 2025Themen 2024Themen 2023\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n6.1\nnoch offen\nAndré\n\n\n\nMI\n3.2\nAutomated analysis workflows\nPatric\n\n\n\nMI\n3.3\n\n\n\n\n\nMI\n7.4\n\n\n\n\n\nMI\n5.5\n\n\n\n\n\nMI\n2.6\n\n\n\n\n\nMI\n1.9\n\n\n\n\n\nMI\n6.10\n\n\n\n\n\nMI\n3.11\n\n\n\n\n\nMI\n1.12\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n7.1\nMetaanalyse\nAndré\n\n\n\nMI\n4.2\n—\n—\n\n\n\nMI\n4.3\nNon-Null \\(H_0\\)\nAndré\n\n\n\nMI\n1.4\nFisher/Neyman/Bayes\nAndré\n\n\n\nMI\n6.5\nGit/GitLab/Magit Workflow\nAndré\n\n\n\nMI\n3.6\nGit/GitLab, Exercises (ÜbungsProjekt)\nAndré und Patric\n\n\n\nMI\n2.9\nLongitudinal Latent Variable Models (GitLabPage)\nAndré\n\n\n\nMI\n7.10\n—\n—\n\n\n\nMI\n4.11\nGaussian finite mixture models (Latent Profile Analysis)\nAndré\n\n\n\nMI\n2.12\nPrincipal Component Analysis (PCA)\nAndré\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\n\nMI\n5.2\nDiagnostik und Bayes\nAndré\n\n\n\nMI\n5.3\nPrinzipien Power und Fallzahl\nAndré\n\n\n\nMI\n2.4\nKlassifikation, Neural Network, Link zu KI\nAndré\n\n\n\nMI\n7.5\nLatent Variable Model: EFA\nAndré\n\n\n\nMI\n4.6\nLatent Variable Model: CFA\nAndré\n\n\n\nMI\n3.9\nLatent Class Linear Mixed Model\nAndré\n\n\n\nMI\n1.10\n—\nAndré\nverschoben\n\n\nMI\n5.11\nDas Anti-Falsifikations-Paradigma\nAndré\nPhilosophischer Exkurs\n\n\nMI\n3.12\nGüte von Klassifikatoren\nAndré\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nLead\n\n\n\n\nA. DI\n9.1\n–\n–\n\n\nB. MI\n7.2\nLikelihood\nAndré\n\n\nA. DI\n5.3\nSevere Testing\nAndré\n\n\nB. MI\n3.4\nfällt aus\nAndré\n\n\nA. DI\n7.5\nRegression to the mean\nAndré\n\n\nB. MI\n5.6\nÄquivalenztests\nAndré\n\n\nMI\n4.9\nBayesian \\(t\\)-test\nAndré\n\n\nMI\n2.10\nGeneralised Linear Model\nAndré\n\n\nMI\n6.11\nLinear Mixed Model\nAndré\n\n\nMI\n4.12\nProjekt Linear Mixed Model\nAglaja\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTag\nDatum\nThema\nBereich\nLead\n\n\n\n\nB. Mi\n5.4\nFisher-Neyman\nPhilosophischer Exkurs\nAndré\n\n\nA. Di\n2.5\nBayes\nPhilosophischer Exkurs\nAndré\n\n\nB. MI\n7.6\nFallzahl (Power, Precision)\nPlanung\nAndré\n\n\nA. DI\n5.9\nDas Allgemeine Lineare Modell (LM)\nModell\nAndré\n\n\nB. MI\n4.10\nKategorielle Eingangsgrössen (LM)\nModell\nAndré\n\n\nA. DI\n7.11\nLM “ANCOVA”\nModell\nAndré\n\n\nB. MI\n6.12\nggplot\nAnwendung\nPatric"
-  },
-  {
-    "objectID": "Kolloquium.html#ablage",
-    "href": "Kolloquium.html#ablage",
-    "title": "Statistik-Kolloquium am G",
-    "section": "",
-    "text": "Statistik Kolloquium G"
-  },
-  {
-    "objectID": "angebot.html",
-    "href": "angebot.html",
-    "title": "Angebot",
-    "section": "",
-    "text": "Planung: Design, Fallzahl, Simulationen\nDatenaufbereitung\nAnalysen\nInterpretation\nDissemination/Publikationen\nInterne Fortbildungen\n\n\n\n\n\nBei Beratungen zu Bachelor- oder Master-Thesis ist es wertvoll, dass nebst den Studenten auch die jeweiligen Betreuer am Beratungsgespräch teilnehmen.\n\nDesign, Fallzahl\nHilfestellung bei komplexeren Modellen / Analysen\nInterpretation\nDissemination/Publikationen"
-  },
-  {
-    "objectID": "angebot.html#forschung",
-    "href": "angebot.html#forschung",
-    "title": "Angebot",
-    "section": "",
-    "text": "Planung: Design, Fallzahl, Simulationen\nDatenaufbereitung\nAnalysen\nInterpretation\nDissemination/Publikationen\nInterne Fortbildungen"
-  },
-  {
-    "objectID": "angebot.html#lehre",
-    "href": "angebot.html#lehre",
-    "title": "Angebot",
-    "section": "",
-    "text": "Bei Beratungen zu Bachelor- oder Master-Thesis ist es wertvoll, dass nebst den Studenten auch die jeweiligen Betreuer am Beratungsgespräch teilnehmen.\n\nDesign, Fallzahl\nHilfestellung bei komplexeren Modellen / Analysen\nInterpretation\nDissemination/Publikationen"
-  },
-  {
-    "objectID": "skript.html",
-    "href": "skript.html",
-    "title": "Statistik",
-    "section": "",
-    "text": "Statistik\n\nEinführung in die Wahrscheinlichkeitstheorie, Statistische Grundlagen, Lineare Modelle, Beispiele mit R: Statistik-Skript\nWahrscheinlichkeitstheorie, Zufallsvariablen und ihre Verteilung: Skript Wahrscheinlichkeitstheorie"
-  },
-  {
-    "objectID": "posts/exponentialGrowth/index.html",
-    "href": "posts/exponentialGrowth/index.html",
-    "title": "Exponential Growth",
-    "section": "",
-    "text": "The greatest shortcoming of the human race is the inability to understand the exponential function. (Al Bartlett)"
-  },
-  {
-    "objectID": "posts/exponentialGrowth/index.html#inzidenz-und-kumulierte-inzidenz",
-    "href": "posts/exponentialGrowth/index.html#inzidenz-und-kumulierte-inzidenz",
-    "title": "Exponential Growth",
-    "section": "Inzidenz und kumulierte Inzidenz",
-    "text": "Inzidenz und kumulierte Inzidenz\n\n\n\n\nInzidenz\n\n\n\n\n\n\n\nkumulierte Indzidenz\n\n\n\n\n\n\n\nlog kumulierte Indzidenz"
-  },
-  {
-    "objectID": "posts/exponentialGrowth/index.html#erste-welle-covid-19",
-    "href": "posts/exponentialGrowth/index.html#erste-welle-covid-19",
-    "title": "Exponential Growth",
-    "section": "Erste Welle Covid-19",
-    "text": "Erste Welle Covid-19\n\n\n\n\nInzidenz\n\n\n\n\n\n\n\nlog Inzidenz\n\n\n\n\n\nErste Welle. Example of doubling times: 1 day (solid), 2 days (dashed), 3 days (red), seven days (dotted), with reported cases Covid19 in Switzerland. Horizontal line: swiss population. On a logarithmic scale, a straight line indicates exponential growth. Quelle."
-  },
-  {
-    "objectID": "posts/exponentialGrowth/index.html#auswirkung-vorfaktor",
-    "href": "posts/exponentialGrowth/index.html#auswirkung-vorfaktor",
-    "title": "Exponential Growth",
-    "section": "Auswirkung Vorfaktor",
-    "text": "Auswirkung Vorfaktor\nAnnahme: Verdoppelung alle drei Tage, 10 Prozent der Infizierten müssen ins Spital. Die Anzahl Cases von heute sind die Anzahl Spitalpatienten in 9 Tagen, wenn mann nichts macht.\n\\(0.1\\times 2^{0.33t}=0.1\\times (2^{0.33})^t=0.1\\times\n1.3^t=1.3^{\\log_{1.3}0.1}1.3^t=1.3^{t+\\log_{1.3}0.1}=1.3^{t-8.776}\\)\nAnalog kann man zeigen: Wenn die Mortalitätsrate bei einem Prozent der bestätigten Fälle liegt, dann ist die Anzahl der bestätigten Fälle die zu erwartende Anzahl der Todesfälle ca. 18 Tage später, wenn man nichts macht.\n\\(0.01\\times 2^{0.33t}=0.01\\times (2^{0.33})^t=0.01\\times\n1.3^t=1.3^{\\log_{1.3}0.01}1.3^t=1.3^{t+\\log_{1.3}0.01}=1.3^{t-17.553}\\)\n\n\n[1] -8.776\n\n\n[1] -17.55\n\n\n\n\nAuswirkung Vorfaktor"
-  },
-  {
-    "objectID": "posts/exponentialGrowth/index.html#footnotes",
-    "href": "posts/exponentialGrowth/index.html#footnotes",
-    "title": "Exponential Growth",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nProof: \\[x(t)=x_0e^{kt}=x_0e^{t/\\tau}=x_0 2^{\\frac{t}{\\tau}\\log_2e}=x_02^{\\frac{t}{\\tau} \\frac{1}{\\log 2 }}=x_02^{t/T}\\]↩︎"
   },
   {
     "objectID": "posts/conditionalIndependence/index.html",

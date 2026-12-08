@@ -1,0 +1,280 @@
+---
+title: "Degrees of Freedom"
+date: "2026-12-08"
+description: "From projection geometry to probability distributions"
+categories: [Linear Algebra, Linear Regression, Statistical Inference, Probability Distributions]
+---
+
+
+
+
+## Three perspectives
+
+Degrees of freedom connect algebra (independent coordinates), geometry (dimension of a subspace), and probability (independent random components). In Gaussian linear models these perspectives coincide exactly. In more general models, degrees of freedom can instead be effective or approximate quantities.
+
+## Constraints and dimensions
+
+Consider $\boldsymbol y=(y_1,y_2,y_3)^\top\in\mathbb R^3$. Without constraints, three coordinates can vary freely. Imposing
+
+$$y_1+y_2+y_3=0$$
+
+leaves two independent coordinates: $y_3=-y_1-y_2$. This defines a plane through the origin, perpendicular to $\boldsymbol 1=(1,1,1)^\top$. Its dimension is two.
+
+More generally, $A\boldsymbol y=0$ defines a subspace of dimension $n-\operatorname{rank}(A)$ by the rank-nullity theorem.
+
+## Estimating a mean: orthogonal projection
+
+For $n$ observations,
+
+$$\boldsymbol y=\bar y\boldsymbol 1+\boldsymbol e,$$
+
+where $\boldsymbol e=\boldsymbol y-\bar y\boldsymbol 1$. Since $\boldsymbol 1^\top\boldsymbol e=0$, the residual is orthogonal to the fitted vector. The projection matrix is $P_0=\boldsymbol 1\boldsymbol 1^\top/n$.
+
+$$\mathbb R^n=\underbrace{\operatorname{span}(\boldsymbol 1)}_{1}\oplus\underbrace{\operatorname{span}(\boldsymbol 1)^\perp}_{n-1}.$$
+
+The symbol $\oplus$ denotes a direct sum; here the subspaces are also orthogonal.
+
+```{r}
+#| label: fig-mean
+#| fig-cap: "Mean and residual components in orthonormal coordinates for three observations. The residual plane is perpendicular to the mean axis."
+y <- c(2, 5, 8)
+Q <- qr.Q(qr(cbind(rep(1, 3), c(-1, 0, 1), c(1, -2, 1))))
+z <- drop(crossprod(Q, y))
+# Rotate the two residual coordinates so that the observed residual
+# lies along a single horizontal axis in this cross-section.
+a <- sqrt(sum(z[-1]^2)); b <- abs(z[1])
+plot(0, 0, type='n', xlim=c(-1, a+2), ylim=c(-1,b+2),
+     asp=1, xlab='Residual direction', ylab='Mean direction')
+abline(h=0, v=0, col='grey80')
+arrows(0,0,a,b,lwd=2,length=.1)
+arrows(0,0,0,b,col='blue',lwd=2,length=.1)
+arrows(0,b,a,b,col='red',lwd=2,length=.1)
+segments(0,b-.4,.4,b-.4); segments(.4,b-.4,.4,b)
+text(a,b,'y',pos=4); text(0,b/2,'mean',pos=4)
+text(a/2,b,'residual',pos=3)
+```
+
+The figure shows a two-dimensional cross-section, not the entire residual plane. Estimating the mean consumes one dimension, leaving $n-1$ residual degrees of freedom.
+
+## Multiple linear regression
+
+Assume the fixed-design Gaussian model
+
+$$\boldsymbol Y=X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad \boldsymbol\varepsilon\sim N_n(0,\sigma^2 I_n).$$
+
+Let $X$ have $p$ linearly independent columns, including the intercept. The least-squares estimator and projection matrices are
+
+$$\hat{\boldsymbol\beta}=(X^\top X)^{-1}X^\top\boldsymbol Y,$$
+$$P=X(X^\top X)^{-1}X^\top,\qquad M=I-P.$$
+
+The fitted vector is $P\boldsymbol Y$ and the residual is $M\boldsymbol Y$. Both matrices are symmetric and idempotent, and $PM=0$.
+
+$$\mathbb R^n=\underbrace{\mathcal C(X)}_{p}\oplus\underbrace{\mathcal C(X)^\perp}_{n-p}.$$
+
+Thus residual degrees of freedom are $n-p$, or more generally $n-\operatorname{rank}(X)$ for a rank-deficient design. The number of independent fitted directions, not merely the number of named coefficients, matters.
+
+### Eigenvalues, rank and trace
+
+If $Pv=\lambda v$, then $P^2v=\lambda^2v=Pv$. Hence $\lambda^2=\lambda$ and $\lambda\in\{0,1\}$. The eigenvectors with eigenvalue one span the fitted space.
+
+$$\boxed{\dim\mathcal C(P)=\operatorname{rank}(P)=\operatorname{tr}(P)}$$
+
+```{r}
+set.seed(42)
+n <- 10
+X <- cbind(1, rnorm(n), rnorm(n))
+P <- X %*% solve(crossprod(X), t(X))
+M <- diag(n) - P
+round(eigen(P, symmetric=TRUE)$values, 8)
+c(fitted=sum(diag(P)), residual=sum(diag(M)))
+```
+
+## The bridge to the chi-squared distribution
+
+Let $\boldsymbol Z\sim N_n(0,I_n)$. Its squared length is
+
+$$\|\boldsymbol Z\|^2=\sum_{j=1}^n Z_j^2\sim\chi_n^2.$$
+
+For an orthogonal projector $P$ of rank $k$, choose an orthogonal matrix $Q$ whose columns are eigenvectors of $P$. Then
+
+$$P=Q\begin{pmatrix}I_k&0\\0&0\end{pmatrix}Q^\top.$$
+
+Rotational invariance gives $\boldsymbol Z^*=Q^\top\boldsymbol Z\sim N_n(0,I_n)$. Thus
+
+$$\|P\boldsymbol Z\|^2=\boldsymbol Z^\top P\boldsymbol Z=\sum_{j=1}^k (Z_j^*)^2\sim\chi_k^2.$$
+
+The degrees of freedom count independent Gaussian coordinates retained by the projection. Orthogonal projections onto complementary subspaces are independent for spherical Gaussian vectors: their cross-covariance is zero and they are jointly Gaussian.
+
+```{r}
+#| label: fig-chi
+#| fig-cap: "Simulated squared projection lengths and the chi-squared density."
+B <- 10000
+Z <- matrix(rnorm(n*B), nrow=n)
+u <- colSums((P %*% Z)^2)
+hist(u, probability=TRUE, breaks=40, main='Projection onto a 3-dimensional space', xlab='Squared length')
+curve(dchisq(x, df=3), add=TRUE, col='red', lwd=2)
+```
+
+## Residual sum of squares and variance estimation
+
+Because $MX\boldsymbol\beta=0$,
+
+$$\boldsymbol e=M\boldsymbol Y=M\boldsymbol\varepsilon.$$
+
+Consequently,
+
+$$\boxed{\frac{RSS}{\sigma^2}=\frac{\boldsymbol e^\top\boldsymbol e}{\sigma^2}\sim\chi^2_{n-p}}.$$
+
+Since $E(\chi^2_\nu)=\nu$, we have $E(RSS)=(n-p)\sigma^2$. The unbiased variance estimator is therefore
+
+$$s^2=\frac{RSS}{n-p}.$$
+
+In contrast, the Gaussian maximum likelihood estimator is $RSS/n$ and is biased downward in finite samples when $p>0$.
+
+```{r}
+#| label: fig-rss
+#| fig-cap: "Residual squared lengths in the seven-dimensional residual space."
+rss <- colSums((M %*% Z)^2)
+hist(rss, probability=TRUE, breaks=40, main='Residual sum of squares / sigma squared', xlab='RSS / sigma squared')
+curve(dchisq(x, df=n-ncol(X)), add=TRUE, col='red', lwd=2)
+c(unbiased=mean(rss/(n-ncol(X))), ML=mean(rss/n))
+```
+
+## Student's t-distribution
+
+For known $\sigma$,
+
+$$Z_j=\frac{\hat\beta_j-\beta_j}{\sigma\sqrt{[(X^\top X)^{-1}]_{jj}}}\sim N(0,1).$$
+
+The coefficient estimate depends on the fitted projection; $s^2$ depends on the orthogonal residual projection. Hence $Z_j$ and $U=RSS/\sigma^2\sim\chi^2_{n-p}$ are independent. Substituting $s$ for $\sigma$ gives
+
+$$\boxed{T_j=\frac{\hat\beta_j-\beta_j}{s\sqrt{[(X^\top X)^{-1}]_{jj}}}=\frac{Z_j}{\sqrt{U/(n-p)}}\sim t_{n-p}}.$$
+
+The degrees of freedom describe the residual space used to estimate the variance, not the dimension of the coefficient being tested.
+
+```{r}
+#| label: fig-t
+#| fig-cap: "Small degrees of freedom imply heavier tails."
+curve(dnorm(x), -5, 5, lwd=2, xlab='t', ylab='Density', main='Normal and t distributions')
+curve(dt(x,3), add=TRUE, col='red', lwd=2)
+curve(dt(x,10), add=TRUE, col='blue', lwd=2)
+legend('topright', c('Normal','t(3)','t(10)'), col=c('black','red','blue'), lwd=2, bty='n')
+```
+
+## The F-distribution and nested models
+
+Let $\mathcal C(X_0)\subset\mathcal C(X_1)$ with dimensions $p_0$ and $p_1$. The difference $P_1-P_0$ is an orthogonal projector onto the additional fitted directions. The decomposition is
+
+$$\mathbb R^n=\underbrace{\mathcal C(X_0)}_{p_0}\oplus\underbrace{[\mathcal C(X_1)\cap\mathcal C(X_0)^\perp]}_{p_1-p_0}\oplus\underbrace{\mathcal C(X_1)^\perp}_{n-p_1}.$$
+
+Under the null hypothesis that the smaller model contains the true mean, the two independent squared lengths are
+
+$$\frac{RSS_0-RSS_1}{\sigma^2}\sim\chi^2_{p_1-p_0},\qquad \frac{RSS_1}{\sigma^2}\sim\chi^2_{n-p_1}.$$
+
+Their normalized ratio is
+
+$$\boxed{F=\frac{(RSS_0-RSS_1)/(p_1-p_0)}{RSS_1/(n-p_1)}\sim F_{p_1-p_0,n-p_1}}.$$
+
+The two degrees-of-freedom parameters are dimensions of two mutually orthogonal subspaces. For one restriction, the corresponding F statistic equals the squared t statistic.
+
+```{r}
+#| label: fig-f
+#| fig-cap: "Simulated F statistic under the null hypothesis."
+P0 <- matrix(1/n,n,n)
+num <- colSums(((P-P0) %*% Z)^2)/2
+f <- num/(rss/(n-3))
+# Display a restricted range without renormalizing the histogram.
+h <- hist(f, breaks=seq(0, ceiling(max(f))+1, by=.25), plot=FALSE)
+plot(h, freq=FALSE, xlim=c(0,8), main='F(2, 7)', xlab='F')
+curve(df(x,2,n-3), add=TRUE, col='red', lwd=2)
+```
+
+## Worked regression example
+
+```{r}
+set.seed(123)
+n <- 100
+d <- data.frame(x1=rnorm(n), x2=rnorm(n))
+d$y <- 2 + d$x1 - .5*d$x2 + rnorm(n)
+m0 <- lm(y ~ 1, data=d)
+m1 <- lm(y ~ x1 + x2, data=d)
+summary(m1)
+anova(m0,m1)
+```
+
+| Subspace | Dimension | Sum of squares |
+|---|---:|---|
+| Mean | 1 | $n\bar y^2$ |
+| Regression beyond mean | 2 | SSR |
+| Residual | 97 | RSS |
+| Total centered | 99 | TSS |
+| Total uncentered | 100 | $\boldsymbol y^\top\boldsymbol y$ |
+
+```{r}
+y <- d$y
+ss <- c(mean=n*mean(y)^2, regression=sum((fitted(m1)-mean(y))^2), residual=deviance(m1))
+ss
+c(total=sum(y^2), sum_components=sum(ss))
+c(t_squared=coef(summary(m1))['x1','t value']^2,
+  partial_F=anova(lm(y~x2,data=d),m1)$F[2])
+```
+
+The residual statistic has 97 degrees of freedom; individual coefficient tests use $t_{97}$ and the overall test uses $F_{2,97}$ under their respective null hypotheses.
+
+## Extension to linear mixed models
+
+Consider
+
+$$\boldsymbol Y=X\boldsymbol\beta+Z\boldsymbol b+\boldsymbol\varepsilon,\qquad V=ZGZ^\top+R.$$
+
+If $V$ is known and positive definite, whitening with $V^{-1/2}$ produces spherical Gaussian errors. The transformed fitted space is $\mathcal C(V^{-1/2}X)$. If the full covariance is known, fixed-effect Wald statistics are normal; if only a common scale is unknown, an exact t result can be recovered under the usual Gaussian assumptions.
+
+In practice, multiple covariance parameters $\theta$ are estimated. For a fixed-effect contrast $c^\top\beta$, write
+
+$$v(\theta)=c^\top(X^\top V(\theta)^{-1}X)^{-1}c.$$
+
+The estimated variance $\hat v=v(\hat\theta)$ generally does not have an exact scaled chi-squared distribution. Satterthwaite approximates it by $a\chi^2_\nu$. Matching mean $\mu$ and variance $\tau^2$ gives
+
+$$a\nu=\mu,\qquad 2a^2\nu=\tau^2,$$
+$$\nu=\frac{2\mu^2}{\tau^2}.$$
+
+The delta method approximates the sampling variance of $\hat v$:
+
+$$\widehat{\operatorname{Var}}(\hat v)\approx \nabla v(\hat\theta)^\top\widehat{\operatorname{Cov}}(\hat\theta)\nabla v(\hat\theta).$$
+
+Using $\hat v$ for $\mu$ yields
+
+$$\boxed{\hat\nu\approx\frac{2\hat v^2}{\widehat{\operatorname{Var}}(\hat v)}}.$$
+
+These effective degrees of freedom can be non-integer and contrast-specific. The approximation does not establish exact independence of numerator and denominator. Kenward–Roger additionally adjusts the fixed-effect covariance estimate and approximates the reference distribution.
+
+### Recovering the classical result
+
+For ordinary regression, $\hat v=ks^2$, with $k=[(X^\top X)^{-1}]_{jj}$, so
+
+$$E(\hat v)=k\sigma^2,\qquad \operatorname{Var}(\hat v)=\frac{2k^2\sigma^4}{n-p}.$$
+
+Moment matching recovers $\nu=n-p$ exactly. This illustrates how Satterthwaite generalizes the classical degrees of freedom.
+
+## Effective degrees of freedom in penalized regression
+
+For ridge regression the smoother matrix is $S_\lambda=X(X^\top X+\lambda I)^{-1}X^\top$ (here all coefficients are penalized). Unlike a projector, it is not generally idempotent. Its eigenvalues can lie between zero and one. The effective model degrees of freedom are commonly defined as $\operatorname{tr}(S_\lambda)$, a measure of model complexity rather than an integer subspace dimension. This is not generally the degrees of freedom of an exact chi-squared distribution. For example, the noise contribution to expected residual squared length is $\sigma^2\operatorname{tr}[(I-S_\lambda)^\top(I-S_\lambda)]$, with an additional squared bias term when the mean is not preserved.
+
+## Summary
+
+| Perspective | Degrees of freedom |
+|---|---|
+| Algebra | Independent coordinates |
+| Geometry | Dimension of a subspace |
+| Projection matrix | Rank and trace |
+| Chi-squared | Number of independent squared standard normals |
+| Student t | Degrees of freedom of the denominator variance estimate |
+| F | Dimensions of two independent projected components |
+| Mixed models | Approximate effective degrees of freedom |
+| Penalized regression | Effective model complexity |
+
+For a spherical Gaussian vector and an orthogonal projector,
+
+$$\boxed{\dim\mathcal C(P)=\operatorname{rank}(P)=\operatorname{tr}(P)=\nu,\qquad \boldsymbol Z^\top P\boldsymbol Z\sim\chi^2_\nu.}$$
+
+Geometry itself does not require Gaussian assumptions. The exact distributional conclusions do. This distinction is the central message of the document.

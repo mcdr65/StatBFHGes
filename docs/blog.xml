@@ -10,7 +10,366 @@
 <atom:link href="https://github.com/mcdr65/blog.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.9.36</generator>
-<lastBuildDate>Wed, 18 Nov 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Degrees of Freedom</title>
+  <dc:creator>André Meichtry</dc:creator>
+  <link>https://github.com/mcdr65/posts/DegreesOfFreedom/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="three-perspectives" class="level2">
+<h2 class="anchored" data-anchor-id="three-perspectives">Three perspectives</h2>
+<p>Degrees of freedom connect algebra (independent coordinates), geometry (dimension of a subspace), and probability (independent random components). In Gaussian linear models these perspectives coincide exactly. In more general models, degrees of freedom can instead be effective or approximate quantities.</p>
+</section>
+<section id="constraints-and-dimensions" class="level2">
+<h2 class="anchored" data-anchor-id="constraints-and-dimensions">Constraints and dimensions</h2>
+<p>Consider <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y=(y_1,y_2,y_3)%5E%5Ctop%5Cin%5Cmathbb%20R%5E3">. Without constraints, three coordinates can vary freely. Imposing</p>
+<p><img src="https://latex.codecogs.com/png.latex?y_1+y_2+y_3=0"></p>
+<p>leaves two independent coordinates: <img src="https://latex.codecogs.com/png.latex?y_3=-y_1-y_2">. This defines a plane through the origin, perpendicular to <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201=(1,1,1)%5E%5Ctop">. Its dimension is two.</p>
+<p>More generally, <img src="https://latex.codecogs.com/png.latex?A%5Cboldsymbol%20y=0"> defines a subspace of dimension <img src="https://latex.codecogs.com/png.latex?n-%5Coperatorname%7Brank%7D(A)"> by the rank-nullity theorem.</p>
+</section>
+<section id="estimating-a-mean-orthogonal-projection" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="estimating-a-mean-orthogonal-projection">Estimating a mean: orthogonal projection</h2>
+<p>For <img src="https://latex.codecogs.com/png.latex?n"> observations,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y=%5Cbar%20y%5Cboldsymbol%201+%5Cboldsymbol%20e,"></p>
+<p>where <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20e=%5Cboldsymbol%20y-%5Cbar%20y%5Cboldsymbol%201">. Since <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201%5E%5Ctop%5Cboldsymbol%20e=0">, the residual is orthogonal to the fitted vector. The projection matrix is <img src="https://latex.codecogs.com/png.latex?P_0=%5Cboldsymbol%201%5Cboldsymbol%201%5E%5Ctop/n">.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R%5En=%5Cunderbrace%7B%5Coperatorname%7Bspan%7D(%5Cboldsymbol%201)%7D_%7B1%7D%5Coplus%5Cunderbrace%7B%5Coperatorname%7Bspan%7D(%5Cboldsymbol%201)%5E%5Cperp%7D_%7Bn-1%7D."></p>
+<p>The symbol <img src="https://latex.codecogs.com/png.latex?%5Coplus"> denotes a direct sum; here the subspaces are also orthogonal.</p>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div id="fig-mean" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Mean and residual components in orthonormal coordinates for three observations. The residual plane is perpendicular to the mean axis.
+</figcaption>
+<div aria-describedby="fig-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-mean-1.png" class="img-fluid figure-img column-page" width="672">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The figure shows a two-dimensional cross-section, not the entire residual plane. Estimating the mean consumes one dimension, leaving <img src="https://latex.codecogs.com/png.latex?n-1"> residual degrees of freedom.</p>
+</section>
+<section id="multiple-linear-regression" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="multiple-linear-regression">Multiple linear regression</h2>
+<p>Assume the fixed-design Gaussian model</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20Y=X%5Cboldsymbol%5Cbeta+%5Cboldsymbol%5Cvarepsilon,%5Cqquad%20%5Cboldsymbol%5Cvarepsilon%5Csim%20N_n(0,%5Csigma%5E2%20I_n)."></p>
+<p>Let <img src="https://latex.codecogs.com/png.latex?X"> have <img src="https://latex.codecogs.com/png.latex?p"> linearly independent columns, including the intercept. The least-squares estimator and projection matrices are</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Chat%7B%5Cboldsymbol%5Cbeta%7D=(X%5E%5Ctop%20X)%5E%7B-1%7DX%5E%5Ctop%5Cboldsymbol%20Y,"> <img src="https://latex.codecogs.com/png.latex?P=X(X%5E%5Ctop%20X)%5E%7B-1%7DX%5E%5Ctop,%5Cqquad%20M=I-P."></p>
+<p>The fitted vector is <img src="https://latex.codecogs.com/png.latex?P%5Cboldsymbol%20Y"> and the residual is <img src="https://latex.codecogs.com/png.latex?M%5Cboldsymbol%20Y">. Both matrices are symmetric and idempotent, and <img src="https://latex.codecogs.com/png.latex?PM=0">.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R%5En=%5Cunderbrace%7B%5Cmathcal%20C(X)%7D_%7Bp%7D%5Coplus%5Cunderbrace%7B%5Cmathcal%20C(X)%5E%5Cperp%7D_%7Bn-p%7D."></p>
+<p>Thus residual degrees of freedom are <img src="https://latex.codecogs.com/png.latex?n-p">, or more generally <img src="https://latex.codecogs.com/png.latex?n-%5Coperatorname%7Brank%7D(X)"> for a rank-deficient design. The number of independent fitted directions, not merely the number of named coefficients, matters.</p>
+<section id="eigenvalues-rank-and-trace" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="eigenvalues-rank-and-trace">Eigenvalues, rank and trace</h3>
+<p>If <img src="https://latex.codecogs.com/png.latex?Pv=%5Clambda%20v">, then <img src="https://latex.codecogs.com/png.latex?P%5E2v=%5Clambda%5E2v=Pv">. Hence <img src="https://latex.codecogs.com/png.latex?%5Clambda%5E2=%5Clambda"> and <img src="https://latex.codecogs.com/png.latex?%5Clambda%5Cin%5C%7B0,1%5C%7D">. The eigenvectors with eigenvalue one span the fitted space.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboxed%7B%5Cdim%5Cmathcal%20C(P)=%5Coperatorname%7Brank%7D(P)=%5Coperatorname%7Btr%7D(P)%7D"></p>
+<div class="cell column-page">
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 1 1 1 0 0 0 0 0 0 0</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  fitted residual 
+       3        7 </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="the-bridge-to-the-chi-squared-distribution" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="the-bridge-to-the-chi-squared-distribution">The bridge to the chi-squared distribution</h2>
+<p>Let <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20Z%5Csim%20N_n(0,I_n)">. Its squared length is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5C%7C%5Cboldsymbol%20Z%5C%7C%5E2=%5Csum_%7Bj=1%7D%5En%20Z_j%5E2%5Csim%5Cchi_n%5E2."></p>
+<p>For an orthogonal projector <img src="https://latex.codecogs.com/png.latex?P"> of rank <img src="https://latex.codecogs.com/png.latex?k">, choose an orthogonal matrix <img src="https://latex.codecogs.com/png.latex?Q"> whose columns are eigenvectors of <img src="https://latex.codecogs.com/png.latex?P">. Then</p>
+<p><img src="https://latex.codecogs.com/png.latex?P=Q%5Cbegin%7Bpmatrix%7DI_k&amp;0%5C%5C0&amp;0%5Cend%7Bpmatrix%7DQ%5E%5Ctop."></p>
+<p>Rotational invariance gives <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20Z%5E*=Q%5E%5Ctop%5Cboldsymbol%20Z%5Csim%20N_n(0,I_n)">. Thus</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5C%7CP%5Cboldsymbol%20Z%5C%7C%5E2=%5Cboldsymbol%20Z%5E%5Ctop%20P%5Cboldsymbol%20Z=%5Csum_%7Bj=1%7D%5Ek%20(Z_j%5E*)%5E2%5Csim%5Cchi_k%5E2."></p>
+<p>The degrees of freedom count independent Gaussian coordinates retained by the projection. Orthogonal projections onto complementary subspaces are independent for spherical Gaussian vectors: their cross-covariance is zero and they are jointly Gaussian.</p>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div id="fig-chi" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Simulated squared projection lengths and the chi-squared density.
+</figcaption>
+<div aria-describedby="fig-chi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-chi-1.png" class="img-fluid figure-img column-page" width="672">
+</div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="residual-sum-of-squares-and-variance-estimation" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="residual-sum-of-squares-and-variance-estimation">Residual sum of squares and variance estimation</h2>
+<p>Because <img src="https://latex.codecogs.com/png.latex?MX%5Cboldsymbol%5Cbeta=0">,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20e=M%5Cboldsymbol%20Y=M%5Cboldsymbol%5Cvarepsilon."></p>
+<p>Consequently,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboxed%7B%5Cfrac%7BRSS%7D%7B%5Csigma%5E2%7D=%5Cfrac%7B%5Cboldsymbol%20e%5E%5Ctop%5Cboldsymbol%20e%7D%7B%5Csigma%5E2%7D%5Csim%5Cchi%5E2_%7Bn-p%7D%7D."></p>
+<p>Since <img src="https://latex.codecogs.com/png.latex?E(%5Cchi%5E2_%5Cnu)=%5Cnu">, we have <img src="https://latex.codecogs.com/png.latex?E(RSS)=(n-p)%5Csigma%5E2">. The unbiased variance estimator is therefore</p>
+<p><img src="https://latex.codecogs.com/png.latex?s%5E2=%5Cfrac%7BRSS%7D%7Bn-p%7D."></p>
+<p>In contrast, the Gaussian maximum likelihood estimator is <img src="https://latex.codecogs.com/png.latex?RSS/n"> and is biased downward in finite samples when <img src="https://latex.codecogs.com/png.latex?p%3E0">.</p>
+<div class="cell page-columns page-full">
+<div class="cell-output cell-output-stdout">
+<pre><code>unbiased       ML 
+  1.0074   0.7052 </code></pre>
+</div>
+<div class="cell-output-display page-columns page-full">
+<div id="fig-rss" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Residual squared lengths in the seven-dimensional residual space.
+</figcaption>
+<div aria-describedby="fig-rss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-rss-1.png" class="img-fluid figure-img column-page" width="672">
+</div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="students-t-distribution" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="students-t-distribution">Student’s t-distribution</h2>
+<p>For known <img src="https://latex.codecogs.com/png.latex?%5Csigma">,</p>
+<p><img src="https://latex.codecogs.com/png.latex?Z_j=%5Cfrac%7B%5Chat%5Cbeta_j-%5Cbeta_j%7D%7B%5Csigma%5Csqrt%7B%5B(X%5E%5Ctop%20X)%5E%7B-1%7D%5D_%7Bjj%7D%7D%7D%5Csim%20N(0,1)."></p>
+<p>The coefficient estimate depends on the fitted projection; <img src="https://latex.codecogs.com/png.latex?s%5E2"> depends on the orthogonal residual projection. Hence <img src="https://latex.codecogs.com/png.latex?Z_j"> and <img src="https://latex.codecogs.com/png.latex?U=RSS/%5Csigma%5E2%5Csim%5Cchi%5E2_%7Bn-p%7D"> are independent. Substituting <img src="https://latex.codecogs.com/png.latex?s"> for <img src="https://latex.codecogs.com/png.latex?%5Csigma"> gives</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboxed%7BT_j=%5Cfrac%7B%5Chat%5Cbeta_j-%5Cbeta_j%7D%7Bs%5Csqrt%7B%5B(X%5E%5Ctop%20X)%5E%7B-1%7D%5D_%7Bjj%7D%7D%7D=%5Cfrac%7BZ_j%7D%7B%5Csqrt%7BU/(n-p)%7D%7D%5Csim%20t_%7Bn-p%7D%7D."></p>
+<p>The degrees of freedom describe the residual space used to estimate the variance, not the dimension of the coefficient being tested.</p>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div id="fig-t" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Small degrees of freedom imply heavier tails.
+</figcaption>
+<div aria-describedby="fig-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-t-1.png" class="img-fluid figure-img column-page" width="672">
+</div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="the-f-distribution-and-nested-models" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="the-f-distribution-and-nested-models">The F-distribution and nested models</h2>
+<p>Let <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20C(X_0)%5Csubset%5Cmathcal%20C(X_1)"> with dimensions <img src="https://latex.codecogs.com/png.latex?p_0"> and <img src="https://latex.codecogs.com/png.latex?p_1">. The difference <img src="https://latex.codecogs.com/png.latex?P_1-P_0"> is an orthogonal projector onto the additional fitted directions. The decomposition is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R%5En=%5Cunderbrace%7B%5Cmathcal%20C(X_0)%7D_%7Bp_0%7D%5Coplus%5Cunderbrace%7B%5B%5Cmathcal%20C(X_1)%5Ccap%5Cmathcal%20C(X_0)%5E%5Cperp%5D%7D_%7Bp_1-p_0%7D%5Coplus%5Cunderbrace%7B%5Cmathcal%20C(X_1)%5E%5Cperp%7D_%7Bn-p_1%7D."></p>
+<p>Under the null hypothesis that the smaller model contains the true mean, the two independent squared lengths are</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7BRSS_0-RSS_1%7D%7B%5Csigma%5E2%7D%5Csim%5Cchi%5E2_%7Bp_1-p_0%7D,%5Cqquad%20%5Cfrac%7BRSS_1%7D%7B%5Csigma%5E2%7D%5Csim%5Cchi%5E2_%7Bn-p_1%7D."></p>
+<p>Their normalized ratio is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboxed%7BF=%5Cfrac%7B(RSS_0-RSS_1)/(p_1-p_0)%7D%7BRSS_1/(n-p_1)%7D%5Csim%20F_%7Bp_1-p_0,n-p_1%7D%7D."></p>
+<p>The two degrees-of-freedom parameters are dimensions of two mutually orthogonal subspaces. For one restriction, the corresponding F statistic equals the squared t statistic.</p>
+<div class="cell page-columns page-full">
+<div class="cell-output-display page-columns page-full">
+<div id="fig-f" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Simulated F statistic under the null hypothesis.
+</figcaption>
+<div aria-describedby="fig-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-f-1.png" class="img-fluid figure-img column-page" width="672">
+</div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="worked-regression-example" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="worked-regression-example">Worked regression example</h2>
+<div class="cell page-columns page-full">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = y ~ x1 + x2, data = d)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-1.873 -0.661 -0.124  0.621  2.080 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)   2.1351     0.0961   22.21  &lt; 2e-16
+x1            0.8668     0.1049    8.27  7.3e-13
+x2           -0.4762     0.0990   -4.81  5.5e-06
+
+Residual standard error: 0.951 on 97 degrees of freedom
+Multiple R-squared:  0.496, Adjusted R-squared:  0.486 
+F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
+</div>
+<div class="cell-output-display column-page">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Res.Df</th>
+<th style="text-align: right;">RSS</th>
+<th style="text-align: right;">Df</th>
+<th style="text-align: right;">Sum of Sq</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">Pr(&gt;F)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">174.33</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">87.78</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">86.55</td>
+<td style="text-align: right;">47.82</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Subspace</th>
+<th style="text-align: right;">Dimension</th>
+<th>Sum of squares</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean</td>
+<td style="text-align: right;">1</td>
+<td><img src="https://latex.codecogs.com/png.latex?n%5Cbar%20y%5E2"></td>
+</tr>
+<tr class="even">
+<td>Regression beyond mean</td>
+<td style="text-align: right;">2</td>
+<td>SSR</td>
+</tr>
+<tr class="odd">
+<td>Residual</td>
+<td style="text-align: right;">97</td>
+<td>RSS</td>
+</tr>
+<tr class="even">
+<td>Total centered</td>
+<td style="text-align: right;">99</td>
+<td>TSS</td>
+</tr>
+<tr class="odd">
+<td>Total uncentered</td>
+<td style="text-align: right;">100</td>
+<td><img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y%5E%5Ctop%5Cboldsymbol%20y"></td>
+</tr>
+</tbody>
+</table>
+<div class="cell column-page">
+<div class="cell-output cell-output-stdout">
+<pre><code>      mean regression   residual 
+    512.86      86.55      87.78 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         total sum_components 
+         687.2          687.2 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>t_squared partial_F 
+    68.32     68.32 </code></pre>
+</div>
+</div>
+<p>The residual statistic has 97 degrees of freedom; individual coefficient tests use <img src="https://latex.codecogs.com/png.latex?t_%7B97%7D"> and the overall test uses <img src="https://latex.codecogs.com/png.latex?F_%7B2,97%7D"> under their respective null hypotheses.</p>
+</section>
+<section id="extension-to-linear-mixed-models" class="level2">
+<h2 class="anchored" data-anchor-id="extension-to-linear-mixed-models">Extension to linear mixed models</h2>
+<p>Consider</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20Y=X%5Cboldsymbol%5Cbeta+Z%5Cboldsymbol%20b+%5Cboldsymbol%5Cvarepsilon,%5Cqquad%20V=ZGZ%5E%5Ctop+R."></p>
+<p>If <img src="https://latex.codecogs.com/png.latex?V"> is known and positive definite, whitening with <img src="https://latex.codecogs.com/png.latex?V%5E%7B-1/2%7D"> produces spherical Gaussian errors. The transformed fitted space is <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20C(V%5E%7B-1/2%7DX)">. If the full covariance is known, fixed-effect Wald statistics are normal; if only a common scale is unknown, an exact t result can be recovered under the usual Gaussian assumptions.</p>
+<p>In practice, multiple covariance parameters <img src="https://latex.codecogs.com/png.latex?%5Ctheta"> are estimated. For a fixed-effect contrast <img src="https://latex.codecogs.com/png.latex?c%5E%5Ctop%5Cbeta">, write</p>
+<p><img src="https://latex.codecogs.com/png.latex?v(%5Ctheta)=c%5E%5Ctop(X%5E%5Ctop%20V(%5Ctheta)%5E%7B-1%7DX)%5E%7B-1%7Dc."></p>
+<p>The estimated variance <img src="https://latex.codecogs.com/png.latex?%5Chat%20v=v(%5Chat%5Ctheta)"> generally does not have an exact scaled chi-squared distribution. Satterthwaite approximates it by <img src="https://latex.codecogs.com/png.latex?a%5Cchi%5E2_%5Cnu">. Matching mean <img src="https://latex.codecogs.com/png.latex?%5Cmu"> and variance <img src="https://latex.codecogs.com/png.latex?%5Ctau%5E2"> gives</p>
+<p><img src="https://latex.codecogs.com/png.latex?a%5Cnu=%5Cmu,%5Cqquad%202a%5E2%5Cnu=%5Ctau%5E2,"> <img src="https://latex.codecogs.com/png.latex?%5Cnu=%5Cfrac%7B2%5Cmu%5E2%7D%7B%5Ctau%5E2%7D."></p>
+<p>The delta method approximates the sampling variance of <img src="https://latex.codecogs.com/png.latex?%5Chat%20v">:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cwidehat%7B%5Coperatorname%7BVar%7D%7D(%5Chat%20v)%5Capprox%20%5Cnabla%20v(%5Chat%5Ctheta)%5E%5Ctop%5Cwidehat%7B%5Coperatorname%7BCov%7D%7D(%5Chat%5Ctheta)%5Cnabla%20v(%5Chat%5Ctheta)."></p>
+<p>Using <img src="https://latex.codecogs.com/png.latex?%5Chat%20v"> for <img src="https://latex.codecogs.com/png.latex?%5Cmu"> yields</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboxed%7B%5Chat%5Cnu%5Capprox%5Cfrac%7B2%5Chat%20v%5E2%7D%7B%5Cwidehat%7B%5Coperatorname%7BVar%7D%7D(%5Chat%20v)%7D%7D."></p>
+<p>These effective degrees of freedom can be non-integer and contrast-specific. The approximation does not establish exact independence of numerator and denominator. Kenward–Roger additionally adjusts the fixed-effect covariance estimate and approximates the reference distribution.</p>
+<section id="recovering-the-classical-result" class="level3">
+<h3 class="anchored" data-anchor-id="recovering-the-classical-result">Recovering the classical result</h3>
+<p>For ordinary regression, <img src="https://latex.codecogs.com/png.latex?%5Chat%20v=ks%5E2">, with <img src="https://latex.codecogs.com/png.latex?k=%5B(X%5E%5Ctop%20X)%5E%7B-1%7D%5D_%7Bjj%7D">, so</p>
+<p><img src="https://latex.codecogs.com/png.latex?E(%5Chat%20v)=k%5Csigma%5E2,%5Cqquad%20%5Coperatorname%7BVar%7D(%5Chat%20v)=%5Cfrac%7B2k%5E2%5Csigma%5E4%7D%7Bn-p%7D."></p>
+<p>Moment matching recovers <img src="https://latex.codecogs.com/png.latex?%5Cnu=n-p"> exactly. This illustrates how Satterthwaite generalizes the classical degrees of freedom.</p>
+</section>
+</section>
+<section id="effective-degrees-of-freedom-in-penalized-regression" class="level2">
+<h2 class="anchored" data-anchor-id="effective-degrees-of-freedom-in-penalized-regression">Effective degrees of freedom in penalized regression</h2>
+<p>For ridge regression the smoother matrix is <img src="https://latex.codecogs.com/png.latex?S_%5Clambda=X(X%5E%5Ctop%20X+%5Clambda%20I)%5E%7B-1%7DX%5E%5Ctop"> (here all coefficients are penalized). Unlike a projector, it is not generally idempotent. Its eigenvalues can lie between zero and one. The effective model degrees of freedom are commonly defined as <img src="https://latex.codecogs.com/png.latex?%5Coperatorname%7Btr%7D(S_%5Clambda)">, a measure of model complexity rather than an integer subspace dimension. This is not generally the degrees of freedom of an exact chi-squared distribution. For example, the noise contribution to expected residual squared length is <img src="https://latex.codecogs.com/png.latex?%5Csigma%5E2%5Coperatorname%7Btr%7D%5B(I-S_%5Clambda)%5E%5Ctop(I-S_%5Clambda)%5D">, with an additional squared bias term when the mean is not preserved.</p>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Perspective</th>
+<th>Degrees of freedom</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Algebra</td>
+<td>Independent coordinates</td>
+</tr>
+<tr class="even">
+<td>Geometry</td>
+<td>Dimension of a subspace</td>
+</tr>
+<tr class="odd">
+<td>Projection matrix</td>
+<td>Rank and trace</td>
+</tr>
+<tr class="even">
+<td>Chi-squared</td>
+<td>Number of independent squared standard normals</td>
+</tr>
+<tr class="odd">
+<td>Student t</td>
+<td>Degrees of freedom of the denominator variance estimate</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Dimensions of two independent projected components</td>
+</tr>
+<tr class="odd">
+<td>Mixed models</td>
+<td>Approximate effective degrees of freedom</td>
+</tr>
+<tr class="even">
+<td>Penalized regression</td>
+<td>Effective model complexity</td>
+</tr>
+</tbody>
+</table>
+<p>For a spherical Gaussian vector and an orthogonal projector,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cboxed%7B%5Cdim%5Cmathcal%20C(P)=%5Coperatorname%7Brank%7D(P)=%5Coperatorname%7Btr%7D(P)=%5Cnu,%5Cqquad%20%5Cboldsymbol%20Z%5E%5Ctop%20P%5Cboldsymbol%20Z%5Csim%5Cchi%5E2_%5Cnu.%7D"></p>
+<p>Geometry itself does not require Gaussian assumptions. The exact distributional conclusions do. This distinction is the central message of the document.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Linear Algebra</category>
+  <category>Linear Regression</category>
+  <category>Statistical Inference</category>
+  <category>Probability Distributions</category>
+  <guid>https://github.com/mcdr65/posts/DegreesOfFreedom/</guid>
+  <pubDate>Mon, 07 Dec 2026 23:00:00 GMT</pubDate>
+</item>
 <item>
   <title>The Delta Method: Linearization and the Propagation of Uncertainty</title>
   <dc:creator>André Meichtry</dc:creator>
