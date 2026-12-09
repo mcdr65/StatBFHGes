@@ -295,6 +295,7 @@ Abbildung&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepasst
 </div>
 </div>
 <p>In <a href="#fig-mean" class="quarto-xref">Abbildung&nbsp;1</a> steht der schwarze Pfeil für den Beobachtungsvektor <span class="math inline">\(\boldsymbol y=(2,5,8)^\top\)</span>. Seine orthogonale Projektion auf die vertikale Mittelwertachse ergibt den blauen Pfeil <span class="math inline">\(\bar y\boldsymbol 1=(5,5,5)^\top\)</span>. Der rote Pfeil führt von der Spitze des blauen Pfeils zur Spitze des schwarzen Pfeils. Er zeigt die Abweichungen vom Mittelwert, also <span class="math inline">\(\boldsymbol e=(-3,0,3)^\top\)</span>. Der rechte Winkel markiert die Orthogonalität der beiden Komponenten.</p>
+<p>Die Achsen sind gleich skaliert. Die Spitze des schwarzen Pfeils hat die horizontale Koordinate <span class="math inline">\(\|\boldsymbol e\|=\sqrt{18}\approx 4{,}24\)</span> und die vertikale Koordinate <span class="math inline">\(\|\bar y\boldsymbol 1\|=5\sqrt{3}\approx 8{,}66\)</span>. Der Mittelwert selbst beträgt <span class="math inline">\(5\)</span>. In der normierten Mittelwertrichtung <span class="math inline">\(\boldsymbol 1/\sqrt{3}\)</span> entspricht jeder Einheit auf der Achse eine Änderung von <span class="math inline">\(1/\sqrt{3}\)</span> pro Beobachtung.</p>
 <p>Die horizontale Achse zeigt die Richtung des Residuenvektors in diesem Beispiel. Der gesamte Residuenraum ist bei drei Beobachtungen eine Ebene senkrecht zur Mittelwertachse. Von ihren zwei unabhängigen Richtungen ist im dargestellten Schnitt eine sichtbar. Algebraisch zeigt sich dieselbe Dimension daran, dass <span class="math inline">\(e_1+e_2+e_3=0\)</span> gilt und damit zwei Residuenkoordinaten die dritte bestimmen. Bei <span class="math inline">\(n\)</span> Beobachtungen verbleiben entsprechend <span class="math inline">\(n-1\)</span> Residuenfreiheitsgrade.</p>
 </section>
 <section id="multiple-lineare-regression" class="level2 page-columns page-full">
@@ -310,6 +311,7 @@ Abbildung&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepasst
 <h3 class="anchored" data-anchor-id="eigenwerte-rang-und-spur">Eigenwerte, Rang und Spur</h3>
 <p>Ist <span class="math inline">\(v\)</span> ein Eigenvektor mit <span class="math inline">\(Pv=\lambda v\)</span>, so gilt <span class="math inline">\(P^2v=\lambda^2v=Pv\)</span>. Daraus folgt <span class="math inline">\(\lambda^2=\lambda\)</span> und somit <span class="math inline">\(\lambda\in\{0,1\}\)</span>. Die Eigenvektoren zum Eigenwert eins spannen den Spaltenraum von <span class="math inline">\(P\)</span> auf.</p>
 <p><span class="math display">\[\boxed{\dim\mathcal C(P)=\operatorname{rank}(P)=\operatorname{tr}(P)}\]</span></p>
+<p>Im ersten Regressionsbeispiel umfasst <span class="math inline">\(X\)</span> zehn Zeilen und drei Spalten, eine Konstantenspalte und zwei simulierte Prädiktoren. Die Ausgabe zeigt drei Eigenwerte eins und sieben Eigenwerte null für <span class="math inline">\(P\)</span>. Die Spuren von <span class="math inline">\(P\)</span> und <span class="math inline">\(M\)</span> zählen damit drei Modell- und sieben Residuenfreiheitsgrade. Dieselben Projektoren werden in den folgenden Simulationen verwendet.</p>
 <div class="cell column-page">
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 1 1 1 0 0 0 0 0 0 0</code></pre>
@@ -330,6 +332,7 @@ Abbildung&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepasst
 <p>Aus der Rotationsinvarianz folgt <span class="math inline">\(\boldsymbol Z^*=Q^\top\boldsymbol Z\sim N_n(0,I_n)\)</span> und damit</p>
 <p><span class="math display">\[\|P\boldsymbol Z\|^2=\boldsymbol Z^\top P\boldsymbol Z=\sum_{j=1}^k (Z_j^*)^2\sim\chi_k^2.\]</span></p>
 <p>Die Freiheitsgrade geben an, wie viele unabhängige gausssche Koordinaten die Projektion beibehält. Die orthogonalen Projektionen eines sphärisch gaussverteilten Vektors auf zueinander orthogonale Unterräume sind unabhängig. Ihre Kreuzkovarianz ist null und sie sind gemeinsam normalverteilt.</p>
+<p>Für <a href="#fig-chi" class="quarto-xref">Abbildung&nbsp;2</a> halten wir die Designmatrix fest und simulieren <span class="math inline">\(10\,000\)</span> unabhängige standardnormalverteilte Vektoren in <span class="math inline">\(\mathbb R^{10}\)</span>. Jede Spalte von <code>Z</code> ist ein solcher Vektor. Das Histogramm zeigt die quadrierten Längen nach der Projektion mit <span class="math inline">\(P\)</span> auf den dreidimensionalen Modellraum. Die rote Kurve ist die theoretische <span class="math inline">\(\chi^2_3\)</span>-Dichte.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-chi" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -354,6 +357,7 @@ Abbildung&nbsp;2: Simulierte quadrierte Projektionslängen und Dichte der Chi-Qu
 <p>Wegen <span class="math inline">\(E(\chi^2_\nu)=\nu\)</span> gilt <span class="math inline">\(E(RSS)=(n-p)\sigma^2\)</span>. Ein erwartungstreuer Schätzer für <span class="math inline">\(\sigma^2\)</span> ist somit</p>
 <p><span class="math display">\[s^2=\frac{RSS}{n-p}.\]</span></p>
 <p>Der Maximum-Likelihood-Schätzer im gaussschen Modell lautet <span class="math inline">\(RSS/n\)</span>. Für <span class="math inline">\(p&gt;0\)</span> unterschätzt er <span class="math inline">\(\sigma^2\)</span> im Erwartungswert.</p>
+<p>Für <a href="#fig-rss" class="quarto-xref">Abbildung&nbsp;3</a> projizieren wir dieselben simulierten Vektoren mit <span class="math inline">\(M\)</span> auf den siebendimensionalen Residuenraum. Bei der hier gewählten Einheitsvarianz entspricht jede quadrierte Länge direkt <span class="math inline">\(RSS/\sigma^2\)</span>. Die rote Kurve zeigt die <span class="math inline">\(\chi^2_7\)</span>-Dichte. Die beiden ausgegebenen Werte sind Simulationsmittelwerte für <span class="math inline">\(RSS/7\)</span> und <span class="math inline">\(RSS/10\)</span>. Ihre theoretischen Erwartungswerte sind <span class="math inline">\(1\)</span> beziehungsweise <span class="math inline">\(0{,}7\)</span>.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output cell-output-stdout">
 <pre><code>erwartungstreu             ML 
@@ -380,6 +384,7 @@ Abbildung&nbsp;3: Simulierte quadrierte Längen im siebendimensionalen Residuenr
 <p>Der Koeffizientenschätzer hängt von der Projektion auf den Spaltenraum von <span class="math inline">\(X\)</span> ab, während <span class="math inline">\(s^2\)</span> von der orthogonalen Projektion auf den Residuenraum abhängt. Daher sind <span class="math inline">\(Z_j\)</span> und <span class="math inline">\(U=RSS/\sigma^2\sim\chi^2_{n-p}\)</span> unabhängig. Ersetzen wir <span class="math inline">\(\sigma\)</span> durch <span class="math inline">\(s\)</span>, erhalten wir</p>
 <p><span class="math display">\[\boxed{T_j=\frac{\hat\beta_j-\beta_j}{s\sqrt{[(X^\top X)^{-1}]_{jj}}}=\frac{Z_j}{\sqrt{U/(n-p)}}\sim t_{n-p}}.\]</span></p>
 <p>Die Freiheitsgrade entsprechen der Dimension des Residuenraums, aus dem die Varianz geschätzt wird.</p>
+<p><a href="#fig-t" class="quarto-xref">Abbildung&nbsp;4</a> vergleicht die theoretischen Dichten für drei und zehn Freiheitsgrade mit der Standardnormaldichte. Bei drei Freiheitsgraden schwankt <span class="math inline">\(U/3\)</span> stärker um eins als <span class="math inline">\(U/10\)</span> im Fall mit zehn Freiheitsgraden. Kleine Werte im Nenner vergrössern den Betrag der t-Statistik und tragen dazu bei, dass extreme Werte bei drei Freiheitsgraden häufiger sind.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-t" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -404,6 +409,7 @@ Abbildung&nbsp;4: Bei wenigen Freiheitsgraden hat die t-Verteilung schwerere Ver
 <p>Teilen wir jede der beiden Grössen durch ihre Freiheitsgrade und bilden den Quotienten, erhalten wir</p>
 <p><span class="math display">\[\boxed{F=\frac{(RSS_0-RSS_1)/(p_1-p_0)}{RSS_1/(n-p_1)}\sim F_{p_1-p_0,n-p_1}}.\]</span></p>
 <p>Die Freiheitsgrade im Zähler und im Nenner entsprechen den Dimensionen zweier zueinander orthogonaler Unterräume. Bei einer einzelnen linearen Restriktion entspricht die F-Statistik dem Quadrat der t-Statistik für dieselbe Nullhypothese.</p>
+<p>In <a href="#fig-f" class="quarto-xref">Abbildung&nbsp;5</a> enthält das reduzierte Modell nur den Achsenabschnitt. Das volle Modell ergänzt die beiden Prädiktoren aus dem Beispiel mit zehn Beobachtungen. Unter der Nullhypothese sind beide Prädiktorkoeffizienten null. Deshalb genügt es, die simulierten Fehlervektoren mit <span class="math inline">\(P-P_0\)</span> und <span class="math inline">\(M\)</span> zu projizieren. Pro Vektor teilen wir die quadrierten Projektionslängen durch zwei beziehungsweise sieben und bilden daraus den F-Quotienten. Die rote Kurve zeigt die theoretische <span class="math inline">\(F_{2,7}\)</span>-Dichte.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-f" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -421,6 +427,7 @@ Abbildung&nbsp;5: Simulierte F-Statistik unter der Nullhypothese.
 </section>
 <section id="durchgerechnetes-regressionsbeispiel" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="durchgerechnetes-regressionsbeispiel">Durchgerechnetes Regressionsbeispiel</h2>
+<p>Für dieses Beispiel simulieren wir einen neuen Datensatz mit 100 Beobachtungen. Die Datenerzeugung verwendet den Achsenabschnitt <span class="math inline">\(2\)</span>, die Koeffizienten <span class="math inline">\(1\)</span> für <span class="math inline">\(x_1\)</span> und <span class="math inline">\(-0{,}5\)</span> für <span class="math inline">\(x_2\)</span> sowie unabhängige standardnormalverteilte Fehler. <code>summary(m1)</code> zeigt die geschätzten Koeffizienten mit ihren Standardfehlern und t-Tests. <code>anova(m0,m1)</code> prüft gemeinsam, ob die beiden Prädiktorkoeffizienten null sind.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -476,6 +483,7 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 </div>
 </div>
 </div>
+<p>Die Tabelle zerlegt die unzentrierte Gesamtquadratsumme in den Mittelwertanteil, die durch die Prädiktoren erklärte zentrierte Quadratsumme <span class="math inline">\(SSR\)</span> und die Residuenquadratsumme <span class="math inline">\(RSS\)</span>. Die zentrierte Gesamtquadratsumme ist <span class="math inline">\(TSS=SSR+RSS\)</span>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -526,6 +534,7 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
        68.32        68.32 </code></pre>
 </div>
 </div>
+<p>Die ersten beiden Ausgaben berechnen die drei Komponenten und prüfen, ob ihre Summe die unzentrierte Gesamtquadratsumme ergibt. Die letzte Ausgabe vergleicht das Quadrat der t-Statistik für <span class="math inline">\(x_1\)</span> mit dem partiellen F-Test. In beiden Modellen dieses Vergleichs ist <span class="math inline">\(x_2\)</span> enthalten. Der Vergleich prüft damit dieselbe einzelne Restriktion wie der t-Test für <span class="math inline">\(x_1\)</span>.</p>
 <p>Der Residuenraum hat 97 Freiheitsgrade. Unter der jeweiligen Nullhypothese folgen die Teststatistiken für einzelne Koeffizienten einer <span class="math inline">\(t_{97}\)</span>-Verteilung und die Teststatistik für den Gesamtmodelltest einer <span class="math inline">\(F_{2,97}\)</span>-Verteilung.</p>
 </section>
 <section id="erweiterung-auf-lineare-gemischte-modelle" class="level2">

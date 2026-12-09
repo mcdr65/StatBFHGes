@@ -57,6 +57,8 @@ text(a/2,b,'Residuenvektor',pos=3)
 
 In @fig-mean steht der schwarze Pfeil für den Beobachtungsvektor $\boldsymbol y=(2,5,8)^\top$. Seine orthogonale Projektion auf die vertikale Mittelwertachse ergibt den blauen Pfeil $\bar y\boldsymbol 1=(5,5,5)^\top$. Der rote Pfeil führt von der Spitze des blauen Pfeils zur Spitze des schwarzen Pfeils. Er zeigt die Abweichungen vom Mittelwert, also $\boldsymbol e=(-3,0,3)^\top$. Der rechte Winkel markiert die Orthogonalität der beiden Komponenten.
 
+Die Achsen sind gleich skaliert. Die Spitze des schwarzen Pfeils hat die horizontale Koordinate $\|\boldsymbol e\|=\sqrt{18}\approx 4{,}24$ und die vertikale Koordinate $\|\bar y\boldsymbol 1\|=5\sqrt{3}\approx 8{,}66$. Der Mittelwert selbst beträgt $5$. In der normierten Mittelwertrichtung $\boldsymbol 1/\sqrt{3}$ entspricht jeder Einheit auf der Achse eine Änderung von $1/\sqrt{3}$ pro Beobachtung.
+
 Die horizontale Achse zeigt die Richtung des Residuenvektors in diesem Beispiel. Der gesamte Residuenraum ist bei drei Beobachtungen eine Ebene senkrecht zur Mittelwertachse. Von ihren zwei unabhängigen Richtungen ist im dargestellten Schnitt eine sichtbar. Algebraisch zeigt sich dieselbe Dimension daran, dass $e_1+e_2+e_3=0$ gilt und damit zwei Residuenkoordinaten die dritte bestimmen. Bei $n$ Beobachtungen verbleiben entsprechend $n-1$ Residuenfreiheitsgrade.
 
 ## Multiple lineare Regression
@@ -81,6 +83,8 @@ Der Residuenraum hat damit $n-p$ Freiheitsgrade. Allgemein gilt auch bei rangdef
 Ist $v$ ein Eigenvektor mit $Pv=\lambda v$, so gilt $P^2v=\lambda^2v=Pv$. Daraus folgt $\lambda^2=\lambda$ und somit $\lambda\in\{0,1\}$. Die Eigenvektoren zum Eigenwert eins spannen den Spaltenraum von $P$ auf.
 
 $$\boxed{\dim\mathcal C(P)=\operatorname{rank}(P)=\operatorname{tr}(P)}$$
+
+Im ersten Regressionsbeispiel umfasst $X$ zehn Zeilen und drei Spalten, eine Konstantenspalte und zwei simulierte Prädiktoren. Die Ausgabe zeigt drei Eigenwerte eins und sieben Eigenwerte null für $P$. Die Spuren von $P$ und $M$ zählen damit drei Modell- und sieben Residuenfreiheitsgrade. Dieselben Projektoren werden in den folgenden Simulationen verwendet.
 
 ```{r}
 set.seed(42)
@@ -108,6 +112,8 @@ $$\|P\boldsymbol Z\|^2=\boldsymbol Z^\top P\boldsymbol Z=\sum_{j=1}^k (Z_j^*)^2\
 
 Die Freiheitsgrade geben an, wie viele unabhängige gausssche Koordinaten die Projektion beibehält. Die orthogonalen Projektionen eines sphärisch gaussverteilten Vektors auf zueinander orthogonale Unterräume sind unabhängig. Ihre Kreuzkovarianz ist null und sie sind gemeinsam normalverteilt.
 
+Für @fig-chi halten wir die Designmatrix fest und simulieren $10\,000$ unabhängige standardnormalverteilte Vektoren in $\mathbb R^{10}$. Jede Spalte von `Z` ist ein solcher Vektor. Das Histogramm zeigt die quadrierten Längen nach der Projektion mit $P$ auf den dreidimensionalen Modellraum. Die rote Kurve ist die theoretische $\chi^2_3$-Dichte.
+
 ```{r}
 #| label: fig-chi
 #| fig-cap: "Simulierte quadrierte Projektionslängen und Dichte der Chi-Quadrat-Verteilung."
@@ -134,6 +140,8 @@ $$s^2=\frac{RSS}{n-p}.$$
 
 Der Maximum-Likelihood-Schätzer im gaussschen Modell lautet $RSS/n$. Für $p>0$ unterschätzt er $\sigma^2$ im Erwartungswert.
 
+Für @fig-rss projizieren wir dieselben simulierten Vektoren mit $M$ auf den siebendimensionalen Residuenraum. Bei der hier gewählten Einheitsvarianz entspricht jede quadrierte Länge direkt $RSS/\sigma^2$. Die rote Kurve zeigt die $\chi^2_7$-Dichte. Die beiden ausgegebenen Werte sind Simulationsmittelwerte für $RSS/7$ und $RSS/10$. Ihre theoretischen Erwartungswerte sind $1$ beziehungsweise $0{,}7$.
+
 ```{r}
 #| label: fig-rss
 #| fig-cap: "Simulierte quadrierte Längen im siebendimensionalen Residuenraum bei Einheitsvarianz."
@@ -154,6 +162,8 @@ Der Koeffizientenschätzer hängt von der Projektion auf den Spaltenraum von $X$
 $$\boxed{T_j=\frac{\hat\beta_j-\beta_j}{s\sqrt{[(X^\top X)^{-1}]_{jj}}}=\frac{Z_j}{\sqrt{U/(n-p)}}\sim t_{n-p}}.$$
 
 Die Freiheitsgrade entsprechen der Dimension des Residuenraums, aus dem die Varianz geschätzt wird.
+
+@fig-t vergleicht die theoretischen Dichten für drei und zehn Freiheitsgrade mit der Standardnormaldichte. Bei drei Freiheitsgraden schwankt $U/3$ stärker um eins als $U/10$ im Fall mit zehn Freiheitsgraden. Kleine Werte im Nenner vergrössern den Betrag der t-Statistik und tragen dazu bei, dass extreme Werte bei drei Freiheitsgraden häufiger sind.
 
 ```{r}
 #| label: fig-t
@@ -180,6 +190,8 @@ $$\boxed{F=\frac{(RSS_0-RSS_1)/(p_1-p_0)}{RSS_1/(n-p_1)}\sim F_{p_1-p_0,n-p_1}}.
 
 Die Freiheitsgrade im Zähler und im Nenner entsprechen den Dimensionen zweier zueinander orthogonaler Unterräume. Bei einer einzelnen linearen Restriktion entspricht die F-Statistik dem Quadrat der t-Statistik für dieselbe Nullhypothese.
 
+In @fig-f enthält das reduzierte Modell nur den Achsenabschnitt. Das volle Modell ergänzt die beiden Prädiktoren aus dem Beispiel mit zehn Beobachtungen. Unter der Nullhypothese sind beide Prädiktorkoeffizienten null. Deshalb genügt es, die simulierten Fehlervektoren mit $P-P_0$ und $M$ zu projizieren. Pro Vektor teilen wir die quadrierten Projektionslängen durch zwei beziehungsweise sieben und bilden daraus den F-Quotienten. Die rote Kurve zeigt die theoretische $F_{2,7}$-Dichte.
+
 ```{r}
 #| label: fig-f
 #| fig-cap: "Simulierte F-Statistik unter der Nullhypothese."
@@ -194,6 +206,8 @@ curve(df(x,2,n-3), add=TRUE, col='red', lwd=2)
 
 ## Durchgerechnetes Regressionsbeispiel
 
+Für dieses Beispiel simulieren wir einen neuen Datensatz mit 100 Beobachtungen. Die Datenerzeugung verwendet den Achsenabschnitt $2$, die Koeffizienten $1$ für $x_1$ und $-0{,}5$ für $x_2$ sowie unabhängige standardnormalverteilte Fehler. `summary(m1)` zeigt die geschätzten Koeffizienten mit ihren Standardfehlern und t-Tests. `anova(m0,m1)` prüft gemeinsam, ob die beiden Prädiktorkoeffizienten null sind.
+
 ```{r}
 set.seed(123)
 n <- 100
@@ -204,6 +218,8 @@ m1 <- lm(y ~ x1 + x2, data=d)
 summary(m1)
 anova(m0,m1)
 ```
+
+Die Tabelle zerlegt die unzentrierte Gesamtquadratsumme in den Mittelwertanteil, die durch die Prädiktoren erklärte zentrierte Quadratsumme $SSR$ und die Residuenquadratsumme $RSS$. Die zentrierte Gesamtquadratsumme ist $TSS=SSR+RSS$.
 
 | Unterraum | Dimension | Quadratsumme |
 |---|---:|---|
@@ -221,6 +237,8 @@ c(Gesamt=sum(y^2), Summe_der_Komponenten=sum(ss))
 c(t_Quadrat=coef(summary(m1))['x1','t value']^2,
   partielles_F=anova(lm(y~x2,data=d),m1)$F[2])
 ```
+
+Die ersten beiden Ausgaben berechnen die drei Komponenten und prüfen, ob ihre Summe die unzentrierte Gesamtquadratsumme ergibt. Die letzte Ausgabe vergleicht das Quadrat der t-Statistik für $x_1$ mit dem partiellen F-Test. In beiden Modellen dieses Vergleichs ist $x_2$ enthalten. Der Vergleich prüft damit dieselbe einzelne Restriktion wie der t-Test für $x_1$.
 
 Der Residuenraum hat 97 Freiheitsgrade. Unter der jeweiligen Nullhypothese folgen die Teststatistiken für einzelne Koeffizienten einer $t_{97}$-Verteilung und die Teststatistik für den Gesamtmodelltest einer $F_{2,97}$-Verteilung.
 
