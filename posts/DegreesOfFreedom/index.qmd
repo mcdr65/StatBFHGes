@@ -37,7 +37,7 @@ Das Symbol $\oplus$ bezeichnet die direkte Summe. Hier sind die beiden Unterräu
 
 ```{r}
 #| label: fig-mean
-#| fig-cap: "Mittelwert- und Residuenkomponente in Orthonormalkoordinaten für drei Beobachtungen. Die Residuenebene steht senkrecht auf der Mittelwertachse."
+#| fig-cap: "Orthogonale Zerlegung des Beobachtungsvektors in die angepassten Werte (blau) und den Residuenvektor (rot). Gezeigt ist ein zweidimensionaler Schnitt durch den Beobachtungsraum."
 y <- c(2, 5, 8)
 Q <- qr.Q(qr(cbind(rep(1, 3), c(-1, 0, 1), c(1, -2, 1))))
 z <- drop(crossprod(Q, y))
@@ -55,7 +55,9 @@ text(a,b,'y',pos=4); text(0,b/2,'Mittelwert',pos=4)
 text(a/2,b,'Residuenvektor',pos=3)
 ```
 
-Die Abbildung zeigt den zweidimensionalen Schnitt, der die Mittelwertachse und den beobachteten Residuenvektor enthält. Der Mittelwert beansprucht eine Dimension. Damit verbleiben $n-1$ Residuenfreiheitsgrade.
+In @fig-mean steht der schwarze Pfeil für den Beobachtungsvektor $\boldsymbol y=(2,5,8)^\top$. Seine orthogonale Projektion auf die vertikale Mittelwertachse ergibt den blauen Pfeil $\bar y\boldsymbol 1=(5,5,5)^\top$. Der rote Pfeil führt von der Spitze des blauen Pfeils zur Spitze des schwarzen Pfeils. Er zeigt die Abweichungen vom Mittelwert, also $\boldsymbol e=(-3,0,3)^\top$. Der rechte Winkel markiert die Orthogonalität der beiden Komponenten.
+
+Die horizontale Achse zeigt die Richtung des Residuenvektors in diesem Beispiel. Der gesamte Residuenraum ist bei drei Beobachtungen eine Ebene senkrecht zur Mittelwertachse. Von ihren zwei unabhängigen Richtungen ist im dargestellten Schnitt eine sichtbar. Algebraisch zeigt sich dieselbe Dimension daran, dass $e_1+e_2+e_3=0$ gilt und damit zwei Residuenkoordinaten die dritte bestimmen. Bei $n$ Beobachtungen verbleiben entsprechend $n-1$ Residuenfreiheitsgrade.
 
 ## Multiple lineare Regression
 

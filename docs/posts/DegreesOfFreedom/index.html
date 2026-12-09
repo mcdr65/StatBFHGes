@@ -285,7 +285,7 @@ window.Quarto = {
 <div id="fig-mean" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;1: Mittelwert- und Residuenkomponente in Orthonormalkoordinaten für drei Beobachtungen. Die Residuenebene steht senkrecht auf der Mittelwertachse.
+Abbildung&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepassten Werte (blau) und den Residuenvektor (rot). Gezeigt ist ein zweidimensionaler Schnitt durch den Beobachtungsraum.
 </figcaption>
 <div aria-describedby="fig-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="index_files/figure-html/fig-mean-1.png" class="img-fluid figure-img column-page" width="672">
@@ -294,7 +294,8 @@ Abbildung&nbsp;1: Mittelwert- und Residuenkomponente in Orthonormalkoordinaten f
 </div>
 </div>
 </div>
-<p>Die Abbildung zeigt den zweidimensionalen Schnitt, der die Mittelwertachse und den beobachteten Residuenvektor enthält. Der Mittelwert beansprucht eine Dimension. Damit verbleiben <span class="math inline">\(n-1\)</span> Residuenfreiheitsgrade.</p>
+<p>In <a href="#fig-mean" class="quarto-xref">Abbildung&nbsp;1</a> steht der schwarze Pfeil für den Beobachtungsvektor <span class="math inline">\(\boldsymbol y=(2,5,8)^\top\)</span>. Seine orthogonale Projektion auf die vertikale Mittelwertachse ergibt den blauen Pfeil <span class="math inline">\(\bar y\boldsymbol 1=(5,5,5)^\top\)</span>. Der rote Pfeil führt von der Spitze des blauen Pfeils zur Spitze des schwarzen Pfeils. Er zeigt die Abweichungen vom Mittelwert, also <span class="math inline">\(\boldsymbol e=(-3,0,3)^\top\)</span>. Der rechte Winkel markiert die Orthogonalität der beiden Komponenten.</p>
+<p>Die horizontale Achse zeigt die Richtung des Residuenvektors in diesem Beispiel. Der gesamte Residuenraum ist bei drei Beobachtungen eine Ebene senkrecht zur Mittelwertachse. Von ihren zwei unabhängigen Richtungen ist im dargestellten Schnitt eine sichtbar. Algebraisch zeigt sich dieselbe Dimension daran, dass <span class="math inline">\(e_1+e_2+e_3=0\)</span> gilt und damit zwei Residuenkoordinaten die dritte bestimmen. Bei <span class="math inline">\(n\)</span> Beobachtungen verbleiben entsprechend <span class="math inline">\(n-1\)</span> Residuenfreiheitsgrade.</p>
 </section>
 <section id="multiple-lineare-regression" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="multiple-lineare-regression">Multiple lineare Regression</h2>
