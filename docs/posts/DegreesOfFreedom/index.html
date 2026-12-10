@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="de-CH" xml:lang="de-CH"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.36">
@@ -405,7 +405,18 @@ Figure&nbsp;4: Bei wenigen Freiheitsgraden hat die t-Verteilung schwerere Vertei
 <h2 class="anchored" data-anchor-id="f-verteilung-und-geschachtelte-modelle">F-Verteilung und geschachtelte Modelle</h2>
 <p>Seien <span class="math inline">\(\mathcal C(X_0)\subsetneq\mathcal C(X_1)\)</span> die Spaltenräume zweier geschachtelter Modelle mit Dimensionen <span class="math inline">\(p_0&lt;p_1&lt;n\)</span>. Die Differenz ihrer orthogonalen Projektoren <span class="math inline">\(P_1-P_0\)</span> projiziert orthogonal auf die zusätzlichen Modellrichtungen. Damit ergibt sich die Zerlegung</p>
 <p><span class="math display">\[\mathbb R^n=\underbrace{\mathcal C(X_0)}_{p_0}\oplus\underbrace{[\mathcal C(X_1)\cap\mathcal C(X_0)^\perp]}_{p_1-p_0}\oplus\underbrace{\mathcal C(X_1)^\perp}_{n-p_1}.\]</span></p>
-<p>Unter der Nullhypothese <span class="math inline">\(E(\boldsymbol Y)\in\mathcal C(X_0)\)</span> sind die beiden skalierten quadrierten Projektionslängen unabhängig und es gilt</p>
+<p>Die Zahlen unter den Unterräumen geben ihre Dimensionen an, wobei <span class="math inline">\(p_j=\operatorname{rang}(X_j)\)</span>. Jeder Beobachtungsvektor <span class="math inline">\(\boldsymbol y\)</span> zerfällt eindeutig in drei paarweise orthogonale Komponenten. Wir schreiben <span class="math inline">\(\hat{\boldsymbol y}_j=P_j\boldsymbol y\)</span> für die angepassten Werte des Modells <span class="math inline">\(j\)</span>.</p>
+<ul>
+<li>Die Projektion auf <span class="math inline">\(\mathcal C(X_0)\)</span> ergibt die angepassten Werte <span class="math inline">\(\hat{\boldsymbol y}_0\)</span> des reduzierten Modells.</li>
+<li>Die Projektion auf <span class="math inline">\(\mathcal C(X_1)\cap\mathcal C(X_0)^\perp\)</span> ergibt die Änderung <span class="math inline">\(\hat{\boldsymbol y}_1-\hat{\boldsymbol y}_0\)</span> der angepassten Werte. Dieser Teilraum enthält genau die Richtungen des vollen Modellraums, die senkrecht zum reduzierten Modellraum stehen.</li>
+<li>Die Projektion auf <span class="math inline">\(\mathcal C(X_1)^\perp\)</span> ergibt den Residuenvektor <span class="math inline">\(\boldsymbol y-\hat{\boldsymbol y}_1\)</span> des vollen Modells.</li>
+</ul>
+<p>Der Residuenvektor des reduzierten Modells ist die Summe der letzten beiden Komponenten. Da diese orthogonal sind, folgt nach dem Satz des Pythagoras</p>
+<p><span class="math display">\[\underbrace{\|\boldsymbol y-\hat{\boldsymbol y}_0\|^2}_{RSS_0}
+=\underbrace{\|\hat{\boldsymbol y}_1-\hat{\boldsymbol y}_0\|^2}_{RSS_0-RSS_1}
++\underbrace{\|\boldsymbol y-\hat{\boldsymbol y}_1\|^2}_{RSS_1}.\]</span></p>
+<p>Damit gehören <span class="math inline">\(p_1-p_0\)</span> Freiheitsgrade zur Reduktion der Residuenquadratsumme beim Übergang zum vollen Modell und <span class="math inline">\(n-p_1\)</span> zur verbleibenden Residuenquadratsumme.</p>
+<p>Unter der Nullhypothese <span class="math inline">\(E(\boldsymbol Y)\in\mathcal C(X_0)\)</span> sind die skalierten Quadratsummen <span class="math inline">\((RSS_0-RSS_1)/\sigma^2\)</span> und <span class="math inline">\(RSS_1/\sigma^2\)</span> unabhängig und es gilt</p>
 <p><span class="math display">\[\frac{RSS_0-RSS_1}{\sigma^2}\sim\chi^2_{p_1-p_0},\qquad \frac{RSS_1}{\sigma^2}\sim\chi^2_{n-p_1}.\]</span></p>
 <p>Teilen wir jede der beiden Grössen durch ihre Freiheitsgrade und bilden den Quotienten, erhalten wir</p>
 <p><span class="math display">\[\boxed{F=\frac{(RSS_0-RSS_1)/(p_1-p_0)}{RSS_1/(n-p_1)}\sim F_{p_1-p_0,n-p_1}}.\]</span></p>
