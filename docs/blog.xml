@@ -44,7 +44,7 @@
 <div id="fig-mean" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepassten Werte (blau) und den Residuenvektor (rot). Gezeigt ist ein zweidimensionaler Schnitt durch den Beobachtungsraum.
+Figure&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepassten Werte (blau) und den Residuenvektor (rot). Gezeigt ist ein zweidimensionaler Schnitt durch den Beobachtungsraum.
 </figcaption>
 <div aria-describedby="fig-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-mean-1.png" class="img-fluid figure-img column-page" width="672">
@@ -53,7 +53,7 @@ Abbildung&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepasst
 </div>
 </div>
 </div>
-<p>In Abbildung&nbsp;1 steht der schwarze Pfeil für den Beobachtungsvektor <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y=(2,5,8)%5E%5Ctop">. Seine orthogonale Projektion auf die vertikale Mittelwertachse ergibt den blauen Pfeil <img src="https://latex.codecogs.com/png.latex?%5Cbar%20y%5Cboldsymbol%201=(5,5,5)%5E%5Ctop">. Der rote Pfeil führt von der Spitze des blauen Pfeils zur Spitze des schwarzen Pfeils. Er zeigt die Abweichungen vom Mittelwert, also <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20e=(-3,0,3)%5E%5Ctop">. Der rechte Winkel markiert die Orthogonalität der beiden Komponenten.</p>
+<p>In Figure&nbsp;1 steht der schwarze Pfeil für den Beobachtungsvektor <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y=(2,5,8)%5E%5Ctop">. Seine orthogonale Projektion auf die vertikale Mittelwertachse ergibt den blauen Pfeil <img src="https://latex.codecogs.com/png.latex?%5Cbar%20y%5Cboldsymbol%201=(5,5,5)%5E%5Ctop">. Der rote Pfeil führt von der Spitze des blauen Pfeils zur Spitze des schwarzen Pfeils. Er zeigt die Abweichungen vom Mittelwert, also <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20e=(-3,0,3)%5E%5Ctop">. Der rechte Winkel markiert die Orthogonalität der beiden Komponenten.</p>
 <p>Die Achsen sind gleich skaliert. Die Spitze des schwarzen Pfeils hat die horizontale Koordinate <img src="https://latex.codecogs.com/png.latex?%5C%7C%5Cboldsymbol%20e%5C%7C=%5Csqrt%7B18%7D%5Capprox%204%7B,%7D24"> und die vertikale Koordinate <img src="https://latex.codecogs.com/png.latex?%5C%7C%5Cbar%20y%5Cboldsymbol%201%5C%7C=5%5Csqrt%7B3%7D%5Capprox%208%7B,%7D66">. Der Mittelwert selbst beträgt <img src="https://latex.codecogs.com/png.latex?5">. In der normierten Mittelwertrichtung <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201/%5Csqrt%7B3%7D"> entspricht jeder Einheit auf der Achse eine Änderung von <img src="https://latex.codecogs.com/png.latex?1/%5Csqrt%7B3%7D"> pro Beobachtung.</p>
 <p>Die horizontale Achse zeigt die Richtung des Residuenvektors in diesem Beispiel. Der gesamte Residuenraum ist bei drei Beobachtungen eine Ebene senkrecht zur Mittelwertachse. Von ihren zwei unabhängigen Richtungen ist im dargestellten Schnitt eine sichtbar. Algebraisch zeigt sich dieselbe Dimension daran, dass <img src="https://latex.codecogs.com/png.latex?e_1+e_2+e_3=0"> gilt und damit zwei Residuenkoordinaten die dritte bestimmen. Bei <img src="https://latex.codecogs.com/png.latex?n"> Beobachtungen verbleiben entsprechend <img src="https://latex.codecogs.com/png.latex?n-1"> Residuenfreiheitsgrade.</p>
 </section>
@@ -91,13 +91,13 @@ Abbildung&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepasst
 <p>Aus der Rotationsinvarianz folgt <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20Z%5E*=Q%5E%5Ctop%5Cboldsymbol%20Z%5Csim%20N_n(0,I_n)"> und damit</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5C%7CP%5Cboldsymbol%20Z%5C%7C%5E2=%5Cboldsymbol%20Z%5E%5Ctop%20P%5Cboldsymbol%20Z=%5Csum_%7Bj=1%7D%5Ek%20(Z_j%5E*)%5E2%5Csim%5Cchi_k%5E2."></p>
 <p>Die Freiheitsgrade geben an, wie viele unabhängige gausssche Koordinaten die Projektion beibehält. Die orthogonalen Projektionen eines sphärisch gaussverteilten Vektors auf zueinander orthogonale Unterräume sind unabhängig. Ihre Kreuzkovarianz ist null und sie sind gemeinsam normalverteilt.</p>
-<p>Für Abbildung&nbsp;2 halten wir die Designmatrix fest und simulieren <img src="https://latex.codecogs.com/png.latex?10%5C,000"> unabhängige standardnormalverteilte Vektoren in <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R%5E%7B10%7D">. Jede Spalte von <code>Z</code> ist ein solcher Vektor. Das Histogramm zeigt die quadrierten Längen nach der Projektion mit <img src="https://latex.codecogs.com/png.latex?P"> auf den dreidimensionalen Modellraum. Die rote Kurve ist die theoretische <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2_3">-Dichte.</p>
+<p>Für Figure&nbsp;2 halten wir die Designmatrix fest und simulieren <img src="https://latex.codecogs.com/png.latex?10%5C,000"> unabhängige standardnormalverteilte Vektoren in <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R%5E%7B10%7D">. Jede Spalte von <code>Z</code> ist ein solcher Vektor. Das Histogramm zeigt die quadrierten Längen nach der Projektion mit <img src="https://latex.codecogs.com/png.latex?P"> auf den dreidimensionalen Modellraum. Die rote Kurve ist die theoretische <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2_3">-Dichte.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-chi" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;2: Simulierte quadrierte Projektionslängen und Dichte der Chi-Quadrat-Verteilung.
+Figure&nbsp;2: Simulierte quadrierte Projektionslängen und Dichte der Chi-Quadrat-Verteilung.
 </figcaption>
 <div aria-describedby="fig-chi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-chi-1.png" class="img-fluid figure-img column-page" width="672">
@@ -116,7 +116,7 @@ Abbildung&nbsp;2: Simulierte quadrierte Projektionslängen und Dichte der Chi-Qu
 <p>Wegen <img src="https://latex.codecogs.com/png.latex?E(%5Cchi%5E2_%5Cnu)=%5Cnu"> gilt <img src="https://latex.codecogs.com/png.latex?E(RSS)=(n-p)%5Csigma%5E2">. Ein erwartungstreuer Schätzer für <img src="https://latex.codecogs.com/png.latex?%5Csigma%5E2"> ist somit</p>
 <p><img src="https://latex.codecogs.com/png.latex?s%5E2=%5Cfrac%7BRSS%7D%7Bn-p%7D."></p>
 <p>Der Maximum-Likelihood-Schätzer im gaussschen Modell lautet <img src="https://latex.codecogs.com/png.latex?RSS/n">. Für <img src="https://latex.codecogs.com/png.latex?p%3E0"> unterschätzt er <img src="https://latex.codecogs.com/png.latex?%5Csigma%5E2"> im Erwartungswert.</p>
-<p>Für Abbildung&nbsp;3 projizieren wir dieselben simulierten Vektoren mit <img src="https://latex.codecogs.com/png.latex?M"> auf den siebendimensionalen Residuenraum. Bei der hier gewählten Einheitsvarianz entspricht jede quadrierte Länge direkt <img src="https://latex.codecogs.com/png.latex?RSS/%5Csigma%5E2">. Die rote Kurve zeigt die <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2_7">-Dichte. Die beiden ausgegebenen Werte sind Simulationsmittelwerte für <img src="https://latex.codecogs.com/png.latex?RSS/7"> und <img src="https://latex.codecogs.com/png.latex?RSS/10">. Ihre theoretischen Erwartungswerte sind <img src="https://latex.codecogs.com/png.latex?1"> beziehungsweise <img src="https://latex.codecogs.com/png.latex?0%7B,%7D7">.</p>
+<p>Für Figure&nbsp;3 projizieren wir dieselben simulierten Vektoren mit <img src="https://latex.codecogs.com/png.latex?M"> auf den siebendimensionalen Residuenraum. Bei der hier gewählten Einheitsvarianz entspricht jede quadrierte Länge direkt <img src="https://latex.codecogs.com/png.latex?RSS/%5Csigma%5E2">. Die rote Kurve zeigt die <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2_7">-Dichte. Die beiden ausgegebenen Werte sind Simulationsmittelwerte für <img src="https://latex.codecogs.com/png.latex?RSS/7"> und <img src="https://latex.codecogs.com/png.latex?RSS/10">. Ihre theoretischen Erwartungswerte sind <img src="https://latex.codecogs.com/png.latex?1"> beziehungsweise <img src="https://latex.codecogs.com/png.latex?0%7B,%7D7">.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output cell-output-stdout">
 <pre><code>erwartungstreu             ML 
@@ -126,7 +126,7 @@ Abbildung&nbsp;2: Simulierte quadrierte Projektionslängen und Dichte der Chi-Qu
 <div id="fig-rss" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;3: Simulierte quadrierte Längen im siebendimensionalen Residuenraum bei Einheitsvarianz.
+Figure&nbsp;3: Simulierte quadrierte Längen im siebendimensionalen Residuenraum bei Einheitsvarianz.
 </figcaption>
 <div aria-describedby="fig-rss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-rss-1.png" class="img-fluid figure-img column-page" width="672">
@@ -143,13 +143,13 @@ Abbildung&nbsp;3: Simulierte quadrierte Längen im siebendimensionalen Residuenr
 <p>Der Koeffizientenschätzer hängt von der Projektion auf den Spaltenraum von <img src="https://latex.codecogs.com/png.latex?X"> ab, während <img src="https://latex.codecogs.com/png.latex?s%5E2"> von der orthogonalen Projektion auf den Residuenraum abhängt. Daher sind <img src="https://latex.codecogs.com/png.latex?Z_j"> und <img src="https://latex.codecogs.com/png.latex?U=RSS/%5Csigma%5E2%5Csim%5Cchi%5E2_%7Bn-p%7D"> unabhängig. Ersetzen wir <img src="https://latex.codecogs.com/png.latex?%5Csigma"> durch <img src="https://latex.codecogs.com/png.latex?s">, erhalten wir</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cboxed%7BT_j=%5Cfrac%7B%5Chat%5Cbeta_j-%5Cbeta_j%7D%7Bs%5Csqrt%7B%5B(X%5E%5Ctop%20X)%5E%7B-1%7D%5D_%7Bjj%7D%7D%7D=%5Cfrac%7BZ_j%7D%7B%5Csqrt%7BU/(n-p)%7D%7D%5Csim%20t_%7Bn-p%7D%7D."></p>
 <p>Die Freiheitsgrade entsprechen der Dimension des Residuenraums, aus dem die Varianz geschätzt wird.</p>
-<p>Abbildung&nbsp;4 vergleicht die theoretischen Dichten für drei und zehn Freiheitsgrade mit der Standardnormaldichte. Bei drei Freiheitsgraden schwankt <img src="https://latex.codecogs.com/png.latex?U/3"> stärker um eins als <img src="https://latex.codecogs.com/png.latex?U/10"> im Fall mit zehn Freiheitsgraden. Kleine Werte im Nenner vergrössern den Betrag der t-Statistik und tragen dazu bei, dass extreme Werte bei drei Freiheitsgraden häufiger sind.</p>
+<p>Figure&nbsp;4 vergleicht die theoretischen Dichten für drei und zehn Freiheitsgrade mit der Standardnormaldichte. Bei drei Freiheitsgraden schwankt <img src="https://latex.codecogs.com/png.latex?U/3"> stärker um eins als <img src="https://latex.codecogs.com/png.latex?U/10"> im Fall mit zehn Freiheitsgraden. Kleine Werte im Nenner vergrössern den Betrag der t-Statistik und tragen dazu bei, dass extreme Werte bei drei Freiheitsgraden häufiger sind.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-t" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;4: Bei wenigen Freiheitsgraden hat die t-Verteilung schwerere Verteilungsränder.
+Figure&nbsp;4: Bei wenigen Freiheitsgraden hat die t-Verteilung schwerere Verteilungsränder.
 </figcaption>
 <div aria-describedby="fig-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-t-1.png" class="img-fluid figure-img column-page" width="672">
@@ -168,13 +168,13 @@ Abbildung&nbsp;4: Bei wenigen Freiheitsgraden hat die t-Verteilung schwerere Ver
 <p>Teilen wir jede der beiden Grössen durch ihre Freiheitsgrade und bilden den Quotienten, erhalten wir</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cboxed%7BF=%5Cfrac%7B(RSS_0-RSS_1)/(p_1-p_0)%7D%7BRSS_1/(n-p_1)%7D%5Csim%20F_%7Bp_1-p_0,n-p_1%7D%7D."></p>
 <p>Die Freiheitsgrade im Zähler und im Nenner entsprechen den Dimensionen zweier zueinander orthogonaler Unterräume. Bei einer einzelnen linearen Restriktion entspricht die F-Statistik dem Quadrat der t-Statistik für dieselbe Nullhypothese.</p>
-<p>In Abbildung&nbsp;5 enthält das reduzierte Modell nur den Achsenabschnitt. Das volle Modell ergänzt die beiden Prädiktoren aus dem Beispiel mit zehn Beobachtungen. Unter der Nullhypothese sind beide Prädiktorkoeffizienten null. Deshalb genügt es, die simulierten Fehlervektoren mit <img src="https://latex.codecogs.com/png.latex?P-P_0"> und <img src="https://latex.codecogs.com/png.latex?M"> zu projizieren. Pro Vektor teilen wir die quadrierten Projektionslängen durch zwei beziehungsweise sieben und bilden daraus den F-Quotienten. Die rote Kurve zeigt die theoretische <img src="https://latex.codecogs.com/png.latex?F_%7B2,7%7D">-Dichte.</p>
+<p>In Figure&nbsp;5 enthält das reduzierte Modell nur den Achsenabschnitt. Das volle Modell ergänzt die beiden Prädiktoren aus dem Beispiel mit zehn Beobachtungen. Unter der Nullhypothese sind beide Prädiktorkoeffizienten null. Deshalb genügt es, die simulierten Fehlervektoren mit <img src="https://latex.codecogs.com/png.latex?P-P_0"> und <img src="https://latex.codecogs.com/png.latex?M"> zu projizieren. Pro Vektor teilen wir die quadrierten Projektionslängen durch zwei beziehungsweise sieben und bilden daraus den F-Quotienten. Die rote Kurve zeigt die theoretische <img src="https://latex.codecogs.com/png.latex?F_%7B2,7%7D">-Dichte.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
 <div id="fig-f" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;5: Simulierte F-Statistik unter der Nullhypothese.
+Figure&nbsp;5: Simulierte F-Statistik unter der Nullhypothese.
 </figcaption>
 <div aria-describedby="fig-f-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
 <img src="https://github.com/mcdr65/posts/DegreesOfFreedom/index_files/figure-html/fig-f-1.png" class="img-fluid figure-img column-page" width="672">

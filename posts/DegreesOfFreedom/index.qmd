@@ -3,7 +3,6 @@ title: "Freiheitsgrade"
 date: "2026-12-08"
 description: "Von der Projektionsgeometrie zu Wahrscheinlichkeitsverteilungen"
 categories: [lineare Algebra, Wahrscheinlichkeitsverteilungen]
-lang: de-CH
 ---
 
 
