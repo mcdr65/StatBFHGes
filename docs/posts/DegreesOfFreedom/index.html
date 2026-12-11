@@ -8,7 +8,7 @@
 
 <meta name="author" content="André Meichtry">
 <meta name="dcterms.date" content="2026-12-08">
-<meta name="description" content="Von der Projektionsgeometrie zu Wahrscheinlichkeitsverteilungen">
+<meta name="description" content="Von linearen Nebenbedingungen über orthogonale Projektionen zu exakten, approximativen und effektiven Freiheitsgraden">
 
 <title>Freiheitsgrade – Statistik-Beratung G</title>
 <style>
@@ -196,7 +196,7 @@ window.Quarto = {
       <h1 class="title">Freiheitsgrade</h1>
                   <div>
         <div class="description">
-          Von der Projektionsgeometrie zu Wahrscheinlichkeitsverteilungen
+          Von linearen Nebenbedingungen über orthogonale Projektionen zu exakten, approximativen und effektiven Freiheitsgraden
         </div>
       </div>
                           <div class="quarto-categories">
@@ -236,20 +236,24 @@ window.Quarto = {
    
   <ul>
   <li><a href="#drei-perspektiven" id="toc-drei-perspektiven" class="nav-link active" data-scroll-target="#drei-perspektiven">Drei Perspektiven</a></li>
-  <li><a href="#nebenbedingungen-und-dimensionen" id="toc-nebenbedingungen-und-dimensionen" class="nav-link" data-scroll-target="#nebenbedingungen-und-dimensionen">Nebenbedingungen und Dimensionen</a></li>
+  <li><a href="#nebenbedingungen-und-dimensionen" id="toc-nebenbedingungen-und-dimensionen" class="nav-link" data-scroll-target="#nebenbedingungen-und-dimensionen">Nebenbedingungen und Dimensionen</a>
+  <ul class="collapse">
+  <li><a href="#beispiel-mit-drei-koordinaten" id="toc-beispiel-mit-drei-koordinaten" class="nav-link" data-scroll-target="#beispiel-mit-drei-koordinaten">Beispiel mit drei Koordinaten</a></li>
+  <li><a href="#lineare-nebenbedingungen-in-matrixform" id="toc-lineare-nebenbedingungen-in-matrixform" class="nav-link" data-scroll-target="#lineare-nebenbedingungen-in-matrixform">Lineare Nebenbedingungen in Matrixform</a></li>
+  </ul></li>
   <li><a href="#orthogonale-projektion-bei-der-schätzung-des-mittelwerts" id="toc-orthogonale-projektion-bei-der-schätzung-des-mittelwerts" class="nav-link" data-scroll-target="#orthogonale-projektion-bei-der-schätzung-des-mittelwerts">Orthogonale Projektion bei der Schätzung des Mittelwerts</a></li>
-  <li><a href="#multiple-lineare-regression" id="toc-multiple-lineare-regression" class="nav-link" data-scroll-target="#multiple-lineare-regression">Multiple lineare Regression</a>
+  <li><a href="#modell--und-residuenfreiheitsgrade-in-der-linearen-regression" id="toc-modell--und-residuenfreiheitsgrade-in-der-linearen-regression" class="nav-link" data-scroll-target="#modell--und-residuenfreiheitsgrade-in-der-linearen-regression">Modell- und Residuenfreiheitsgrade in der linearen Regression</a>
   <ul class="collapse">
   <li><a href="#eigenwerte-rang-und-spur" id="toc-eigenwerte-rang-und-spur" class="nav-link" data-scroll-target="#eigenwerte-rang-und-spur">Eigenwerte, Rang und Spur</a></li>
   </ul></li>
-  <li><a href="#zusammenhang-mit-der-chi-quadrat-verteilung" id="toc-zusammenhang-mit-der-chi-quadrat-verteilung" class="nav-link" data-scroll-target="#zusammenhang-mit-der-chi-quadrat-verteilung">Zusammenhang mit der Chi-Quadrat-Verteilung</a></li>
+  <li><a href="#orthogonale-projektionen-und-die-chi-quadrat-verteilung" id="toc-orthogonale-projektionen-und-die-chi-quadrat-verteilung" class="nav-link" data-scroll-target="#orthogonale-projektionen-und-die-chi-quadrat-verteilung">Orthogonale Projektionen und die Chi-Quadrat-Verteilung</a></li>
   <li><a href="#residuenquadratsumme-und-varianzschätzung" id="toc-residuenquadratsumme-und-varianzschätzung" class="nav-link" data-scroll-target="#residuenquadratsumme-und-varianzschätzung">Residuenquadratsumme und Varianzschätzung</a></li>
-  <li><a href="#studentsche-t-verteilung" id="toc-studentsche-t-verteilung" class="nav-link" data-scroll-target="#studentsche-t-verteilung">Studentsche t-Verteilung</a></li>
-  <li><a href="#f-verteilung-und-geschachtelte-modelle" id="toc-f-verteilung-und-geschachtelte-modelle" class="nav-link" data-scroll-target="#f-verteilung-und-geschachtelte-modelle">F-Verteilung und geschachtelte Modelle</a></li>
+  <li><a href="#t-verteilung-der-koeffizientenstatistik" id="toc-t-verteilung-der-koeffizientenstatistik" class="nav-link" data-scroll-target="#t-verteilung-der-koeffizientenstatistik">t-Verteilung der Koeffizientenstatistik</a></li>
+  <li><a href="#f-test-für-geschachtelte-modelle" id="toc-f-test-für-geschachtelte-modelle" class="nav-link" data-scroll-target="#f-test-für-geschachtelte-modelle">F-Test für geschachtelte Modelle</a></li>
   <li><a href="#durchgerechnetes-regressionsbeispiel" id="toc-durchgerechnetes-regressionsbeispiel" class="nav-link" data-scroll-target="#durchgerechnetes-regressionsbeispiel">Durchgerechnetes Regressionsbeispiel</a></li>
-  <li><a href="#erweiterung-auf-lineare-gemischte-modelle" id="toc-erweiterung-auf-lineare-gemischte-modelle" class="nav-link" data-scroll-target="#erweiterung-auf-lineare-gemischte-modelle">Erweiterung auf lineare gemischte Modelle</a>
+  <li><a href="#freiheitsgrade-in-linearen-gemischten-modellen" id="toc-freiheitsgrade-in-linearen-gemischten-modellen" class="nav-link" data-scroll-target="#freiheitsgrade-in-linearen-gemischten-modellen">Freiheitsgrade in linearen gemischten Modellen*</a>
   <ul class="collapse">
-  <li><a href="#klassische-freiheitsgrade-als-spezialfall" id="toc-klassische-freiheitsgrade-als-spezialfall" class="nav-link" data-scroll-target="#klassische-freiheitsgrade-als-spezialfall">Klassische Freiheitsgrade als Spezialfall</a></li>
+  <li><a href="#satterthwaite-momentenabgleich-in-der-linearen-regression" id="toc-satterthwaite-momentenabgleich-in-der-linearen-regression" class="nav-link" data-scroll-target="#satterthwaite-momentenabgleich-in-der-linearen-regression">Satterthwaite-Momentenabgleich in der linearen Regression*</a></li>
   </ul></li>
   <li><a href="#effektive-freiheitsgrade-in-der-penalisierten-regression" id="toc-effektive-freiheitsgrade-in-der-penalisierten-regression" class="nav-link" data-scroll-target="#effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression</a></li>
   <li><a href="#zusammenfassung" id="toc-zusammenfassung" class="nav-link" data-scroll-target="#zusammenfassung">Zusammenfassung</a></li>
@@ -270,10 +274,21 @@ window.Quarto = {
 </section>
 <section id="nebenbedingungen-und-dimensionen" class="level2">
 <h2 class="anchored" data-anchor-id="nebenbedingungen-und-dimensionen">Nebenbedingungen und Dimensionen</h2>
-<p>Sei <span class="math inline">\(\boldsymbol y=(y_1,y_2,y_3)^\top\in\mathbb R^3\)</span>. Ohne Nebenbedingungen sind alle drei Koordinaten frei wählbar. Mit der Nebenbedingung</p>
-<p><span class="math display">\[y_1+y_2+y_3=0\]</span></p>
-<p>bleiben zwei Koordinaten frei wählbar, denn <span class="math inline">\(y_3=-y_1-y_2\)</span>. Die Gleichung beschreibt eine Ebene durch den Ursprung, die senkrecht auf <span class="math inline">\(\boldsymbol 1=(1,1,1)^\top\)</span> steht. Ihre Dimension ist zwei.</p>
-<p>Allgemein definiert <span class="math inline">\(A\boldsymbol y=0\)</span> für <span class="math inline">\(\boldsymbol y\in\mathbb R^n\)</span> nach dem Rangsatz einen Unterraum der Dimension <span class="math inline">\(n-\operatorname{rank}(A)\)</span>.</p>
+<section id="beispiel-mit-drei-koordinaten" class="level3">
+<h3 class="anchored" data-anchor-id="beispiel-mit-drei-koordinaten">Beispiel mit drei Koordinaten</h3>
+<p>Sei <span class="math inline">\(\boldsymbol y=(y_1,y_2,y_3)^\top\in\mathbb R^3\)</span>. Ohne Nebenbedingungen sind alle drei Koordinaten frei wählbar. Die Bedingung <span class="math inline">\(y_1+y_2+y_3=0\)</span> legt fest, dass <span class="math inline">\(y_3=-y_1-y_2\)</span>. Wir können also <span class="math inline">\(y_1\)</span> und <span class="math inline">\(y_2\)</span> frei wählen. Geometrisch bilden die zulässigen Vektoren eine Ebene durch den Ursprung, senkrecht zu <span class="math inline">\(\boldsymbol 1=(1,1,1)^\top\)</span>.</p>
+<p>Die drei Koeffizienten der Nebenbedingung bilden die Zeilenmatrix <span class="math inline">\(A=\begin{pmatrix}1&amp;1&amp;1\end{pmatrix}\)</span>. Damit lautet dieselbe Bedingung in Matrixform</p>
+<p><span class="math display">\[A\boldsymbol y=\begin{pmatrix}1&amp;1&amp;1\end{pmatrix}
+\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}
+=y_1+y_2+y_3=0.\]</span></p>
+</section>
+<section id="lineare-nebenbedingungen-in-matrixform" class="level3">
+<h3 class="anchored" data-anchor-id="lineare-nebenbedingungen-in-matrixform">Lineare Nebenbedingungen in Matrixform</h3>
+<p>Für <span class="math inline">\(m\)</span> homogene lineare Nebenbedingungen an <span class="math inline">\(n\)</span> Koordinaten fasst man die Koeffizienten in einer Matrix <span class="math inline">\(A\in\mathbb R^{m\times n}\)</span> zusammen. Jede Zeile entspricht einer Gleichung, jede Spalte einer Koordinate von <span class="math inline">\(\boldsymbol y\)</span>. Das Gleichungssystem lautet <span class="math inline">\(A\boldsymbol y=0\)</span>.</p>
+<p>Der Rang von <span class="math inline">\(A\)</span> gibt an, wie viele linear unabhängige Nebenbedingungen vorliegen. Nach dem Rangsatz gilt für den Lösungsraum</p>
+<p><span class="math display">\[\dim(\ker A)=n-\operatorname{rank}(A).\]</span></p>
+<p>Im Beispiel ist <span class="math inline">\(n=3\)</span> und <span class="math inline">\(\operatorname{rank}(A)=1\)</span>, weil die einzige Zeile von null verschieden ist. Die Formel ergibt somit zwei Freiheitsgrade, entsprechend den zwei frei wählbaren Koordinaten der Ebene.</p>
+</section>
 </section>
 <section id="orthogonale-projektion-bei-der-schätzung-des-mittelwerts" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="orthogonale-projektion-bei-der-schätzung-des-mittelwerts">Orthogonale Projektion bei der Schätzung des Mittelwerts</h2>
@@ -300,8 +315,8 @@ Figure&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepassten 
 <p>Die Achsen sind gleich skaliert. Die Spitze des schwarzen Pfeils hat die horizontale Koordinate <span class="math inline">\(\|\boldsymbol e\|=\sqrt{18}\approx 4{,}24\)</span> und die vertikale Koordinate <span class="math inline">\(\|\bar y\boldsymbol 1\|=5\sqrt{3}\approx 8{,}66\)</span>. Der Mittelwert selbst beträgt <span class="math inline">\(5\)</span>. In der normierten Mittelwertrichtung <span class="math inline">\(\boldsymbol 1/\sqrt{3}\)</span> entspricht jeder Einheit auf der Achse eine Änderung von <span class="math inline">\(1/\sqrt{3}\)</span> pro Beobachtung.</p>
 <p>Die horizontale Achse zeigt die Richtung des Residuenvektors in diesem Beispiel. Der gesamte Residuenraum ist bei drei Beobachtungen eine Ebene senkrecht zur Mittelwertachse. Von ihren zwei unabhängigen Richtungen ist im dargestellten Schnitt eine sichtbar. Algebraisch zeigt sich dieselbe Dimension daran, dass <span class="math inline">\(e_1+e_2+e_3=0\)</span> gilt und damit zwei Residuenkoordinaten die dritte bestimmen. Bei <span class="math inline">\(n\)</span> Beobachtungen verbleiben entsprechend <span class="math inline">\(n-1\)</span> Residuenfreiheitsgrade.</p>
 </section>
-<section id="multiple-lineare-regression" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="multiple-lineare-regression">Multiple lineare Regression</h2>
+<section id="modell--und-residuenfreiheitsgrade-in-der-linearen-regression" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="modell--und-residuenfreiheitsgrade-in-der-linearen-regression">Modell- und Residuenfreiheitsgrade in der linearen Regression</h2>
 <p>Wir betrachten das gausssche lineare Modell mit fester Designmatrix</p>
 <p><span class="math display">\[\boldsymbol Y=X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad \boldsymbol\varepsilon\sim N_n(0,\sigma^2 I_n).\]</span></p>
 <p>Die Designmatrix <span class="math inline">\(X\)</span> habe <span class="math inline">\(p\)</span> linear unabhängige Spalten einschliesslich der Konstantenspalte, mit <span class="math inline">\(p&lt;n\)</span> und <span class="math inline">\(\sigma^2&gt;0\)</span>. Für den Kleinste-Quadrate-Schätzer und die Projektionsmatrizen gilt</p>
@@ -325,8 +340,8 @@ Figure&nbsp;1: Orthogonale Zerlegung des Beobachtungsvektors in die angepassten 
 </div>
 </section>
 </section>
-<section id="zusammenhang-mit-der-chi-quadrat-verteilung" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="zusammenhang-mit-der-chi-quadrat-verteilung">Zusammenhang mit der Chi-Quadrat-Verteilung</h2>
+<section id="orthogonale-projektionen-und-die-chi-quadrat-verteilung" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="orthogonale-projektionen-und-die-chi-quadrat-verteilung">Orthogonale Projektionen und die Chi-Quadrat-Verteilung</h2>
 <p>Sei <span class="math inline">\(\boldsymbol Z\sim N_n(0,I_n)\)</span>. Für seine quadrierte Länge gilt</p>
 <p><span class="math display">\[\|\boldsymbol Z\|^2=\sum_{j=1}^n Z_j^2\sim\chi_n^2.\]</span></p>
 <p>Sei <span class="math inline">\(P\)</span> ein orthogonaler Projektor vom Rang <span class="math inline">\(k\)</span>. Wir wählen eine orthogonale Matrix <span class="math inline">\(Q\)</span>, deren Spalten Eigenvektoren von <span class="math inline">\(P\)</span> sind. Die Eigenvektoren zum Eigenwert eins stehen zuerst. Dann gilt</p>
@@ -379,8 +394,8 @@ Figure&nbsp;3: Simulierte quadrierte Längen im siebendimensionalen Residuenraum
 </div>
 </div>
 </section>
-<section id="studentsche-t-verteilung" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="studentsche-t-verteilung">Studentsche t-Verteilung</h2>
+<section id="t-verteilung-der-koeffizientenstatistik" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="t-verteilung-der-koeffizientenstatistik">t-Verteilung der Koeffizientenstatistik</h2>
 <p>Die mit <span class="math inline">\(\sigma\)</span> standardisierte Abweichung des Koeffizientenschätzers ist standardnormalverteilt.</p>
 <p><span class="math display">\[Z_j=\frac{\hat\beta_j-\beta_j}{\sigma\sqrt{[(X^\top X)^{-1}]_{jj}}}\sim N(0,1).\]</span></p>
 <p>Der Koeffizientenschätzer hängt von der Projektion auf den Spaltenraum von <span class="math inline">\(X\)</span> ab, während <span class="math inline">\(s^2\)</span> von der orthogonalen Projektion auf den Residuenraum abhängt. Daher sind <span class="math inline">\(Z_j\)</span> und <span class="math inline">\(U=RSS/\sigma^2\sim\chi^2_{n-p}\)</span> unabhängig. Ersetzen wir <span class="math inline">\(\sigma\)</span> durch <span class="math inline">\(s\)</span>, erhalten wir</p>
@@ -402,8 +417,8 @@ Figure&nbsp;4: Bei wenigen Freiheitsgraden hat die t-Verteilung schwerere Vertei
 </div>
 </div>
 </section>
-<section id="f-verteilung-und-geschachtelte-modelle" class="level2 page-columns page-full">
-<h2 class="anchored" data-anchor-id="f-verteilung-und-geschachtelte-modelle">F-Verteilung und geschachtelte Modelle</h2>
+<section id="f-test-für-geschachtelte-modelle" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="f-test-für-geschachtelte-modelle">F-Test für geschachtelte Modelle</h2>
 <p>Seien <span class="math inline">\(\mathcal C(X_0)\subsetneq\mathcal C(X_1)\)</span> die Spaltenräume zweier geschachtelter Modelle mit Dimensionen <span class="math inline">\(p_0&lt;p_1&lt;n\)</span>. Die Differenz ihrer orthogonalen Projektoren <span class="math inline">\(P_1-P_0\)</span> projiziert orthogonal auf die zusätzlichen Modellrichtungen. Damit ergibt sich die Zerlegung</p>
 <p><span class="math display">\[\mathbb R^n=\underbrace{\mathcal C(X_0)}_{p_0}\oplus\underbrace{[\mathcal C(X_1)\cap\mathcal C(X_0)^\perp]}_{p_1-p_0}\oplus\underbrace{\mathcal C(X_1)^\perp}_{n-p_1}.\]</span></p>
 <p>Die Zahlen unter den Unterräumen geben ihre Dimensionen an, wobei <span class="math inline">\(p_j=\operatorname{rang}(X_j)\)</span>. Jeder Beobachtungsvektor <span class="math inline">\(\boldsymbol y\)</span> zerfällt eindeutig in drei paarweise orthogonale Komponenten. Wir schreiben <span class="math inline">\(\hat{\boldsymbol y}_j=P_j\boldsymbol y\)</span> für die angepassten Werte des Modells <span class="math inline">\(j\)</span>.</p>
@@ -550,22 +565,24 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 <p>Die ersten beiden Ausgaben berechnen die drei Komponenten und prüfen, ob ihre Summe die unzentrierte Gesamtquadratsumme ergibt. Die letzte Ausgabe vergleicht das Quadrat der t-Statistik für <span class="math inline">\(x_1\)</span> mit dem partiellen F-Test. In beiden Modellen dieses Vergleichs ist <span class="math inline">\(x_2\)</span> enthalten. Der Vergleich prüft damit dieselbe einzelne Restriktion wie der t-Test für <span class="math inline">\(x_1\)</span>.</p>
 <p>Der Residuenraum hat 97 Freiheitsgrade. Unter der jeweiligen Nullhypothese folgen die Teststatistiken für einzelne Koeffizienten einer <span class="math inline">\(t_{97}\)</span>-Verteilung und die Teststatistik für den Gesamtmodelltest einer <span class="math inline">\(F_{2,97}\)</span>-Verteilung.</p>
 </section>
-<section id="erweiterung-auf-lineare-gemischte-modelle" class="level2">
-<h2 class="anchored" data-anchor-id="erweiterung-auf-lineare-gemischte-modelle">Erweiterung auf lineare gemischte Modelle</h2>
+<section id="freiheitsgrade-in-linearen-gemischten-modellen" class="level2">
+<h2 class="anchored" data-anchor-id="freiheitsgrade-in-linearen-gemischten-modellen">Freiheitsgrade in linearen gemischten Modellen*</h2>
 <p>Wir betrachten ein gausssches lineares gemischtes Modell mit zentrierten, unabhängigen Zufallseffekten <span class="math inline">\(\boldsymbol b\)</span> und Fehlern <span class="math inline">\(\boldsymbol\varepsilon\)</span> mit Kovarianzmatrizen <span class="math inline">\(G\)</span> bzw. <span class="math inline">\(R\)</span>.</p>
 <p><span class="math display">\[\boldsymbol Y=X\boldsymbol\beta+Z\boldsymbol b+\boldsymbol\varepsilon,\qquad V=ZGZ^\top+R.\]</span></p>
-<p>Ist die marginale Kovarianzmatrix <span class="math inline">\(V\)</span> bekannt und positiv definit, überführt die Transformation mit <span class="math inline">\(V^{-1/2}\)</span> den marginalen Zufallsterm in einen standardnormalverteilten Vektor. Der transformierte Spaltenraum ist <span class="math inline">\(\mathcal C(V^{-1/2}X)\)</span>. Bei vollständig bekanntem <span class="math inline">\(V\)</span> sind standardisierte Wald-Statistiken für einzelne Kontraste unter der Nullhypothese standardnormalverteilt. Hat <span class="math inline">\(V\)</span> die Form <span class="math inline">\(\sigma^2 V_0\)</span> mit bekanntem positiv definitem <span class="math inline">\(V_0\)</span>, liefert die Transformation mit <span class="math inline">\(V_0^{-1/2}\)</span> und die Schätzung von <span class="math inline">\(\sigma^2\)</span> aus dem transformierten Residuenraum wieder eine exakte t-Verteilung mit <span class="math inline">\(n-p\)</span> Freiheitsgraden, sofern <span class="math inline">\(X\)</span> vollen Spaltenrang <span class="math inline">\(p&lt;n\)</span> hat.</p>
-<p>In der Praxis werden häufig mehrere Kovarianzparameter <span class="math inline">\(\theta\)</span> geschätzt. Für einen Kontrast <span class="math inline">\(c^\top\beta\)</span> der fixen Effekte beträgt die Varianz seines Schätzers bei gegebenem <span class="math inline">\(\theta\)</span></p>
+<p>Als Referenzfall dient <span class="math inline">\(V=\sigma^2 V_0\)</span> mit bekanntem positiv definitem <span class="math inline">\(V_0\)</span> und unbekanntem Varianzfaktor <span class="math inline">\(\sigma^2\)</span>. Nach Transformation von <span class="math inline">\(\boldsymbol Y\)</span> und <span class="math inline">\(X\)</span> mit <span class="math inline">\(V_0^{-1/2}\)</span> lässt sich <span class="math inline">\(\sigma^2\)</span> aus der Residuenquadratsumme schätzen. Wie in der gewöhnlichen linearen Regression liefert diese Schätzung bei vollem Spaltenrang <span class="math inline">\(p&lt;n\)</span> unter der Nullhypothese eine exakte t-Verteilung mit <span class="math inline">\(n-p\)</span> Freiheitsgraden für die Teststatistik eines einzelnen Kontrasts.</p>
+<p><strong>Geschätzte Kovarianzstruktur.</strong> In der Praxis werden häufig mehrere Kovarianzparameter <span class="math inline">\(\theta\)</span> aus den Daten geschätzt. Für einen Kontrast <span class="math inline">\(c^\top\beta\)</span> der fixen Effekte beträgt die Varianz seines Schätzers bei gegebenem <span class="math inline">\(\theta\)</span></p>
 <p><span class="math display">\[v(\theta)=c^\top(X^\top V(\theta)^{-1}X)^{-1}c.\]</span></p>
-<p>Der Varianzschätzer <span class="math inline">\(\hat v=v(\hat\theta)\)</span> folgt im Allgemeinen keiner exakten skalierten Chi-Quadrat-Verteilung. Die Satterthwaite-Methode approximiert seine Stichprobenverteilung durch <span class="math inline">\(a\chi^2_\nu\)</span>. Der Abgleich von Erwartungswert <span class="math inline">\(\mu\)</span> und Varianz <span class="math inline">\(\tau^2\)</span> ergibt</p>
+<p>Hier ist <span class="math inline">\(V(\theta)\)</span> die Kovarianzmatrix des Beobachtungsvektors und <span class="math inline">\(v(\theta)\)</span> die skalare Varianz des Kontrastschätzers. Die Verteilungsaussage betrifft den skalaren Schätzer <span class="math inline">\(\hat v=v(\hat\theta)\)</span>. Im Fall <span class="math inline">\(V=\sigma^2 V_0\)</span> bleibt <span class="math inline">\(V_0\)</span> fest. Für einen festen Kontrast ist <span class="math inline">\(v=\sigma^2 k\)</span> mit der bekannten Konstante <span class="math inline">\(k=c^\top(X^\top V_0^{-1}X)^{-1}c\)</span>. Schreiben wir <span class="math inline">\(s^2\)</span> für den Schätzer von <span class="math inline">\(\sigma^2\)</span> aus dem transformierten Residuenraum, gilt <span class="math inline">\(\hat v=ks^2\)</span> und damit</p>
+<p><span class="math display">\[\frac{(n-p)\hat v}{v}=\frac{(n-p)s^2}{\sigma^2}\sim\chi^2_{n-p}.\]</span></p>
+<p>Gehen mehrere geschätzte Kovarianzparameter in <span class="math inline">\(V(\hat\theta)\)</span> ein, hängt <span class="math inline">\(\hat v\)</span> im Allgemeinen über die Matrixinverse von ihnen ab und lässt sich nicht als bekanntes Vielfaches einer einzelnen Residuenquadratsumme schreiben. Die Satterthwaite-Methode approximiert die Stichprobenverteilung von <span class="math inline">\(\hat v\)</span> durch <span class="math inline">\(a\chi^2_\nu\)</span>. Der Abgleich von Erwartungswert <span class="math inline">\(\mu\)</span> und Varianz <span class="math inline">\(\tau^2\)</span> ergibt</p>
 <p><span class="math display">\[a\nu=\mu,\qquad 2a^2\nu=\tau^2,\]</span> <span class="math display">\[\nu=\frac{2\mu^2}{\tau^2}.\]</span></p>
 <p>Die Delta-Methode approximiert die Stichprobenvarianz von <span class="math inline">\(\hat v\)</span>.</p>
 <p><span class="math display">\[\widehat{\operatorname{Var}}(\hat v)\approx \nabla v(\hat\theta)^\top\widehat{\operatorname{Cov}}(\hat\theta)\nabla v(\hat\theta).\]</span></p>
 <p>Setzen wir für <span class="math inline">\(\mu\)</span> den Schätzwert <span class="math inline">\(\hat v\)</span> ein, ergibt sich</p>
 <p><span class="math display">\[\boxed{\hat\nu\approx\frac{2\hat v^2}{\widehat{\operatorname{Var}}(\hat v)}}.\]</span></p>
 <p>Diese approximativen Nennerfreiheitsgrade können nicht ganzzahlig sein und vom gewählten Kontrast abhängen. Die Unabhängigkeit von Zähler und Nenner folgt aus dem Momentenabgleich allein nicht. Die Kenward–Roger-Methode korrigiert zusätzlich die geschätzte Kovarianzmatrix der Fixeffektschätzer und approximiert die Referenzverteilung.</p>
-<section id="klassische-freiheitsgrade-als-spezialfall" class="level3">
-<h3 class="anchored" data-anchor-id="klassische-freiheitsgrade-als-spezialfall">Klassische Freiheitsgrade als Spezialfall</h3>
+<section id="satterthwaite-momentenabgleich-in-der-linearen-regression" class="level3">
+<h3 class="anchored" data-anchor-id="satterthwaite-momentenabgleich-in-der-linearen-regression">Satterthwaite-Momentenabgleich in der linearen Regression*</h3>
 <p>In der gewöhnlichen linearen Regression gilt für einen einzelnen Koeffizienten <span class="math inline">\(\hat v=ks^2\)</span> mit <span class="math inline">\(k=[(X^\top X)^{-1}]_{jj}\)</span>. Damit erhalten wir</p>
 <p><span class="math display">\[E(\hat v)=k\sigma^2,\qquad \operatorname{Var}(\hat v)=\frac{2k^2\sigma^4}{n-p}.\]</span></p>
 <p>Der Momentenabgleich mit diesen exakten Momenten ergibt <span class="math inline">\(\nu=n-p\)</span>. In diesem Spezialfall hat <span class="math inline">\(\hat v\)</span> bereits exakt eine skalierte Chi-Quadrat-Verteilung.</p>

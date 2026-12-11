@@ -1,7 +1,7 @@
 ---
 title: "Freiheitsgrade"
 date: "2026-12-08"
-description: "Von der Projektionsgeometrie zu Wahrscheinlichkeitsverteilungen"
+description: "Von linearen Nebenbedingungen über orthogonale Projektionen zu exakten, approximativen und effektiven Freiheitsgraden"
 categories: [lineare Algebra, Wahrscheinlichkeitsverteilungen]
 ---
 
@@ -16,13 +16,25 @@ Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimens
 
 ## Nebenbedingungen und Dimensionen
 
-Sei $\boldsymbol y=(y_1,y_2,y_3)^\top\in\mathbb R^3$. Ohne Nebenbedingungen sind alle drei Koordinaten frei wählbar. Mit der Nebenbedingung
+### Beispiel mit drei Koordinaten
 
-$$y_1+y_2+y_3=0$$
+Sei $\boldsymbol y=(y_1,y_2,y_3)^\top\in\mathbb R^3$. Ohne Nebenbedingungen sind alle drei Koordinaten frei wählbar. Die Bedingung $y_1+y_2+y_3=0$ legt fest, dass $y_3=-y_1-y_2$. Wir können also $y_1$ und $y_2$ frei wählen. Geometrisch bilden die zulässigen Vektoren eine Ebene durch den Ursprung, senkrecht zu $\boldsymbol 1=(1,1,1)^\top$.
 
-bleiben zwei Koordinaten frei wählbar, denn $y_3=-y_1-y_2$. Die Gleichung beschreibt eine Ebene durch den Ursprung, die senkrecht auf $\boldsymbol 1=(1,1,1)^\top$ steht. Ihre Dimension ist zwei.
+Die drei Koeffizienten der Nebenbedingung bilden die Zeilenmatrix $A=\begin{pmatrix}1&1&1\end{pmatrix}$. Damit lautet dieselbe Bedingung in Matrixform
 
-Allgemein definiert $A\boldsymbol y=0$ für $\boldsymbol y\in\mathbb R^n$ nach dem Rangsatz einen Unterraum der Dimension $n-\operatorname{rank}(A)$.
+$$A\boldsymbol y=\begin{pmatrix}1&1&1\end{pmatrix}
+\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}
+=y_1+y_2+y_3=0.$$
+
+### Lineare Nebenbedingungen in Matrixform
+
+Für $m$ homogene lineare Nebenbedingungen an $n$ Koordinaten fasst man die Koeffizienten in einer Matrix $A\in\mathbb R^{m\times n}$ zusammen. Jede Zeile entspricht einer Gleichung, jede Spalte einer Koordinate von $\boldsymbol y$. Das Gleichungssystem lautet $A\boldsymbol y=0$.
+
+Der Rang von $A$ gibt an, wie viele linear unabhängige Nebenbedingungen vorliegen. Nach dem Rangsatz gilt für den Lösungsraum
+
+$$\dim(\ker A)=n-\operatorname{rank}(A).$$
+
+Im Beispiel ist $n=3$ und $\operatorname{rank}(A)=1$, weil die einzige Zeile von null verschieden ist. Die Formel ergibt somit zwei Freiheitsgrade, entsprechend den zwei frei wählbaren Koordinaten der Ebene.
 
 ## Orthogonale Projektion bei der Schätzung des Mittelwerts
 
@@ -62,7 +74,7 @@ Die Achsen sind gleich skaliert. Die Spitze des schwarzen Pfeils hat die horizon
 
 Die horizontale Achse zeigt die Richtung des Residuenvektors in diesem Beispiel. Der gesamte Residuenraum ist bei drei Beobachtungen eine Ebene senkrecht zur Mittelwertachse. Von ihren zwei unabhängigen Richtungen ist im dargestellten Schnitt eine sichtbar. Algebraisch zeigt sich dieselbe Dimension daran, dass $e_1+e_2+e_3=0$ gilt und damit zwei Residuenkoordinaten die dritte bestimmen. Bei $n$ Beobachtungen verbleiben entsprechend $n-1$ Residuenfreiheitsgrade.
 
-## Multiple lineare Regression
+## Modell- und Residuenfreiheitsgrade in der linearen Regression
 
 Wir betrachten das gausssche lineare Modell mit fester Designmatrix
 
@@ -97,7 +109,7 @@ round(eigen(P, symmetric=TRUE)$values, 8)
 c(Modell=sum(diag(P)), Residuen=sum(diag(M)))
 ```
 
-## Zusammenhang mit der Chi-Quadrat-Verteilung
+## Orthogonale Projektionen und die Chi-Quadrat-Verteilung
 
 Sei $\boldsymbol Z\sim N_n(0,I_n)$. Für seine quadrierte Länge gilt
 
@@ -152,7 +164,7 @@ curve(dchisq(x, df=n-ncol(X)), add=TRUE, col='red', lwd=2)
 c(erwartungstreu=mean(rss/(n-ncol(X))), ML=mean(rss/n))
 ```
 
-## Studentsche t-Verteilung
+## t-Verteilung der Koeffizientenstatistik
 
 Die mit $\sigma$ standardisierte Abweichung des Koeffizientenschätzers ist standardnormalverteilt.
 
@@ -175,7 +187,7 @@ curve(dt(x,10), add=TRUE, col='blue', lwd=2)
 legend('topright', c('Standardnormal','t(3)','t(10)'), col=c('black','red','blue'), lwd=2, bty='n')
 ```
 
-## F-Verteilung und geschachtelte Modelle
+## F-Test für geschachtelte Modelle
 
 Seien $\mathcal C(X_0)\subsetneq\mathcal C(X_1)$ die Spaltenräume zweier geschachtelter Modelle mit Dimensionen $p_0<p_1<n$. Die Differenz ihrer orthogonalen Projektoren $P_1-P_0$ projiziert orthogonal auf die zusätzlichen Modellrichtungen. Damit ergibt sich die Zerlegung
 
@@ -257,19 +269,23 @@ Die ersten beiden Ausgaben berechnen die drei Komponenten und prüfen, ob ihre S
 
 Der Residuenraum hat 97 Freiheitsgrade. Unter der jeweiligen Nullhypothese folgen die Teststatistiken für einzelne Koeffizienten einer $t_{97}$-Verteilung und die Teststatistik für den Gesamtmodelltest einer $F_{2,97}$-Verteilung.
 
-## Erweiterung auf lineare gemischte Modelle
+## Freiheitsgrade in linearen gemischten Modellen*
 
 Wir betrachten ein gausssches lineares gemischtes Modell mit zentrierten, unabhängigen Zufallseffekten $\boldsymbol b$ und Fehlern $\boldsymbol\varepsilon$ mit Kovarianzmatrizen $G$ bzw. $R$.
 
 $$\boldsymbol Y=X\boldsymbol\beta+Z\boldsymbol b+\boldsymbol\varepsilon,\qquad V=ZGZ^\top+R.$$
 
-Ist die marginale Kovarianzmatrix $V$ bekannt und positiv definit, überführt die Transformation mit $V^{-1/2}$ den marginalen Zufallsterm in einen standardnormalverteilten Vektor. Der transformierte Spaltenraum ist $\mathcal C(V^{-1/2}X)$. Bei vollständig bekanntem $V$ sind standardisierte Wald-Statistiken für einzelne Kontraste unter der Nullhypothese standardnormalverteilt. Hat $V$ die Form $\sigma^2 V_0$ mit bekanntem positiv definitem $V_0$, liefert die Transformation mit $V_0^{-1/2}$ und die Schätzung von $\sigma^2$ aus dem transformierten Residuenraum wieder eine exakte t-Verteilung mit $n-p$ Freiheitsgraden, sofern $X$ vollen Spaltenrang $p<n$ hat.
+Als Referenzfall dient $V=\sigma^2 V_0$ mit bekanntem positiv definitem $V_0$ und unbekanntem Varianzfaktor $\sigma^2$. Nach Transformation von $\boldsymbol Y$ und $X$ mit $V_0^{-1/2}$ lässt sich $\sigma^2$ aus der Residuenquadratsumme schätzen. Wie in der gewöhnlichen linearen Regression liefert diese Schätzung bei vollem Spaltenrang $p<n$ unter der Nullhypothese eine exakte t-Verteilung mit $n-p$ Freiheitsgraden für die Teststatistik eines einzelnen Kontrasts.
 
-In der Praxis werden häufig mehrere Kovarianzparameter $\theta$ geschätzt. Für einen Kontrast $c^\top\beta$ der fixen Effekte beträgt die Varianz seines Schätzers bei gegebenem $\theta$
+**Geschätzte Kovarianzstruktur.** In der Praxis werden häufig mehrere Kovarianzparameter $\theta$ aus den Daten geschätzt. Für einen Kontrast $c^\top\beta$ der fixen Effekte beträgt die Varianz seines Schätzers bei gegebenem $\theta$
 
 $$v(\theta)=c^\top(X^\top V(\theta)^{-1}X)^{-1}c.$$
 
-Der Varianzschätzer $\hat v=v(\hat\theta)$ folgt im Allgemeinen keiner exakten skalierten Chi-Quadrat-Verteilung. Die Satterthwaite-Methode approximiert seine Stichprobenverteilung durch $a\chi^2_\nu$. Der Abgleich von Erwartungswert $\mu$ und Varianz $\tau^2$ ergibt
+Hier ist $V(\theta)$ die Kovarianzmatrix des Beobachtungsvektors und $v(\theta)$ die skalare Varianz des Kontrastschätzers. Die Verteilungsaussage betrifft den skalaren Schätzer $\hat v=v(\hat\theta)$. Im Fall $V=\sigma^2 V_0$ bleibt $V_0$ fest. Für einen festen Kontrast ist $v=\sigma^2 k$ mit der bekannten Konstante $k=c^\top(X^\top V_0^{-1}X)^{-1}c$. Schreiben wir $s^2$ für den Schätzer von $\sigma^2$ aus dem transformierten Residuenraum, gilt $\hat v=ks^2$ und damit
+
+$$\frac{(n-p)\hat v}{v}=\frac{(n-p)s^2}{\sigma^2}\sim\chi^2_{n-p}.$$
+
+Gehen mehrere geschätzte Kovarianzparameter in $V(\hat\theta)$ ein, hängt $\hat v$ im Allgemeinen über die Matrixinverse von ihnen ab und lässt sich nicht als bekanntes Vielfaches einer einzelnen Residuenquadratsumme schreiben. Die Satterthwaite-Methode approximiert die Stichprobenverteilung von $\hat v$ durch $a\chi^2_\nu$. Der Abgleich von Erwartungswert $\mu$ und Varianz $\tau^2$ ergibt
 
 $$a\nu=\mu,\qquad 2a^2\nu=\tau^2,$$
 $$\nu=\frac{2\mu^2}{\tau^2}.$$
@@ -284,7 +300,7 @@ $$\boxed{\hat\nu\approx\frac{2\hat v^2}{\widehat{\operatorname{Var}}(\hat v)}}.$
 
 Diese approximativen Nennerfreiheitsgrade können nicht ganzzahlig sein und vom gewählten Kontrast abhängen. Die Unabhängigkeit von Zähler und Nenner folgt aus dem Momentenabgleich allein nicht. Die Kenward–Roger-Methode korrigiert zusätzlich die geschätzte Kovarianzmatrix der Fixeffektschätzer und approximiert die Referenzverteilung.
 
-### Klassische Freiheitsgrade als Spezialfall
+### Satterthwaite-Momentenabgleich in der linearen Regression*
 
 In der gewöhnlichen linearen Regression gilt für einen einzelnen Koeffizienten $\hat v=ks^2$ mit $k=[(X^\top X)^{-1}]_{jj}$. Damit erhalten wir
 
