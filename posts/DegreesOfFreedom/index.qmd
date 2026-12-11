@@ -275,9 +275,11 @@ Wir betrachten ein gausssches lineares gemischtes Modell mit zentrierten, unabh�
 
 $$\boldsymbol Y=X\boldsymbol\beta+Z\boldsymbol b+\boldsymbol\varepsilon,\qquad V=ZGZ^\top+R.$$
 
-Als Referenzfall dient $V=\sigma^2 V_0$ mit bekanntem positiv definitem $V_0$ und unbekanntem Varianzfaktor $\sigma^2$. Nach Transformation von $\boldsymbol Y$ und $X$ mit $V_0^{-1/2}$ lässt sich $\sigma^2$ aus der Residuenquadratsumme schätzen. Wie in der gewöhnlichen linearen Regression liefert diese Schätzung bei vollem Spaltenrang $p<n$ unter der Nullhypothese eine exakte t-Verteilung mit $n-p$ Freiheitsgraden für die Teststatistik eines einzelnen Kontrasts.
+Als Referenzfall dient $V=\sigma^2 V_0$ mit bekanntem positiv definitem $V_0$ und unbekanntem Varianzfaktor $\sigma^2$. Multiplizieren wir $\boldsymbol Y$ und $X$ mit $V_0^{-1/2}$, hat der transformierte Zufallsterm die Kovarianzmatrix $\sigma^2 I_n$. Die gewöhnliche Kleinste-Quadrate-Schätzung (OLS) im transformierten Modell entspricht der verallgemeinerten Kleinste-Quadrate-Schätzung (GLS) im ursprünglichen Modell.
 
-**Geschätzte Kovarianzstruktur.** In der Praxis werden häufig mehrere Kovarianzparameter $\theta$ aus den Daten geschätzt. Für einen Kontrast $c^\top\beta$ der fixen Effekte beträgt die Varianz seines Schätzers bei gegebenem $\theta$
+Bei der GLS-Schätzung der fixen Effekte kürzt sich der gemeinsame Varianzfaktor $\sigma^2$ heraus. Für den Standardfehler eines Kontrasts schätzen wir ihn aus der transformierten Residuenquadratsumme, geteilt durch $n-p$. Bei vollem Spaltenrang $p<n$ folgt die Teststatistik für den Kontrast unter der Nullhypothese exakt einer t-Verteilung mit $n-p$ Freiheitsgraden.
+
+**Geschätzte Kovarianzstruktur.** In der Praxis werden häufig mehrere Kovarianzparameter $\theta$ aus den Daten geschätzt. Für die Schätzung der fixen Effekte setzt man dann $V(\hat\theta)$ in die GLS-Formel ein. Bei gegebenem $\theta$ beträgt die Varianz des GLS-Schätzers für einen Kontrast $c^\top\beta$
 
 $$v(\theta)=c^\top(X^\top V(\theta)^{-1}X)^{-1}c.$$
 
