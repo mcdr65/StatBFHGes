@@ -21,6 +21,7 @@
 
 
 
+<p>Was heisst es, frei zu sein, wenn Bedingungen vorgegeben sind? Die Frage nach den Freiheitsgraden gibt diesem Gedanken eine mathematische Form. In einem Raum, der durch lineare Nebenbedingungen beschrieben ist, lässt sich der verbleibende Spielraum als Anzahl unabhängig wählbarer Koordinaten angeben.</p>
 <section id="drei-perspektiven" class="level2">
 <h2 class="anchored" data-anchor-id="drei-perspektiven">Drei Perspektiven</h2>
 <p>Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimension eines Unterraums) und Wahrscheinlichkeitsrechnung (unabhängige Zufallskomponenten). Bei orthogonalen Projektionen im gaussschen linearen Modell stimmen diese Perspektiven überein. In allgemeineren Modellen können Freiheitsgrade effektive oder approximative Grössen sein.</p>
