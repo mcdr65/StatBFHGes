@@ -275,24 +275,76 @@ Wir betrachten ein gausssches lineares gemischtes Modell mit zentrierten, unabh�
 
 $$\boldsymbol Y=X\boldsymbol\beta+Z\boldsymbol b+\boldsymbol\varepsilon,\qquad V=ZGZ^\top+R.$$
 
-Als Referenzfall dient $V=\sigma^2 V_0$ mit bekanntem positiv definitem $V_0$ und unbekanntem Varianzfaktor $\sigma^2$. Multiplizieren wir $\boldsymbol Y$ und $X$ mit $V_0^{-1/2}$, hat der transformierte Zufallsterm die Kovarianzmatrix $\sigma^2 I_n$. Die gewöhnliche Kleinste-Quadrate-Schätzung (OLS) im transformierten Modell entspricht der verallgemeinerten Kleinste-Quadrate-Schätzung (GLS) im ursprünglichen Modell.
+**Bekannte Kovarianzstruktur bis auf einen Varianzfaktor.** Warum bleiben bei korrelierten Beobachtungen unter bestimmten Voraussetzungen $n-p$ Freiheitsgrade erhalten? Wir nehmen an, dass $V=\sigma^2 V_0$ gilt, wobei $V_0$ bekannt und positiv definit ist. Nur der gemeinsame Varianzfaktor $\sigma^2$ ist unbekannt. Wie zuvor habe $X$ vollen Spaltenrang $p<n$.
 
-Bei der GLS-Schätzung der fixen Effekte kürzt sich der gemeinsame Varianzfaktor $\sigma^2$ heraus. Für den Standardfehler eines Kontrasts schätzen wir ihn aus der transformierten Residuenquadratsumme, geteilt durch $n-p$. Bei vollem Spaltenrang $p<n$ folgt die Teststatistik für den Kontrast unter der Nullhypothese exakt einer t-Verteilung mit $n-p$ Freiheitsgraden.
+Marginal gilt $\boldsymbol Y\sim N_n(X\boldsymbol\beta,\sigma^2 V_0)$. Wir bezeichnen mit $A=V_0^{-1/2}$ die symmetrische inverse Quadratwurzel von $V_0$ und setzen $\boldsymbol Y_*=A\boldsymbol Y$ und $X_*=AX$. Da $A$ fest ist, erhalten wir
 
-**Geschätzte Kovarianzstruktur.** In der Praxis werden häufig mehrere Kovarianzparameter $\theta$ aus den Daten geschätzt. Für die Schätzung der fixen Effekte setzt man dann $V(\hat\theta)$ in die GLS-Formel ein. Bei gegebenem $\theta$ beträgt die Varianz des GLS-Schätzers für einen Kontrast $c^\top\beta$
+$$\begin{aligned}
+\operatorname{E}(\boldsymbol Y_*)
+&=A\operatorname{E}(\boldsymbol Y)=AX\boldsymbol\beta=X_*\boldsymbol\beta,\\
+\operatorname{Cov}(\boldsymbol Y_*)
+&=A\operatorname{Cov}(\boldsymbol Y)A^\top\\
+&=\sigma^2 V_0^{-1/2}V_0 V_0^{-1/2}=\sigma^2 I_n.
+\end{aligned}$$
+
+Da eine lineare Transformation eines multivariat normalverteilten Zufallsvektors wieder multivariat normalverteilt ist, folgt
+
+$$\boldsymbol Y_*\sim N_n(X_*\boldsymbol\beta,\sigma^2 I_n).$$
+
+Die gewöhnliche Kleinste-Quadrate-Schätzung (OLS) im transformierten Modell minimiert die gewichtete Residuenquadratsumme im ursprünglichen Modell,
+
+$$\|\boldsymbol Y_*-X_*\boldsymbol\beta\|^2
+=(\boldsymbol Y-X\boldsymbol\beta)^\top V_0^{-1}(\boldsymbol Y-X\boldsymbol\beta).$$
+
+Setzen wir $X_*$ und $\boldsymbol Y_*$ in die OLS-Formel ein, erhalten wir den verallgemeinerten Kleinste-Quadrate-Schätzer (GLS)
+
+$$\hat{\boldsymbol\beta}_{\mathrm{GLS}}
+=(X_*^\top X_*)^{-1}X_*^\top\boldsymbol Y_*
+=(X^\top V_0^{-1}X)^{-1}X^\top V_0^{-1}\boldsymbol Y.$$
+
+Der Faktor $1/\sigma^2$ in $V^{-1}$ kürzt sich dabei heraus. Für die Freiheitsgrade ist entscheidend, dass die Transformation invertierbar ist. Damit gilt $\operatorname{rank}(X_*)=\operatorname{rank}(X)=p$. Für den orthogonalen Residuenprojektor im transformierten Modell
+
+$$M_*=I_n-X_*(X_*^\top X_*)^{-1}X_*^\top$$
+
+gilt daher $\operatorname{rank}(M_*)=\operatorname{tr}(M_*)=n-p$.
+
+Wie in der linearen Regression ist die Residuenquadratsumme unabhängig von $\hat{\boldsymbol\beta}_{\mathrm{GLS}}$, und es gilt
+
+$$s^2=\frac{\|M_*\boldsymbol Y_*\|^2}{n-p},\qquad
+\frac{(n-p)s^2}{\sigma^2}\sim\chi^2_{n-p}.$$
+
+Für einen festen Kontrast $c^\top\boldsymbol\beta$ mit $c\ne 0$ ist die Varianz des Kontrastschätzers $v=\sigma^2 k$ mit der bekannten Konstante $k=c^\top(X^\top V_0^{-1}X)^{-1}c$. Der Varianzschätzer $\hat v=ks^2$ erfüllt daher für jeden solchen Kontrast
+
+$$\frac{(n-p)\hat v}{v}=\frac{(n-p)s^2}{\sigma^2}\sim\chi^2_{n-p}.$$
+
+Unter $H_0:c^\top\boldsymbol\beta=0$ ist der Kontrastschätzer normalverteilt mit Erwartungswert null und Varianz $v$. Da er von $\hat v$ unabhängig ist, gilt exakt
+
+$$T=\frac{c^\top\hat{\boldsymbol\beta}_{\mathrm{GLS}}}{\sqrt{\hat v}}
+=\frac{c^\top\hat{\boldsymbol\beta}_{\mathrm{GLS}}/\sqrt v}{\sqrt{\hat v/v}}
+\sim t_{n-p}.$$
+
+**Geschätzte Kovarianzstruktur.** In der Praxis schätzen wir häufig auch die Verhältnisse der Varianzkomponenten aus den Daten. Ersetzen wir $V$ durch $V(\hat\theta)$, hängt die Transformation $V(\hat\theta)^{-1/2}$ von $\boldsymbol Y$ ab. Damit kann auch der Residuenprojektor von den Daten abhängen. Der Verteilungssatz für die quadrierte Projektion eines standardnormalverteilten Zufallsvektors auf einen festen Unterraum ist deshalb im Allgemeinen nicht mehr direkt anwendbar.
+
+> **Residuenraum und Nennerfreiheitsgrade.** Bei invertierbarer Transformation hat der Residuenraum weiterhin die Dimension $n-p$. Die Nennerfreiheitsgrade eines Tests können davon abweichen, weil sich die Unsicherheit der geschätzten Kovarianzparameter auf den geschätzten Standardfehler des jeweiligen Kontrasts auswirkt.
+
+Bei gegebenem $\theta$ beträgt die Varianz des GLS-Schätzers für den Kontrast
 
 $$v(\theta)=c^\top(X^\top V(\theta)^{-1}X)^{-1}c.$$
 
-Hier ist $V(\theta)$ die Kovarianzmatrix des Beobachtungsvektors und $v(\theta)$ die skalare Varianz des Kontrastschätzers. Die Verteilungsaussage betrifft den skalaren Schätzer $\hat v=v(\hat\theta)$. Im Fall $V=\sigma^2 V_0$ bleibt $V_0$ fest. Für einen festen Kontrast ist $v=\sigma^2 k$ mit der bekannten Konstante $k=c^\top(X^\top V_0^{-1}X)^{-1}c$. Schreiben wir $s^2$ für den Schätzer von $\sigma^2$ aus dem transformierten Residuenraum, gilt $\hat v=ks^2$ und damit
-
-$$\frac{(n-p)\hat v}{v}=\frac{(n-p)s^2}{\sigma^2}\sim\chi^2_{n-p}.$$
+Für die Nennerfreiheitsgrade interessiert uns die Stichprobenverteilung des skalaren Varianzschätzers $\hat v=v(\hat\theta)$.
 
 Gehen mehrere geschätzte Kovarianzparameter in $V(\hat\theta)$ ein, hängt $\hat v$ im Allgemeinen über die Matrixinverse von ihnen ab und lässt sich nicht als bekanntes Vielfaches einer einzelnen Residuenquadratsumme schreiben. Die Satterthwaite-Methode approximiert die Stichprobenverteilung von $\hat v$ durch $a\chi^2_\nu$. Der Abgleich von Erwartungswert $\mu$ und Varianz $\tau^2$ ergibt
 
 $$a\nu=\mu,\qquad 2a^2\nu=\tau^2,$$
 $$\nu=\frac{2\mu^2}{\tau^2}.$$
 
-Die Delta-Methode approximiert die Stichprobenvarianz von $\hat v$.
+Mit dem Variationskoeffizienten $\operatorname{CV}(\hat v)=\tau/\mu$ lässt sich das Ergebnis auch wie folgt ausdrücken.
+
+$$\nu=\frac{2}{\operatorname{CV}(\hat v)^2}.$$
+
+Je stärker der Varianzschätzer $\hat v$ im Verhältnis zu seinem Erwartungswert schwankt, desto kleiner sind die Satterthwaite-Freiheitsgrade. Da die Varianzschätzer verschiedener Kontraste unterschiedlich empfindlich auf Änderungen der Kovarianzparameter reagieren können, ergeben sich selbst im selben Modell unter Umständen unterschiedliche Freiheitsgrade.
+
+Die Delta-Methode berücksichtigt diese Empfindlichkeit über den Gradienten von $v$ bezüglich $\theta$. Sie liefert für $\tau^2$ die Näherung
 
 $$\widehat{\operatorname{Var}}(\hat v)\approx \nabla v(\hat\theta)^\top\widehat{\operatorname{Cov}}(\hat\theta)\nabla v(\hat\theta).$$
 
@@ -300,7 +352,7 @@ Setzen wir für $\mu$ den Schätzwert $\hat v$ ein, ergibt sich
 
 $$\boxed{\hat\nu\approx\frac{2\hat v^2}{\widehat{\operatorname{Var}}(\hat v)}}.$$
 
-Diese approximativen Nennerfreiheitsgrade können nicht ganzzahlig sein und vom gewählten Kontrast abhängen. Die Unabhängigkeit von Zähler und Nenner folgt aus dem Momentenabgleich allein nicht. Die Kenward–Roger-Methode korrigiert zusätzlich die geschätzte Kovarianzmatrix der Fixeffektschätzer und approximiert die Referenzverteilung.
+Die geschätzten Nennerfreiheitsgrade müssen keine ganzen Zahlen sein. Die Unabhängigkeit von Zähler und Nenner folgt aus dem Momentenabgleich allein nicht. Die Kenward–Roger-Methode korrigiert zusätzlich die geschätzte Kovarianzmatrix der Fixeffektschätzer und approximiert die Referenzverteilung.
 
 ### Satterthwaite-Momentenabgleich in der linearen Regression*
 
