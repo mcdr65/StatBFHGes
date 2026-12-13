@@ -255,7 +255,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#satterthwaite-momentenabgleich-in-der-linearen-regression" id="toc-satterthwaite-momentenabgleich-in-der-linearen-regression" class="nav-link" data-scroll-target="#satterthwaite-momentenabgleich-in-der-linearen-regression">Satterthwaite-Momentenabgleich in der linearen Regression*</a></li>
   </ul></li>
-  <li><a href="#effektive-freiheitsgrade-in-der-penalisierten-regression" id="toc-effektive-freiheitsgrade-in-der-penalisierten-regression" class="nav-link" data-scroll-target="#effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression</a></li>
+  <li><a href="#effektive-freiheitsgrade-in-der-penalisierten-regression" id="toc-effektive-freiheitsgrade-in-der-penalisierten-regression" class="nav-link" data-scroll-target="#effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression*</a></li>
   <li><a href="#zusammenfassung" id="toc-zusammenfassung" class="nav-link" data-scroll-target="#zusammenfassung">Zusammenfassung</a></li>
   </ul>
 </nav>
@@ -295,7 +295,8 @@ window.Quarto = {
 <p>Für <span class="math inline">\(n\)</span> Beobachtungen gilt</p>
 <p><span class="math display">\[\boldsymbol y=\bar y\boldsymbol 1+\boldsymbol e,\]</span></p>
 <p>mit <span class="math inline">\(\boldsymbol e=\boldsymbol y-\bar y\boldsymbol 1\)</span>. Aus <span class="math inline">\(\boldsymbol 1^\top\boldsymbol e=0\)</span> folgt, dass der Residuenvektor orthogonal zum Vektor der angepassten Werte steht. Die Projektionsmatrix ist <span class="math inline">\(P_0=\boldsymbol 1\boldsymbol 1^\top/n\)</span>.</p>
-<p><span class="math display">\[\mathbb R^n=\underbrace{\operatorname{span}(\boldsymbol 1)}_{1}\oplus\underbrace{\operatorname{span}(\boldsymbol 1)^\perp}_{n-1}.\]</span></p>
+<p>Mit <span class="math inline">\(\mathcal C(X)\)</span> bezeichnen wir den von den Spalten der Matrix <span class="math inline">\(X\)</span> aufgespannten Raum. Beim Schätzen des Mittelwerts hat die Designmatrix nur eine Spalte, den Einsvektor <span class="math inline">\(\boldsymbol 1\)</span>. Somit besteht <span class="math inline">\(\mathcal C(\boldsymbol 1)\)</span> aus allen Vielfachen dieses Vektors.</p>
+<p><span class="math display">\[\mathbb R^n=\underbrace{\mathcal C(\boldsymbol 1)}_{1}\oplus\underbrace{\mathcal C(\boldsymbol 1)^\perp}_{n-1}.\]</span></p>
 <p>Das Symbol <span class="math inline">\(\oplus\)</span> bezeichnet die direkte Summe. Hier sind die beiden Unterräume zudem orthogonal.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
@@ -624,7 +625,7 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 </section>
 </section>
 <section id="effektive-freiheitsgrade-in-der-penalisierten-regression" class="level2">
-<h2 class="anchored" data-anchor-id="effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression</h2>
+<h2 class="anchored" data-anchor-id="effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression*</h2>
 <p>Bei der Ridge-Regression mit festem <span class="math inline">\(\lambda&gt;0\)</span> lautet die Glättungsmatrix <span class="math inline">\(S_\lambda=X(X^\top X+\lambda I)^{-1}X^\top\)</span>, wenn alle Koeffizienten penalisiert werden. Die Matrix kann Eigenwerte strikt zwischen null und eins haben und ist im Allgemeinen nicht idempotent. Als effektive Modellfreiheitsgrade verwendet man häufig <span class="math inline">\(\operatorname{tr}(S_\lambda)\)</span>, ein Mass für die Modellkomplexität. Die Spur ist im Allgemeinen kein Freiheitsgradparameter einer exakten Chi-Quadrat-Verteilung. Bei Fehlerkovarianz <span class="math inline">\(\sigma^2 I\)</span> beträgt der Beitrag der Zufallsfehler zum Erwartungswert der Residuenquadratsumme <span class="math inline">\(\sigma^2\operatorname{tr}[(I-S_\lambda)^\top(I-S_\lambda)]\)</span>. Hinzu kommt der quadrierte Verzerrungsterm <span class="math inline">\(\|(I-S_\lambda)E(\boldsymbol Y)\|^2\)</span>.</p>
 </section>
 <section id="zusammenfassung" class="level2">

@@ -44,7 +44,9 @@ $$\boldsymbol y=\bar y\boldsymbol 1+\boldsymbol e,$$
 
 mit $\boldsymbol e=\boldsymbol y-\bar y\boldsymbol 1$. Aus $\boldsymbol 1^\top\boldsymbol e=0$ folgt, dass der Residuenvektor orthogonal zum Vektor der angepassten Werte steht. Die Projektionsmatrix ist $P_0=\boldsymbol 1\boldsymbol 1^\top/n$.
 
-$$\mathbb R^n=\underbrace{\operatorname{span}(\boldsymbol 1)}_{1}\oplus\underbrace{\operatorname{span}(\boldsymbol 1)^\perp}_{n-1}.$$
+Mit $\mathcal C(X)$ bezeichnen wir den von den Spalten der Matrix $X$ aufgespannten Raum. Beim Schätzen des Mittelwerts hat die Designmatrix nur eine Spalte, den Einsvektor $\boldsymbol 1$. Somit besteht $\mathcal C(\boldsymbol 1)$ aus allen Vielfachen dieses Vektors.
+
+$$\mathbb R^n=\underbrace{\mathcal C(\boldsymbol 1)}_{1}\oplus\underbrace{\mathcal C(\boldsymbol 1)^\perp}_{n-1}.$$
 
 Das Symbol $\oplus$ bezeichnet die direkte Summe. Hier sind die beiden Unterräume zudem orthogonal.
 
@@ -362,7 +364,7 @@ $$E(\hat v)=k\sigma^2,\qquad \operatorname{Var}(\hat v)=\frac{2k^2\sigma^4}{n-p}
 
 Der Momentenabgleich mit diesen exakten Momenten ergibt $\nu=n-p$. In diesem Spezialfall hat $\hat v$ bereits exakt eine skalierte Chi-Quadrat-Verteilung.
 
-## Effektive Freiheitsgrade in der penalisierten Regression
+## Effektive Freiheitsgrade in der penalisierten Regression*
 
 Bei der Ridge-Regression mit festem $\lambda>0$ lautet die Glättungsmatrix $S_\lambda=X(X^\top X+\lambda I)^{-1}X^\top$, wenn alle Koeffizienten penalisiert werden. Die Matrix kann Eigenwerte strikt zwischen null und eins haben und ist im Allgemeinen nicht idempotent. Als effektive Modellfreiheitsgrade verwendet man häufig $\operatorname{tr}(S_\lambda)$, ein Mass für die Modellkomplexität. Die Spur ist im Allgemeinen kein Freiheitsgradparameter einer exakten Chi-Quadrat-Verteilung. Bei Fehlerkovarianz $\sigma^2 I$ beträgt der Beitrag der Zufallsfehler zum Erwartungswert der Residuenquadratsumme $\sigma^2\operatorname{tr}[(I-S_\lambda)^\top(I-S_\lambda)]$. Hinzu kommt der quadrierte Verzerrungsterm $\|(I-S_\lambda)E(\boldsymbol Y)\|^2$.
 

@@ -47,7 +47,8 @@
 <p>Für <img src="https://latex.codecogs.com/png.latex?n"> Beobachtungen gilt</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y=%5Cbar%20y%5Cboldsymbol%201+%5Cboldsymbol%20e,"></p>
 <p>mit <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20e=%5Cboldsymbol%20y-%5Cbar%20y%5Cboldsymbol%201">. Aus <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201%5E%5Ctop%5Cboldsymbol%20e=0"> folgt, dass der Residuenvektor orthogonal zum Vektor der angepassten Werte steht. Die Projektionsmatrix ist <img src="https://latex.codecogs.com/png.latex?P_0=%5Cboldsymbol%201%5Cboldsymbol%201%5E%5Ctop/n">.</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R%5En=%5Cunderbrace%7B%5Coperatorname%7Bspan%7D(%5Cboldsymbol%201)%7D_%7B1%7D%5Coplus%5Cunderbrace%7B%5Coperatorname%7Bspan%7D(%5Cboldsymbol%201)%5E%5Cperp%7D_%7Bn-1%7D."></p>
+<p>Mit <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20C(X)"> bezeichnen wir den von den Spalten der Matrix <img src="https://latex.codecogs.com/png.latex?X"> aufgespannten Raum. Beim Schätzen des Mittelwerts hat die Designmatrix nur eine Spalte, den Einsvektor <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201">. Somit besteht <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20C(%5Cboldsymbol%201)"> aus allen Vielfachen dieses Vektors.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R%5En=%5Cunderbrace%7B%5Cmathcal%20C(%5Cboldsymbol%201)%7D_%7B1%7D%5Coplus%5Cunderbrace%7B%5Cmathcal%20C(%5Cboldsymbol%201)%5E%5Cperp%7D_%7Bn-1%7D."></p>
 <p>Das Symbol <img src="https://latex.codecogs.com/png.latex?%5Coplus"> bezeichnet die direkte Summe. Hier sind die beiden Unterräume zudem orthogonal.</p>
 <div class="cell page-columns page-full">
 <div class="cell-output-display page-columns page-full">
@@ -362,7 +363,7 @@ F-statistic: 47.8 on 2 and 97 DF,  p-value: 3.54e-15</code></pre>
 </section>
 </section>
 <section id="effektive-freiheitsgrade-in-der-penalisierten-regression" class="level2">
-<h2 class="anchored" data-anchor-id="effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression</h2>
+<h2 class="anchored" data-anchor-id="effektive-freiheitsgrade-in-der-penalisierten-regression">Effektive Freiheitsgrade in der penalisierten Regression*</h2>
 <p>Bei der Ridge-Regression mit festem <img src="https://latex.codecogs.com/png.latex?%5Clambda%3E0"> lautet die Glättungsmatrix <img src="https://latex.codecogs.com/png.latex?S_%5Clambda=X(X%5E%5Ctop%20X+%5Clambda%20I)%5E%7B-1%7DX%5E%5Ctop">, wenn alle Koeffizienten penalisiert werden. Die Matrix kann Eigenwerte strikt zwischen null und eins haben und ist im Allgemeinen nicht idempotent. Als effektive Modellfreiheitsgrade verwendet man häufig <img src="https://latex.codecogs.com/png.latex?%5Coperatorname%7Btr%7D(S_%5Clambda)">, ein Mass für die Modellkomplexität. Die Spur ist im Allgemeinen kein Freiheitsgradparameter einer exakten Chi-Quadrat-Verteilung. Bei Fehlerkovarianz <img src="https://latex.codecogs.com/png.latex?%5Csigma%5E2%20I"> beträgt der Beitrag der Zufallsfehler zum Erwartungswert der Residuenquadratsumme <img src="https://latex.codecogs.com/png.latex?%5Csigma%5E2%5Coperatorname%7Btr%7D%5B(I-S_%5Clambda)%5E%5Ctop(I-S_%5Clambda)%5D">. Hinzu kommt der quadrierte Verzerrungsterm <img src="https://latex.codecogs.com/png.latex?%5C%7C(I-S_%5Clambda)E(%5Cboldsymbol%20Y)%5C%7C%5E2">.</p>
 </section>
 <section id="zusammenfassung" class="level2">
