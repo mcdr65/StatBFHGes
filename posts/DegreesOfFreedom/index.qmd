@@ -2,7 +2,7 @@
 title: "Freiheitsgrade"
 date: "2026-12-08"
 description: "Von linearen Nebenbedingungen über orthogonale Projektionen zu exakten, approximativen und effektiven Freiheitsgraden"
-categories: [lineare Algebra, Wahrscheinlichkeitsverteilungen]
+categories: [lineare algebra, freiheitsgrade]
 ---
 
 
