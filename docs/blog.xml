@@ -21,7 +21,9 @@
 
 
 
-<p>Was heisst es, frei zu sein, wenn Bedingungen vorgegeben sind? Die Frage nach den Freiheitsgraden gibt diesem Gedanken eine mathematische Form. In einem Raum, der durch lineare Nebenbedingungen beschrieben ist, lässt sich der verbleibende Spielraum als Anzahl unabhängig wählbarer Koordinaten angeben.</p>
+<p>Wir sind zu dritt essen gegangen und rechnen am nächsten Morgen ab. Alle haben unterschiedlich viel ausgelegt. Am Ende soll jede Person gleich viel bezahlt haben. Wenn ich 12 Franken zurückbekomme und du 5 Franken nachzahlst, wie viel muss die dritte Person nachzahlen?</p>
+<p>Die dritte Person zahlt 7 Franken nach. Damit sind die 12 Franken, die ich zurückbekomme, genau gedeckt. Zählen wir Rückzahlungen als positive und Nachzahlungen als negative Beträge, so ist die Summe der drei Beträge null.</p>
+<p>Welche zwei Beträge wir auch kennen, der dritte steht damit fest. Wir sprechen von <strong>zwei Freiheitsgraden</strong>. Allgemein geben die Freiheitsgrade an, wie viele Koordinaten wir unter den gegebenen linearen Nebenbedingungen unabhängig voneinander wählen können.</p>
 <section id="drei-perspektiven" class="level2">
 <h2 class="anchored" data-anchor-id="drei-perspektiven">Drei Perspektiven</h2>
 <p>Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimension eines Unterraums) und Wahrscheinlichkeitsrechnung (unabhängige Zufallskomponenten). Bei orthogonalen Projektionen im gaussschen linearen Modell stimmen diese Perspektiven überein. In allgemeineren Modellen können Freiheitsgrade effektive oder approximative Grössen sein.</p>
@@ -44,9 +46,15 @@
 </section>
 <section id="orthogonale-projektion-bei-der-schätzung-des-mittelwerts" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="orthogonale-projektion-bei-der-schätzung-des-mittelwerts">Orthogonale Projektion bei der Schätzung des Mittelwerts</h2>
-<p>Für <img src="https://latex.codecogs.com/png.latex?n"> Beobachtungen gilt</p>
+<p>Das Skalarprodukt des Einsvektors <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201"> mit dem Beobachtungsvektor <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y"> ergibt die Summe aller Beobachtungen. Für das arithmetische Mittel gilt daher</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbar%20y=%5Cfrac%7B1%7D%7Bn%7D%5Csum_%7Bi=1%7D%5En%20y_i%0A=%5Cfrac%7B1%7D%7Bn%7D%5Cboldsymbol%201%5E%5Ctop%5Cboldsymbol%20y."></p>
+<p>Da jede Beobachtung denselben angepassten Wert <img src="https://latex.codecogs.com/png.latex?%5Cbar%20y"> erhält, folgt für den Vektor der angepassten Werte</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Chat%7B%5Cboldsymbol%20y%7D=%5Cbar%20y%5Cboldsymbol%201%0A=%5Cboldsymbol%201%5Cleft(%5Cfrac%7B1%7D%7Bn%7D%5Cboldsymbol%201%5E%5Ctop%5Cboldsymbol%20y%5Cright)%0A=%5Cunderbrace%7B%5Cfrac%7B%5Cboldsymbol%201%5Cboldsymbol%201%5E%5Ctop%7D%7Bn%7D%7D_%7BP_0%7D%5Cboldsymbol%20y."></p>
+<p>Für die drei Beobachtungen aus der folgenden Abbildung ergibt sich</p>
+<p><img src="https://latex.codecogs.com/png.latex?P_0%5Cboldsymbol%20y=%5Cfrac%7B1%7D%7B3%7D%0A%5Cbegin%7Bpmatrix%7D1&amp;1&amp;1%5C%5C1&amp;1&amp;1%5C%5C1&amp;1&amp;1%5Cend%7Bpmatrix%7D%0A%5Cbegin%7Bpmatrix%7D2%5C%5C5%5C%5C8%5Cend%7Bpmatrix%7D%0A=%5Cbegin%7Bpmatrix%7D5%5C%5C5%5C%5C5%5Cend%7Bpmatrix%7D."></p>
+<p>Warum ist <img src="https://latex.codecogs.com/png.latex?P_0"> eine orthogonale Projektionsmatrix? Zerlegen wir den Beobachtungsvektor in die angepassten Werte und die Residuen,</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y=%5Cbar%20y%5Cboldsymbol%201+%5Cboldsymbol%20e,"></p>
-<p>mit <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20e=%5Cboldsymbol%20y-%5Cbar%20y%5Cboldsymbol%201">. Aus <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201%5E%5Ctop%5Cboldsymbol%20e=0"> folgt, dass der Residuenvektor orthogonal zum Vektor der angepassten Werte steht. Die Projektionsmatrix ist <img src="https://latex.codecogs.com/png.latex?P_0=%5Cboldsymbol%201%5Cboldsymbol%201%5E%5Ctop/n">.</p>
+<p>so gilt <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201%5E%5Ctop%5Cboldsymbol%20e=%5Csum_%7Bi=1%7D%5En(y_i-%5Cbar%20y)=0">. Der Residuenvektor steht also senkrecht auf der Geraden, die der Einsvektor aufspannt. Auf dieser Geraden liegt <img src="https://latex.codecogs.com/png.latex?%5Cbar%20y%5Cboldsymbol%201">, der orthogonale Projektionspunkt von <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%20y">.</p>
 <p>Mit <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20C(X)"> bezeichnen wir den von den Spalten der Matrix <img src="https://latex.codecogs.com/png.latex?X"> aufgespannten Raum. Beim Schätzen des Mittelwerts hat die Designmatrix nur eine Spalte, den Einsvektor <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%201">. Somit besteht <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20C(%5Cboldsymbol%201)"> aus allen Vielfachen dieses Vektors.</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R%5En=%5Cunderbrace%7B%5Cmathcal%20C(%5Cboldsymbol%201)%7D_%7B1%7D%5Coplus%5Cunderbrace%7B%5Cmathcal%20C(%5Cboldsymbol%201)%5E%5Cperp%7D_%7Bn-1%7D."></p>
 <p>Das Symbol <img src="https://latex.codecogs.com/png.latex?%5Coplus"> bezeichnet die direkte Summe. Hier sind die beiden Unterräume zudem orthogonal.</p>

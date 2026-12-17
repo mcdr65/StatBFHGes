@@ -267,7 +267,9 @@ window.Quarto = {
 
 
 
-<p>Was heisst es, frei zu sein, wenn Bedingungen vorgegeben sind? Die Frage nach den Freiheitsgraden gibt diesem Gedanken eine mathematische Form. In einem Raum, der durch lineare Nebenbedingungen beschrieben ist, lässt sich der verbleibende Spielraum als Anzahl unabhängig wählbarer Koordinaten angeben.</p>
+<p>Wir sind zu dritt essen gegangen und rechnen am nächsten Morgen ab. Alle haben unterschiedlich viel ausgelegt. Am Ende soll jede Person gleich viel bezahlt haben. Wenn ich 12 Franken zurückbekomme und du 5 Franken nachzahlst, wie viel muss die dritte Person nachzahlen?</p>
+<p>Die dritte Person zahlt 7 Franken nach. Damit sind die 12 Franken, die ich zurückbekomme, genau gedeckt. Zählen wir Rückzahlungen als positive und Nachzahlungen als negative Beträge, so ist die Summe der drei Beträge null.</p>
+<p>Welche zwei Beträge wir auch kennen, der dritte steht damit fest. Wir sprechen von <strong>zwei Freiheitsgraden</strong>. Allgemein geben die Freiheitsgrade an, wie viele Koordinaten wir unter den gegebenen linearen Nebenbedingungen unabhängig voneinander wählen können.</p>
 <section id="drei-perspektiven" class="level2">
 <h2 class="anchored" data-anchor-id="drei-perspektiven">Drei Perspektiven</h2>
 <p>Freiheitsgrade verbinden Algebra (frei wählbare Koordinaten), Geometrie (Dimension eines Unterraums) und Wahrscheinlichkeitsrechnung (unabhängige Zufallskomponenten). Bei orthogonalen Projektionen im gaussschen linearen Modell stimmen diese Perspektiven überein. In allgemeineren Modellen können Freiheitsgrade effektive oder approximative Grössen sein.</p>
@@ -292,9 +294,21 @@ window.Quarto = {
 </section>
 <section id="orthogonale-projektion-bei-der-schätzung-des-mittelwerts" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="orthogonale-projektion-bei-der-schätzung-des-mittelwerts">Orthogonale Projektion bei der Schätzung des Mittelwerts</h2>
-<p>Für <span class="math inline">\(n\)</span> Beobachtungen gilt</p>
+<p>Das Skalarprodukt des Einsvektors <span class="math inline">\(\boldsymbol 1\)</span> mit dem Beobachtungsvektor <span class="math inline">\(\boldsymbol y\)</span> ergibt die Summe aller Beobachtungen. Für das arithmetische Mittel gilt daher</p>
+<p><span class="math display">\[\bar y=\frac{1}{n}\sum_{i=1}^n y_i
+=\frac{1}{n}\boldsymbol 1^\top\boldsymbol y.\]</span></p>
+<p>Da jede Beobachtung denselben angepassten Wert <span class="math inline">\(\bar y\)</span> erhält, folgt für den Vektor der angepassten Werte</p>
+<p><span class="math display">\[\hat{\boldsymbol y}=\bar y\boldsymbol 1
+=\boldsymbol 1\left(\frac{1}{n}\boldsymbol 1^\top\boldsymbol y\right)
+=\underbrace{\frac{\boldsymbol 1\boldsymbol 1^\top}{n}}_{P_0}\boldsymbol y.\]</span></p>
+<p>Für die drei Beobachtungen aus der folgenden Abbildung ergibt sich</p>
+<p><span class="math display">\[P_0\boldsymbol y=\frac{1}{3}
+\begin{pmatrix}1&amp;1&amp;1\\1&amp;1&amp;1\\1&amp;1&amp;1\end{pmatrix}
+\begin{pmatrix}2\\5\\8\end{pmatrix}
+=\begin{pmatrix}5\\5\\5\end{pmatrix}.\]</span></p>
+<p>Warum ist <span class="math inline">\(P_0\)</span> eine orthogonale Projektionsmatrix? Zerlegen wir den Beobachtungsvektor in die angepassten Werte und die Residuen,</p>
 <p><span class="math display">\[\boldsymbol y=\bar y\boldsymbol 1+\boldsymbol e,\]</span></p>
-<p>mit <span class="math inline">\(\boldsymbol e=\boldsymbol y-\bar y\boldsymbol 1\)</span>. Aus <span class="math inline">\(\boldsymbol 1^\top\boldsymbol e=0\)</span> folgt, dass der Residuenvektor orthogonal zum Vektor der angepassten Werte steht. Die Projektionsmatrix ist <span class="math inline">\(P_0=\boldsymbol 1\boldsymbol 1^\top/n\)</span>.</p>
+<p>so gilt <span class="math inline">\(\boldsymbol 1^\top\boldsymbol e=\sum_{i=1}^n(y_i-\bar y)=0\)</span>. Der Residuenvektor steht also senkrecht auf der Geraden, die der Einsvektor aufspannt. Auf dieser Geraden liegt <span class="math inline">\(\bar y\boldsymbol 1\)</span>, der orthogonale Projektionspunkt von <span class="math inline">\(\boldsymbol y\)</span>.</p>
 <p>Mit <span class="math inline">\(\mathcal C(X)\)</span> bezeichnen wir den von den Spalten der Matrix <span class="math inline">\(X\)</span> aufgespannten Raum. Beim Schätzen des Mittelwerts hat die Designmatrix nur eine Spalte, den Einsvektor <span class="math inline">\(\boldsymbol 1\)</span>. Somit besteht <span class="math inline">\(\mathcal C(\boldsymbol 1)\)</span> aus allen Vielfachen dieses Vektors.</p>
 <p><span class="math display">\[\mathbb R^n=\underbrace{\mathcal C(\boldsymbol 1)}_{1}\oplus\underbrace{\mathcal C(\boldsymbol 1)^\perp}_{n-1}.\]</span></p>
 <p>Das Symbol <span class="math inline">\(\oplus\)</span> bezeichnet die direkte Summe. Hier sind die beiden Unterräume zudem orthogonal.</p>
